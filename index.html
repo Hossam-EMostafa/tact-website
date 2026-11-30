@@ -41,6 +41,14 @@
   @keyframes tact-mq-l { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
   @keyframes tact-mq-r { from { transform: translate3d(-50%,0,0); } to { transform: translate3d(0,0,0); } }
   @keyframes tact-orbit-back { to { transform: rotate(-360deg); } }
+  @keyframes tact-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.6; } }
+  @keyframes tact-wave { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+  .stat-card-item:hover .stat-card-bar { opacity: 1 !important; }
+  .sector-accordion-col { transition: flex .55s cubic-bezier(.23,1,.32,1), min-width .55s cubic-bezier(.23,1,.32,1), background .4s ease, border-color .4s ease, box-shadow .4s ease; }
+  @media (max-width: 900px) {
+    .sectors-accordion-desktop { display: none !important; }
+    .sectors-accordion-mobile { display: flex !important; }
+  }
   @media (max-width: 860px) { [data-a-svg] { display: none !important; } }
   @media (prefers-reduced-motion: reduce) { [data-orb] { animation: none !important; transition-duration: .01ms !important; } }
   .sec-card .sec-rule { transform: scaleX(0); transform-origin: left; transition: transform .55s cubic-bezier(.2,.75,.2,1); }
@@ -530,35 +538,62 @@
       </div>
     </section>
 
-    <section style="position: relative; background: #282829; color: #f7f5f2; padding: 72px 28px; overflow: hidden;">
-      <div style="position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(247,245,242,.04) 0 1px, transparent 1px 16px); pointer-events: none;"></div>
+    <section style="position: relative; background: #282829; color: #f7f5f2; padding: clamp(80px, 9vw, 110px) 28px; overflow: hidden;">
+      <div style="position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(247,245,242,.035) 0 1px, transparent 1px 16px); pointer-events: none;"></div>
+      <div style="position: absolute; top: 12%; inset-inline-end: 10%; width: 480px; height: 480px; border-radius: 50%; background: radial-gradient(circle, rgba(241,93,42,.12) 0%, transparent 70%); filter: blur(50px); pointer-events: none;"></div>
+      
       <div style="position: relative; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px;">
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px 56px; align-items: end;">
-          <div>
-            <p style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0 0 16px;">{{ t.numbersKicker }}</p>
-            <sc-if value="{{ t.numbersHead }}">
-              <h2 data-reveal="" style="font-size: clamp(30px, 4vw, 52px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600; margin: 0; max-width: 18ch;">{{ t.numbersHead }}</h2>
-            </sc-if>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: baseline;">
+        
+        <div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px;">
+          <p style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ t.numbersKicker }}</p>
+          <h2 data-reveal="" style="font-size: clamp(32px, 4.2vw, 56px); line-height: 1.08; letter-spacing: -.04em; font-weight: 700; margin: 0; color: #f7f5f2;">{{ statsHeadline }}</h2>
+          <p style="margin: 0; font-size: 16px; line-height: 1.7; color: rgba(247,245,242,.72);">{{ statsSub }}</p>
+        </div>
+
+        <div data-reveal="" class="stats-hero-card" style="position: relative; background: linear-gradient(135deg, rgba(241,93,42,.16) 0%, rgba(40,40,41,.94) 48%, rgba(46,46,48,.9) 100%); border: 1px solid rgba(241,93,42,.45); border-radius: 24px; padding: clamp(32px, 4.5vw, 52px); overflow: hidden; box-shadow: 0 24px 50px -12px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.1); transition: all .4s cubic-bezier(.23,1,.32,1);" style-hover="border-color: #f15d2a; box-shadow: 0 30px 60px -15px rgba(241,93,42,.32), inset 0 1px 0 rgba(241,93,42,.4); transform: translateY(-4px);">
+          <div style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 32px 56px; align-items: center;">
             <div>
-              <div dir="ltr" style="font-size: clamp(40px, 4.6vw, 70px); font-weight: 600; letter-spacing: -.045em; line-height: .95; color: #f15d2a; font-variant-numeric: tabular-nums; white-space: nowrap;">{{ statsHero.shown }}</div>
-              <div style="margin-top: 8px; font-size: 14.5px; color: rgba(247,245,242,.78);">{{ statsHero.labelYear }}</div>
+              <div style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 99px; background: rgba(241,93,42,.16); border: 1px solid rgba(241,93,42,.35); color: #ff8c61; font-size: 13px; font-weight: 600; margin-bottom: 18px;">
+                <span style="width: 8px; height: 8px; border-radius: 50%; background: #f15d2a; box-shadow: 0 0 10px #f15d2a; animation: tact-pulse 2s infinite;"></span>
+                <span>{{ statsHeroBadge }}</span>
+              </div>
+              <div dir="ltr" style="font-size: clamp(56px, 7.5vw, 102px); font-weight: 700; letter-spacing: -.05em; line-height: .92; color: #f15d2a; background: linear-gradient(135deg, #ffffff 0%, #f15d2a 60%, #ff7a45 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; white-space: nowrap; font-variant-numeric: tabular-nums;">{{ statsHero.shown }}</div>
+              <div style="margin-top: 14px; font-size: clamp(20px, 2.2vw, 26px); font-weight: 600; color: #f7f5f2; letter-spacing: -.02em;">{{ statsHero.labelYear }}</div>
             </div>
-            <sc-if value="{{ t.numbersNote }}">
-              <p style="margin: 0; max-width: 34ch; font-size: 14.5px; line-height: 1.7; color: rgba(247,245,242,.64);">{{ t.numbersNote }}</p>
-            </sc-if>
+
+            <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 24px;">
+              <p style="margin: 0; font-size: 16px; line-height: 1.75; color: rgba(247,245,242,.78); max-width: 48ch;">{{ statsHeroDesc }}</p>
+              
+              <div style="display: flex; align-items: flex-end; gap: 7px; height: 48px; padding: 12px 20px; background: rgba(0,0,0,.35); border-radius: 14px; width: fit-content; border: 1px solid rgba(247,245,242,.08);">
+                <span style="width: 4px; height: 16px; background: #f15d2a; border-radius: 2px; animation: tact-wave 1.4s ease-in-out infinite 0.1s;"></span>
+                <span style="width: 4px; height: 32px; background: #f15d2a; border-radius: 2px; animation: tact-wave 1.4s ease-in-out infinite 0.3s;"></span>
+                <span style="width: 4px; height: 24px; background: #f15d2a; border-radius: 2px; animation: tact-wave 1.4s ease-in-out infinite 0.5s;"></span>
+                <span style="width: 4px; height: 40px; background: #ff8c61; border-radius: 2px; animation: tact-wave 1.4s ease-in-out infinite 0.2s;"></span>
+                <span style="width: 4px; height: 28px; background: #f15d2a; border-radius: 2px; animation: tact-wave 1.4s ease-in-out infinite 0.4s;"></span>
+                <span style="width: 4px; height: 36px; background: #ff8c61; border-radius: 2px; animation: tact-wave 1.4s ease-in-out infinite 0.6s;"></span>
+                <span style="width: 4px; height: 20px; background: #f15d2a; border-radius: 2px; animation: tact-wave 1.4s ease-in-out infinite 0.25s;"></span>
+                <span style="width: 4px; height: 28px; background: #f15d2a; border-radius: 2px; animation: tact-wave 1.4s ease-in-out infinite 0.45s;"></span>
+                <span style="margin-inline-start: 12px; font-size: 13px; font-weight: 500; color: rgba(247,245,242,.7); align-self: center;">{{ statsHeroActivity }}</span>
+              </div>
+            </div>
           </div>
         </div>
-        <div data-count-group="numbers" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px;">
+
+        <div data-count-group="numbers" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px;">
           <sc-for list="{{ statsRows }}" as="st" hint-placeholder-count="6">
-            <div class="stat-row" data-reveal="" style="position: relative; background: rgba(247,245,242,.04); border: 1px solid rgba(247,245,242,.12); border-radius: 16px; padding: 22px 22px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; overflow: hidden; transition: background .3s, border-color .3s, transform .3s, box-shadow .3s;" style-hover="transform: translateY(-4px); border-color: rgba(241,93,42,.6); background: rgba(247,245,242,.08); box-shadow: 0 16px 32px -8px rgba(0,0,0,.5);">
-              <span class="stat-accent" style="position: absolute; top: 0; inset-inline-start: 0; height: 2px;"></span>
-              <span class="stat-n" dir="{{ navDir }}" style="font-size: clamp(32px, 3.2vw, 48px); font-weight: 600; letter-spacing: -.04em; line-height: 1; color: #f7f5f2; font-variant-numeric: tabular-nums; transition: color .3s;">{{ st.shown }}</span>
-              <span style="font-size: 14px; line-height: 1.45; color: rgba(247,245,242,.75);">{{ st.label }}</span>
+            <div class="stat-card-item" data-reveal="" style="position: relative; background: rgba(247,245,242,.035); border: 1px solid rgba(247,245,242,.12); border-radius: 18px; padding: 26px 24px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; overflow: hidden; transition: all .35s cubic-bezier(.23,1,.32,1); cursor: default;" style-hover="transform: translateY(-6px); border-color: rgba(241,93,42,.6); background: rgba(247,245,242,.07); box-shadow: 0 20px 40px -10px rgba(0,0,0,.6), 0 0 20px rgba(241,93,42,.12);">
+              <span class="stat-card-bar" style="position: absolute; top: 0; inset-inline: 0; height: 3px; background: linear-gradient(90deg, transparent, #f15d2a, transparent); opacity: 0; transition: opacity .3s ease;"></span>
+              <div>
+                <div dir="{{ navDir }}" style="font-size: clamp(34px, 3.4vw, 50px); font-weight: 700; letter-spacing: -.04em; line-height: 1; color: #f7f5f2; font-variant-numeric: tabular-nums; transition: color .3s;">{{ st.shown }}</div>
+                <div style="margin-top: 10px; font-size: 15px; font-weight: 500; line-height: 1.5; color: rgba(247,245,242,.78);">{{ st.label }}</div>
+              </div>
+              <div style="width: 100%; height: 2px; background: rgba(247,245,242,.08); border-radius: 99px; overflow: hidden;">
+                <div style="width: {{ st.bar }}; height: 100%; background: #f15d2a; transition: width 1.2s cubic-bezier(.23,1,.32,1);"></div>
+              </div>
             </div>
           </sc-for>
         </div>
+
       </div>
     </section>
 
@@ -577,10 +612,11 @@
       </div>
     </section>
 
-    <section data-screen-label="Home sectors" style="position: relative; overflow: hidden; background: #f7f5f2; color: #282829; padding: 120px 28px 110px;">
+    <section data-screen-label="Home sectors" style="position: relative; overflow: hidden; background: #f7f5f2; color: #282829; padding: 110px 28px 120px;">
       <div style="position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(40,40,41,.03) 0 1px, transparent 1px 14px);"></div>
-      <div style="position: relative; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 44px;">
-        <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center;">
+      <div style="position: relative; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px;">
+        
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;">
           <p style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ t.sectorsKicker }}</p>
           <sc-if value="{{ t.sectorsHead }}">
             <h2 data-reveal="" style="font-size: clamp(34px, 4.6vw, 62px); line-height: 1.06; letter-spacing: -.04em; font-weight: 600; margin: 0; color: #282829;">{{ t.sectorsHead }}</h2>
@@ -589,34 +625,87 @@
             <p style="margin: 0; max-width: 54ch; font-size: 16px; line-height: 1.7; color: rgba(40,40,41,.7);">{{ t.sectorsIntro }}</p>
           </sc-if>
         </div>
-        <div style="position: relative; width: {{ orbW }}px; height: {{ orbW }}px;">
-          <div style="position: absolute; left: 50%; top: 50%; width: 760px; height: 760px; margin: -380px 0 0 -380px; transform: scale({{ orbS }}); direction: ltr;">
-            <div style="position: absolute; inset: 86px; border-radius: 50%; border: 1px dashed rgba(241,93,42,.28);"></div>
-            <div data-orb="" style="position: absolute; inset: 0; animation: tact-orbit 60s linear infinite;">
-              <sc-for list="{{ orbRing }}" as="c" hint-placeholder-count="6">
-                <div data-orb="" style="position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: {{ c.pos }}; transition: transform 1s cubic-bezier(.77,0,.175,1);">
-                  <div data-orb="" style="animation: tact-orbit-back 60s linear infinite;">
-                    <div data-orb="" style="transform: translate(-50%,-50%) scale({{ c.sc }}); opacity: {{ c.op }}; transition: opacity .5s cubic-bezier(.23,1,.32,1) {{ c.d }}, transform .7s cubic-bezier(.23,1,.32,1) {{ c.d }}; background: #ffffff; border-radius: 99px; height: 64px; min-width: 158px; padding: 0 22px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(40,40,41,.09); border: 1px solid rgba(40,40,41,.1); box-sizing: border-box;">
-                      <div role="img" aria-label="{{ c.name }}" style="width: {{ c.w }}px; height: {{ c.h }}px; background: {{ c.bg }}; filter: {{ c.f }}; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 14px; font-weight: 600; line-height: 1.2; color: #282829; white-space: nowrap;">{{ c.txt }}</div>
-                    </div>
-                  </div>
-                </div>
-              </sc-for>
-            </div>
-            <div style="position: absolute; inset: 225px; border-radius: 50%; background: #f15d2a; color: #fff; box-shadow: 0 14px 36px rgba(241,93,42,.38);">
-              <sc-for list="{{ orbCenter }}" as="x" hint-placeholder-count="1">
-                <div data-orb="" aria-hidden="{{ x.ah }}" style="position: absolute; inset: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; direction: {{ x.dir }}; opacity: {{ x.op }}; transform: {{ x.tf }}; transition: opacity .45s cubic-bezier(.23,1,.32,1), transform .6s cubic-bezier(.23,1,.32,1);">
-                  <span style="font-size: 34px; font-weight: 600; letter-spacing: -.035em; line-height: 1.08;">{{ x.name }}</span>
-                </div>
-              </sc-for>
-            </div>
-          </div>
-        </div>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
-          <sc-for list="{{ orbChips }}" as="ch" hint-placeholder-count="5">
-            <button type="button" onClick="{{ ch.go }}" aria-pressed="{{ ch.pressed }}" style="border: 1px solid {{ ch.bd }}; background: {{ ch.bgc }}; color: {{ ch.ink }}; font-family: inherit; font-size: 14px; font-weight: 600; padding: 12px 20px; border-radius: 99px; cursor: pointer; box-shadow: 0 2px 8px rgba(40,40,41,.04); transition: background .3s, color .3s, border-color .3s, transform .16s cubic-bezier(.23,1,.32,1);" style-active="transform: scale(.97);">{{ ch.name }}</button>
+
+        <!-- Quick filter chips for immediate navigation across all 9 sectors -->
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 8px;">
+          <sc-for list="{{ homeSectorChips }}" as="ch">
+            <button type="button" onClick="{{ ch.go }}" style="border: {{ ch.border }}; background: {{ ch.bg }}; color: {{ ch.fg }}; font-family: inherit; font-size: 13.5px; font-weight: 600; padding: 9px 18px; border-radius: 99px; cursor: pointer; box-shadow: 0 2px 8px rgba(40,40,41,.04); transition: all .25s ease;" style-active="transform: scale(.97);">{{ ch.name }}</button>
           </sc-for>
         </div>
+
+        <!-- Desktop Expanding Columns Accordion (Opening Columns) -->
+        <div class="sectors-accordion-desktop" style="display: flex; gap: 12px; width: 100%; min-height: 520px; align-items: stretch; margin-top: 14px;">
+          <sc-for list="{{ homeSectors }}" as="sec">
+            <div onMouseEnter="{{ sec.onEnter }}" onClick="{{ sec.onClick }}" class="sector-accordion-col" style="position: relative; flex: {{ sec.flex }}; min-width: {{ sec.minW }}; background: {{ sec.bg }}; color: {{ sec.fg }}; border-radius: 20px; border: 1px solid rgba(40,40,41,.12); overflow: hidden; cursor: pointer; transition: flex .55s cubic-bezier(.23,1,.32,1), min-width .55s cubic-bezier(.23,1,.32,1), background .4s ease, border-color .4s ease, box-shadow .4s ease;" style-hover="border-color: #f15d2a; box-shadow: 0 14px 34px rgba(40,40,41,.12);">
+              
+              <!-- Folded State Content -->
+              <sc-if value="{{ sec.folded }}">
+                <div style="position: absolute; inset: 0; padding: 26px 10px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; pointer-events: none;">
+                  <span style="width: 8px; height: 8px; border-radius: 50%; background: #f15d2a; opacity: .4; display: block;"></span>
+                  <div style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 16px; font-weight: 600; letter-spacing: -.02em; color: #282829; white-space: nowrap; max-height: 380px;">{{ sec.name }}</div>
+                  <span style="font-size: 15px; color: #f15d2a; opacity: .6;">+</span>
+                </div>
+              </sc-if>
+
+              <!-- Expanded Active State Content -->
+              <sc-if value="{{ sec.active }}">
+                <div style="position: relative; height: 100%; padding: clamp(28px, 3.5vw, 42px); display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; background: radial-gradient(circle at 100% 0%, rgba(241,93,42,.12) 0%, transparent 60%);">
+                  <div>
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+                      <span style="width: 8px; height: 8px; border-radius: 50%; background: #f15d2a; box-shadow: 0 0 10px #f15d2a; display: block;"></span>
+                      <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #f15d2a; font-weight: 600;">{{ t.sectorsKicker }}</span>
+                    </div>
+                    <h3 style="margin: 0 0 16px; font-size: clamp(24px, 2.6vw, 36px); font-weight: 700; line-height: 1.12; letter-spacing: -.03em; color: #f7f5f2;">{{ sec.name }}</h3>
+                    <p style="margin: 0 0 28px; font-size: 15.5px; line-height: 1.7; color: rgba(247,245,242,.78); max-width: 54ch;">{{ sec.body }}</p>
+                    
+                    <!-- Clients Grid/Pills (Without Numbers) -->
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; max-height: 250px; overflow-y: auto; padding-bottom: 8px;">
+                      <sc-for list="{{ sec.clients }}" as="cl">
+                        <div style="background: rgba(247,245,242,.08); border: 1px solid rgba(247,245,242,.14); border-radius: 99px; padding: 9px 18px; display: inline-flex; align-items: center; gap: 9px; color: #f7f5f2; font-size: 13.5px; font-weight: 500; transition: background .2s, border-color .2s;" style-hover="background: rgba(241,93,42,.22); border-color: #f15d2a;">
+                          <sc-if value="{{ cl.hasLogo }}">
+                            <span style="width: 22px; height: 22px; background: {{ cl.svgBg }} center / contain no-repeat; display: inline-block; filter: brightness(0) invert(1);"></span>
+                          </sc-if>
+                          <span>{{ cl.name }}</span>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+
+                  <div style="padding-top: 24px; border-top: 1px solid rgba(247,245,242,.12); margin-top: 20px;">
+                    <a href="#/sectors" onClick="{{ goSectors }}" style="display: inline-flex; align-items: center; gap: 8px; color: #f15d2a; font-size: 14px; font-weight: 600; text-decoration: none; transition: transform .2s;" style-hover="transform: translateX(-4px);">
+                      <span>{{ tx.k901 }}</span>
+                      <span>{{ arrow }}</span>
+                    </a>
+                  </div>
+                </div>
+              </sc-if>
+
+            </div>
+          </sc-for>
+        </div>
+
+        <!-- Mobile Stacked Accordion (< 900px) -->
+        <div class="sectors-accordion-mobile" style="display: none; flex-direction: column; gap: 10px; width: 100%;">
+          <sc-for list="{{ homeSectors }}" as="sec">
+            <div style="background: {{ sec.mBg }}; color: {{ sec.mFg }}; border-radius: 16px; border: 1px solid rgba(40,40,41,.12); overflow: hidden; transition: background .3s;">
+              <button type="button" onClick="{{ sec.onClick }}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 20px 22px; background: transparent; border: none; color: inherit; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; text-align: start;">
+                <span>{{ sec.name }}</span>
+                <span style="color: #f15d2a; font-size: 20px; transition: transform .3s; transform: {{ sec.mIconRot }};">+</span>
+              </button>
+              <sc-if value="{{ sec.active }}">
+                <div style="padding: 0 22px 24px;">
+                  <p style="margin: 0 0 18px; font-size: 14.5px; line-height: 1.65; color: rgba(247,245,242,.78);">{{ sec.body }}</p>
+                  <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    <sc-for list="{{ sec.clients }}" as="cl">
+                      <div style="background: rgba(247,245,242,.08); border: 1px solid rgba(247,245,242,.15); border-radius: 99px; padding: 7px 14px; font-size: 13px; color: #f7f5f2;">{{ cl.name }}</div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+
       </div>
     </section>
 
@@ -1769,9 +1858,12 @@ const SECTORS_EN = [
   { name: "Public Sector", body: "We provide communication strategies that strengthen the presence of government entities, and highlight their national initiatives and projects with clarity and credibility.", clients: ["Ministry of Culture", "Ministry of Health", "Health Holding", "Ministry of Finance", "Ministry of Investment", "Ministry of Tourism", "Ministry of Hajj and Umrah", "Ministry of Transport and Logistic Services", "Local Content and Government Procurement Authority", "General Authority for Awqaf", "Saudi Ports Authority - Mawani", "Zakat, Tax and Customs Authority"] },
   { name: "Culture", body: "We help cultural institutions build their public presence, bring their initiatives into view, and keep audiences engaged over time.", clients: ["Ministry of Culture", "Literature, Publishing & Translation Commission", "Heritage Commission", "The Royal Institute of Traditional Arts", "Theater and Performing Arts Commission", "Architecture & Design Commission", "Film Commission", "Museums Commission"] },
   { name: "Sports", body: "We help sports organizations grow their digital presence and give fans more ways to connect with the clubs and sports they follow.", clients: ["Saudi Sports for All Federation", "Saudi Esports Federation", "Saudi Games", "Al-Qadsiah Club", "Diriyah Club"] },
+  { name: "Vision Realization Programs", body: "We align with Saudi Vision 2030 programs through focused campaigns that communicate national transformation with impact.", clients: ["Health Sector Transformation Program", "Housing Program", "National Industrial Development and Logistics Program", "National Transformation Program", "Quality of Life Program"] },
   { name: "Entertainment", body: "We manage digital communications for events and seasons, adapting as programs unfold to bring the experience to wider audiences and keep them engaged.", clients: ["General Entertainment Authority", "Riyadh Season", "Jeddah Season", "Diriyah Season", "National Events Center", "Enjoy Saudi", "Qiddiya"] },
+  { name: "PIF Companies", body: "We support flagship Public Investment Fund projects with global-standard marketing and digital communication solutions.", clients: ["Diriyah Company", "New Murabba", "Qiddiya Investment Company", "Saudi Arabian Military Industries (SAMI)", "SITE"] },
   { name: "Technology Services", body: "We help technology providers grow their digital presence, make their services easier to understand, and give users a clearer path to what they need.", clients: ["Thiqah", "Cyberani", "Elm", "Mobily"] },
-  { name: "Financial Services", body: "We develop communication solutions for financial institutions that simplify concepts and build trust and transparency.", clients: ["Al Rajhi Bank", "Saudi Payments", "Saudi Banks", "Social Development Bank", "Mada"] }
+  { name: "Financial Services", body: "We develop communication solutions for financial institutions that simplify concepts and build trust and transparency.", clients: ["Al Rajhi Bank", "Saudi Payments", "Saudi Banks", "Social Development Bank", "Mada"] },
+  { name: "Non-Profit Sector", body: "We craft purposeful messaging that highlights humanitarian and community impact, inspiring volunteerism and civic contribution.", clients: ["Ehsan Platform", "National Donations Platform", "King Faisal Specialist Hospital & Research Centre", "Zahra Association"] }
 ];
 
 const SECTOR_PAGE_AR = [
@@ -2782,7 +2874,7 @@ const logoItem = (name, id) => {
 };
 const ROUTES = ["home", "services", "sectors", "work", "about", "leadership", "history", "calendar", "contact", "stories"];
 class Component extends DCLogic {
-  state = { lang: (() => { try { return localStorage.getItem("tact-lang") || "en"; } catch (e) { return "en"; } })(), page: (() => { try { const m = /^#\/([a-z]+)$/.exec(location.hash); if (m && ROUTES.includes(m[1])) return m[1] === "history" ? "about" : m[1]; const s = sessionStorage.getItem("tact-page"); return s === "history" ? "about" : (s && (ROUTES.includes(s) || s === "legal") ? s : "home"); } catch (e) { return "home"; } })(), legalIdx: (() => { try { return +(sessionStorage.getItem("tact-legal") || 0); } catch (e) { return 0; } })(), openSector: 0, openRow: 1, caseIdx: 0, t: 0, intro: (() => { try { return !window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return true; } })(), w: typeof window !== "undefined" ? window.innerWidth : 1200, menuOpen: false, slide: 0, hoverService: -1, showSvcSub: false };
+  state = { lang: (() => { try { return localStorage.getItem("tact-lang") || "en"; } catch (e) { return "en"; } })(), page: (() => { try { const m = /^#\/([a-z]+)$/.exec(location.hash); if (m && ROUTES.includes(m[1])) return m[1] === "history" ? "about" : m[1]; const s = sessionStorage.getItem("tact-page"); return s === "history" ? "about" : (s && (ROUTES.includes(s) || s === "legal") ? s : "home"); } catch (e) { return "home"; } })(), legalIdx: (() => { try { return +(sessionStorage.getItem("tact-legal") || 0); } catch (e) { return 0; } })(), openSector: 0, openRow: 1, caseIdx: 0, t: 0, intro: (() => { try { return !window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return true; } })(), w: typeof window !== "undefined" ? window.innerWidth : 1200, menuOpen: false, slide: 0, hoverService: -1, showSvcSub: false, homeSector: 0 };
 
   applyDir() {
     const ar = this.state.lang === "ar";
@@ -2853,7 +2945,7 @@ class Component extends DCLogic {
   }
   componentDidMount() {
     setTimeout(() => this.homeDevCheck(), 0);
-    this._orbT = setInterval(() => { if (this.state.page === "home" && !document.hidden) this.setState((s) => ({ orbD: ((s.orbD || 0) + 1) % 5 })); }, 7000);
+    this._orbT = setInterval(() => { if (this.state.page === "home" && !document.hidden && !this._secUserHover) { const tot = (this.state.lang === "ar" ? SECTORS_AR : SECTORS_EN).length; this.setState((s) => ({ homeSector: ((s.homeSector || 0) + 1) % tot })); } }, 6000);
     this.hsMount();
     this._vidT = setInterval(() => { document.querySelectorAll("video[autoplay]").forEach((v) => { v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = true; if (v.ended) v.currentTime = 0; if (v.paused && v.readyState >= 2) v.play().catch(() => {}); }); }, 800);
     { let n = 0, last = -1; const iv = setInterval(() => { const c = Object.keys(window.TACT_AR || {}).length; if (c !== last) { last = c; if (c) this.forceUpdate(); } if (++n > 60) clearInterval(iv); }, 120); }
@@ -4125,7 +4217,7 @@ class Component extends DCLogic {
       ...(() => { const n = new Date(), d = n.getFullYear() === 2026 ? n : new Date(2026, 0, 1), nx = new Date(d.getTime() + 864e5); return { calDay: String(d.getDate()).padStart(2, "0"), calNext: String(nx.getDate()).padStart(2, "0") }; })(),
       calBd: page === "calendar" ? "#f15d2a" : "rgba(247,245,242,.22)",
       calBg: page === "calendar" ? "#f15d2a" : "rgba(247,245,242,.04)",
-      calInk: page === "calendar" ? "#ffffff" : "#f7f5f2", goWork: this.go("work"),
+      calInk: page === "calendar" ? "#ffffff" : "#f7f5f2", goWork: this.go("work"), goSectors: this.go("sectors"),
       showLang: this.props.showLangToggle ?? true,
       marquee: (() => {
         const words = ar ? ["استراتيجية", "محتوى", "حملات", "تغطيات", "تحليلات", "مجتمع", "إنتاج", "مؤثرون", "تقارير", "شراء إعلامي"] : ["Strategy", "Content", "Campaigns", "Coverage", "Analytics", "Community", "Production", "Influencers", "Reporting", "Media buying"];
@@ -4204,6 +4296,11 @@ class Component extends DCLogic {
         };
       })(),
       stats: STATS.map((s) => ({ shown: (s.decimals ? (s.target * tNum).toFixed(s.decimals) : this.fmt(s.target * tNum)) + s.suffix, label: s.label })),
+      statsHeadline: ar ? "أرقام تلخّص مسيرة الأثر وصناعة القيمة" : "Numbers that define our digital impact",
+      statsSub: ar ? "عشر سنوات من القيادة في الاتصال الرقمي — استراتيجيات متقدمة وحملات وطنية تصل إلى الملايين بمقاييس دقيقة." : "Ten years of digital leadership — innovative strategies and national campaigns reaching millions with precision.",
+      statsHeroBadge: ar ? "مقياس الأثر السنوي" : "Annual Impact Milestone",
+      statsHeroActivity: ar ? "تفاعل وتأثير مستمر" : "Live digital engagement",
+      statsHeroDesc: ar ? "نصل برسائل وفعاليات شركائنا إلى مليارات المشاهدات عبر استراتيجيات محتوى متقدمة وتفاعل مجتمعي لحظي ومدروس." : "Connecting partner campaigns and national milestones with billions of viewers across digital channels through purpose-built creative strategies.",
       statsHero: { shown: "+" + Math.round(14 * tNum) + "B", label: STATS[0].label, labelYear: ar ? STATS[0].label : STATS[0].label + " each year" },
       statsRows: STATS.slice(1).map((s, i) => {
         const v = s.decimals ? (s.target * tNum).toFixed(s.decimals) : this.fmt(s.target * tNum);
@@ -4266,22 +4363,46 @@ class Component extends DCLogic {
           toggle: () => this.setState({ openRow: open ? -1 : i })
         };
       }),
-      ...(() => {
-        const D = this.state.orbD || 0, R0 = 294, all = [];
-        SECTORS.forEach((s, si) => s.clients.forEach((n, j) => all.push({ n, si, j, id: clientLogoId(n) })));
-        const sz = (x) => { const r = LOGO_SVG[x.id] || 2.0;
-          let hh = Math.sqrt(5600 / r); hh = Math.max(34, Math.min(50, hh)); let ww = hh * r; if (ww > 158) { ww = 158; hh = ww / r; }
-          return { w: Math.round(ww), h: Math.round(hh), bg: logoItem(x.n, x.id).svgBg + " center / contain no-repeat", txt: LOGO_SVG[x.id] ? "" : x.n, f: "none" }; };
-        const act = (SECTORS[D] && SECTORS[D].clients.length) ? SECTORS[D].clients.length : 1;
-        const ow = Math.max(280, Math.min(760, (w || 1200) - 56));
+      homeSectorActive: this.state.homeSector || 0,
+      homeSectors: SECTORS.map((s, i) => {
+        const active = i === (this.state.homeSector || 0);
+        const cliLogos = s.clients.map((c) => {
+          const item = logoItem(c, clientLogoId(c));
+          return {
+            name: c,
+            hasLogo: item.hasSvg,
+            svgBg: item.svgBg
+          };
+        });
         return {
-          orbW: ow, orbS: ow / 760,
-          orbRing: all.map((x, k) => { const on = x.si === D, ang = on ? (x.j / act) * 360 - 90 : (k / (all.length || 1)) * 360, rad = on ? R0 : R0 + 60;
-            return { name: x.n, ...sz(x), pos: "rotate(" + ang + "deg) translate(" + rad + "px) rotate(" + (-ang) + "deg)", sc: on ? 1 : 0.65, op: on ? 1 : 0.18, d: on ? (x.j * 80) + "ms" : "0ms" }; }),
-          orbCenter: SECTORS.map((s, i) => ({ name: s.name, dir: ar ? "rtl" : "ltr", ah: i === D ? "false" : "true", body: ar ? (s.clients.length === 1 ? "عميل واحد" : s.clients.length + " عملاء") : s.clients.length + (s.clients.length === 1 ? " client" : " clients"), op: i === D ? 1 : 0, tf: i === D ? "none" : "translateY(8px)" })),
-          orbChips: SECTORS.map((s, i) => ({ name: s.name, pressed: i === D ? "true" : "false", bd: i === D ? "#f15d2a" : "rgba(40,40,41,.12)", bgc: i === D ? "#f15d2a" : "#ffffff", ink: i === D ? "#ffffff" : "#282829", go: () => { clearInterval(this._orbT); this.setState({ orbD: i }); } }))
+          idx: i,
+          name: s.name,
+          body: s.body,
+          active,
+          folded: !active,
+          flex: active ? "3.8" : "0 0 68px",
+          minW: active ? "350px" : "64px",
+          bg: active ? "#282829" : "#ffffff",
+          fg: active ? "#f7f5f2" : "#282829",
+          mBg: active ? "#282829" : "#ffffff",
+          mFg: active ? "#f7f5f2" : "#282829",
+          mIconRot: active ? "rotate(45deg)" : "rotate(0deg)",
+          clients: cliLogos,
+          onEnter: () => { this._secUserHover = true; this.setState({ homeSector: i }); },
+          onClick: () => { this._secUserHover = true; this.setState({ homeSector: i }); }
         };
-      })(),
+      }),
+      homeSectorChips: SECTORS.map((s, i) => {
+        const active = i === (this.state.homeSector || 0);
+        return {
+          name: s.name,
+          active,
+          bg: active ? "#f15d2a" : "#ffffff",
+          fg: active ? "#ffffff" : "#282829",
+          border: active ? "1px solid #f15d2a" : "1px solid rgba(40,40,41,.12)",
+          go: () => { this._secUserHover = true; this.setState({ homeSector: i }); }
+        };
+      }),
       sectors: SECTORS.map((s, i) => {
         const open = i === openSector;
         return {
