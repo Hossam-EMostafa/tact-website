@@ -1,4 +1,9 @@
 Object.assign(window.TACT_AR = window.TACT_AR || {
+"Let’s build your digital success story.": "لنبدأ اليوم صياغة قصة نجاحك الرقمية",
+"Let's build your digital success story.": "لنبدأ اليوم صياغة قصة نجاحك الرقمية",
+"Let’s build your digital success story": "لنبدأ اليوم صياغة قصة نجاحك الرقمية",
+"Let's build your digital success story": "لنبدأ اليوم صياغة قصة نجاحك الرقمية",
+"We work with organizations across sectors, each with its own priorities and challenges. Our specialist teams tailor their approach to each sector and adapt to projects of different sizes. That flexibility lets us manage several projects and workstreams at once while maintaining the same standard of quality across them.": "نعمل مع جهات ومشاريع تتنوع في مجالاتها، وأهدافها، وحجمها، من خلال فرق متخصصة ومنهجية عمل مرنة تمكّننا من إدارة عدة مشاريع ومسارات في وقت واحد، مع فهم خصوصية كل قطاع، والحفاظ على جودة المخرجات",
 "The Royal Institute of Traditional Arts": "المعهد الملكي للفنون التقليدية",
 "Theater and Performing Arts Commission": "هيئة المسرح والفنون الأدائية",
 "Saudi Games": "دورة الألعاب السعودية",

@@ -1,0 +1,7 @@
+wordpress/
+wordpress-build/
+*.zip
+tools/
+.agents/
+.gemini/
+excel_content_extracted.json

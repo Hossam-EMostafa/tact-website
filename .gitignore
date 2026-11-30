@@ -15,3 +15,12 @@ backups/
 scripts/
 .vercel
 wordpress/build/
+wordpress/
+wordpress-build/
+*.zip
+excel_content_extracted.json
+.agents/
+.gemini/
+assets/history-2014-attached.jpg
+assets/stories/impact-makers-2026.png
+tools/

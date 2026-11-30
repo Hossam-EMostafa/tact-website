@@ -208,8 +208,8 @@
   [dir="rtl"] [data-hs-text] h1 span { overflow: visible !important; }
   [dir="rtl"] h1:not([data-lines]) { font-size: clamp(34px, 4.8vw, 76px) !important; line-height: 1.1 !important; padding-bottom: .06em; }
   [dir="rtl"] [data-ab-intro] { max-width: 95ch !important; font-size: clamp(19px, 1.5vw, 23px) !important; line-height: 1.85 !important; }
-  [dir="rtl"] [data-ab-words] p { font-size: clamp(18px, 1.9vw, 28px) !important; line-height: 1.85 !important; text-align: justify !important; text-justify: inter-word !important; }
-  [dir="ltr"] [data-ab-words] p { font-size: clamp(18px, 1.9vw, 28px) !important; line-height: 1.85 !important; }
+  [dir="rtl"] [data-ab-words] p { font-size: clamp(17px, 1.65vw, 24px) !important; line-height: 1.9 !important; text-align: start !important; }
+  [dir="ltr"] [data-ab-words] p { font-size: clamp(17px, 1.65vw, 24px) !important; line-height: 1.85 !important; text-align: start !important; }
   [dir="rtl"] [data-ab-card] h2 { font-size: clamp(48px, 8vw, 140px) !important; line-height: 1.3 !important; }
   [dir="rtl"] [data-ar-mq] { font-size: clamp(44px, 6.4vw, 104px) !important; line-height: 1.55 !important; }
   [dir="rtl"] h2 { line-height: 1.32 !important; }
@@ -260,7 +260,7 @@
   .h-line > span { display: block; transform-origin: 0 100%; animation: tact-rise 1.15s var(--ease-out) backwards; animation-delay: calc(var(--hd, 0s) + var(--i, 0) * 90ms); }
   .tact-progress { transform-origin: 0 50%; }
   .lang-thumb { position: absolute; top: 3px; bottom: 3px; inset-inline-start: 3px; width: calc(50% - 3px); border-radius: 99px; transition: transform .45s var(--ease-out), background .4s; }
-  .nav-btn::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; transform: scale(.82); transition: opacity .25s ease, transform .4s var(--ease-out); pointer-events: none; }
+  .nav-btn::before { display: none; }
   .arw { display: inline-grid; overflow: hidden; line-height: 1; }
   .arw > i { grid-area: 1 / 1; font-style: normal; transition: transform .45s var(--ease-out); }
   .arw > i + i { transform: translateX(-130%); }
@@ -272,7 +272,7 @@
   .sec-dark::after, .sec-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(241,93,42,.17), transparent 70%); opacity: 0; transition: opacity .45s ease; }
   .sec-card::after { background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(241,93,42,.09), transparent 70%); }
   .val-card { position: relative; isolation: isolate; }
-  .val-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #4cc0af; transform: scaleY(0); transform-origin: 50% 100%; transition: transform .6s var(--ease-out); }
+  .val-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #f15d2a; transform: scaleY(0); transform-origin: 50% 100%; transition: transform .6s var(--ease-out); }
   .val-card .val-n { display: inline-block; transition: transform .5s var(--ease-out); }
   .award-row { position: relative; }
   .award-row::before { content: ""; position: absolute; inset-inline-start: 0; top: -1px; bottom: -1px; width: 3px; background: #f15d2a; transform: scaleY(0); transform-origin: 50% 0; transition: transform .5s var(--ease-out); }
@@ -292,14 +292,15 @@
   .play-ring { position: absolute; inset: 0; border-radius: 99px; border: 1.5px solid #f15d2a; animation: tact-ring 2.4s var(--ease-out) infinite; pointer-events: none; }
   button:active, a[href]:active { scale: .97; }
   @media (hover: hover) and (pointer: fine) {
-    .nav-btn:hover::before { opacity: .09; transform: none; }
+    .nav-btn:hover { color: #f15d2a !important; }
     .btn-x:hover .arw > i:first-child { transform: translateX(130%); }
     .btn-x:hover .arw > i + i { transform: none; }
     button:hover > .up-arw > i { animation: tact-hop .6s var(--ease-out); }
     a:hover .arw-d { transform: translate(2px, -2px); }
-    .svc-row:hover .svc-t { transform: translateX(10px); }
-    .svc-row:hover .svc-n { transform: translateX(4px); opacity: 1 !important; color: #f15d2a; }
-    .stat-row:hover .stat-n { color: #4cc0af; transform: translateX(-6px); }
+    .svc-row:hover .svc-t { transform: translateX(6px); }
+    .svc-row:hover .svc-n { opacity: 1 !important; color: #f15d2a; }
+    .stat-row:hover { background: rgba(247,245,242,.08) !important; border-color: rgba(241,93,42,.45) !important; transform: translateY(-2px); }
+    .stat-row:hover .stat-n { color: #f15d2a !important; }
     .sec-dark:hover::after, .sec-card:hover::after { opacity: 1; }
     .val-card:hover::before { transform: scaleY(1); }
     .val-card:hover .val-n { transform: translateX(8px); }
@@ -311,10 +312,8 @@
   [dir="rtl"] .arw > i + i { transform: translateX(130%); }
   [dir="rtl"] .btn-x:hover .arw > i:first-child { transform: translateX(-130%); }
   [dir="rtl"] .btn-x:hover .arw > i + i { transform: none; }
-  [dir="rtl"] .svc-row:hover .svc-t { transform: translateX(-10px); }
-  [dir="rtl"] .svc-row:hover .svc-n { transform: translateX(-4px); }
+  [dir="rtl"] .svc-row:hover .svc-t { transform: translateX(-6px); }
   [dir="rtl"] .val-card:hover .val-n { transform: translateX(-8px); }
-  [dir="rtl"] .stat-row:hover .stat-n { transform: translateX(6px); }
   [dir="rtl"] .iso-card .iso-bar { transform-origin: 100% 50%; }
   [dir="rtl"] .award-row .award-m { transform-origin: 0 50%; }
   [dir="rtl"] .h-line > span { transform-origin: 100% 100%; }
@@ -354,46 +353,46 @@
     </div>
   </sc-if>
 
-  <header style="position: fixed; top: 0; left: 0; right: 0; z-index: 60; background: {{ hdrBg }}; backdrop-filter: {{ hdrBlur }}; border-bottom: {{ hdrBorder }}; box-shadow: {{ headerShadow }}; transition: background .4s ease, border-color .4s ease, box-shadow .3s, backdrop-filter .4s;">
-    <div style="max-width: 1320px; margin: 0 auto; padding: {{ hdrPad }}; display: flex; align-items: center; gap: 24px; transition: padding .4s cubic-bezier(.2,.75,.2,1);">
-      <div onClick="{{ goHome }}" style="display: flex; align-items: center; cursor: pointer; user-select: none; transition: transform .3s;" style-hover="transform: scale(1.04);">
-        <div class="tact-logo-hov" style="position: relative; height: {{ logoH }}; transition: height .4s cubic-bezier(.2,.75,.2,1);">
-          <svg ref="{{ hdrLogoRef }}" onMouseEnter="{{ logoHoverOn }}" onMouseLeave="{{ logoHoverOff }}" viewBox="0 0 157 41" role="img" aria-label="{{ tx.k76 }}" style="height: 100%; width: auto; display: block; overflow: visible; aspect-ratio: 157 / 41; color: {{ logoInk }}; transition: color .4s ease;"><sc-for list="{{ logoPaths }}" as="p" hint-placeholder-count="18"><path data-lw="{{ p.w }}" d="{{ p.d }}" fill="{{ p.f }}" style="stroke: {{ p.s }}; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path></sc-for></svg>
-          
+  <header style="position: fixed; top: 0; left: 0; right: 0; z-index: 60; background: {{ hdrBg }}; backdrop-filter: {{ hdrBlur }}; border-bottom: {{ hdrBorder }}; box-shadow: {{ headerShadow }}; transition: background .35s ease, border-color .35s ease, box-shadow .3s, backdrop-filter .35s;">
+    <div dir="ltr" style="max-width: 1320px; margin: 0 auto; padding: {{ hdrPad }}; display: flex; align-items: center; justify-content: space-between; gap: 20px; transition: padding .35s cubic-bezier(.2,.75,.2,1);">
+      <div onClick="{{ goHome }}" style="display: flex; align-items: center; flex: 0 0 auto; cursor: pointer; user-select: none; transition: transform .3s;" style-hover="transform: scale(1.03);">
+        <div class="tact-logo-hov" style="position: relative; height: {{ logoH }}; transition: height .35s cubic-bezier(.2,.75,.2,1);">
+          <svg ref="{{ hdrLogoRef }}" onMouseEnter="{{ logoHoverOn }}" onMouseLeave="{{ logoHoverOff }}" viewBox="0 0 157 41" role="img" aria-label="{{ tx.k76 }}" style="height: 100%; width: auto; display: block; overflow: visible; aspect-ratio: 157 / 41; color: {{ logoInk }}; transition: color .35s ease;"><sc-for list="{{ logoPaths }}" as="p" hint-placeholder-count="18"><path data-lw="{{ p.w }}" d="{{ p.d }}" fill="{{ p.f }}" style="stroke: {{ p.s }}; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path></sc-for></svg>
         </div>
       </div>
 
-      <nav style="display: {{ navDisplay }}; align-items: center; gap: 2px; margin: 0 auto; background: {{ railBg }}; border-radius: 99px; padding: 4px; transition: background .4s;">
+      <nav dir="{{ isAr ? 'rtl' : 'ltr' }}" style="display: {{ navDisplay }}; align-items: center; gap: 22px; margin: 0; padding: 0;">
         <sc-for list="{{ nav }}" as="item" hint-placeholder-count="7">
           <div class="nav-item" onMouseEnter="{{ onNavEnter }}" onMouseLeave="{{ onNavLeave }}">
-            <a class="nav-btn" href="{{ item.href }}" aria-haspopup="{{ item.popup }}" onClick="{{ item.go }}" style="position: relative; border: 0; background: transparent; color: {{ item.ink }}; font-family: inherit; font-size: 13.5px; font-weight: 500; letter-spacing: .02em; padding: 10px 16px 11px; border-radius: 99px; cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 7px; transition: color .25s;" style-hover="color: {{ item.hov }};">
+            <a class="nav-btn" href="{{ item.href }}" aria-haspopup="{{ item.popup }}" onClick="{{ item.go }}" style="position: relative; border: 0; background: transparent; color: {{ item.ink }}; font-family: inherit; font-size: 13.5px; font-weight: 500; letter-spacing: .01em; padding: 10px 2px 12px; cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 6px; transition: color .25s;" style-hover="color: {{ item.hov }};">
               {{ item.label }}
-              <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="display: {{ item.caretDisplay }}; width: 10px; height: 10px; opacity: .8;"><path d="M5 9l7 6 7-6"></path></svg>
-              <span style="position: absolute; left: 50%; bottom: 5px; width: 4px; height: 4px; margin-left: -2px; border-radius: 99px; background: #f15d2a; opacity: {{ item.dotOp }}; transition: opacity .3s;"></span>
+              <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="display: {{ item.caretDisplay }}; width: 10px; height: 10px; opacity: .75;"><path d="M5 9l7 6 7-6"></path></svg>
+              <span style="position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: #f15d2a; opacity: {{ item.dotOp }}; transition: opacity .25s;"></span>
             </a>
-            <div class="nav-panel" style="display: {{ item.panelDisplay }}; position: absolute; top: calc(100% + 12px); left: 50%; flex-direction: column; min-width: 244px; background: #282829; border: 1px solid rgba(247,245,242,.14); border-radius: 16px; padding: 8px; box-shadow: 0 26px 60px rgba(40,40,41,.4); z-index: 70;">
+            <div class="nav-panel" style="display: {{ item.panelDisplay }}; position: absolute; top: calc(100% + 12px); left: 50%; flex-direction: column; min-width: 230px; background: #282829; border: 1px solid rgba(247,245,242,.14); border-radius: 14px; padding: 8px; box-shadow: 0 26px 60px rgba(0,0,0,.45); z-index: 70;">
               <sc-for list="{{ item.children }}" as="c" hint-placeholder-count="5">
-                <a href="{{ c.href }}" onClick="{{ c.go }}" style="display: block; border: 0; background: transparent; color: rgba(247,245,242,.82); font-family: inherit; font-size: 13.5px; font-weight: 500; text-align: left; padding: 11px 14px; border-radius: 10px; cursor: pointer; white-space: nowrap; transition: background .2s, color .2s, padding-left .25s;" style-hover="background: rgba(247,245,242,.08); color: #f15d2a; padding-left: 20px;">{{ c.label }}</a>
+                <a href="{{ c.href }}" onClick="{{ c.go }}" style="display: block; border: 0; background: transparent; color: rgba(247,245,242,.82); font-family: inherit; font-size: 13.5px; font-weight: 500; text-align: start; padding: 11px 14px; border-radius: 9px; cursor: pointer; white-space: nowrap; transition: background .2s, color .2s, padding-inline-start .25s;" style-hover="background: rgba(247,245,242,.08); color: #f15d2a; padding-inline-start: 20px;">{{ c.label }}</a>
               </sc-for>
             </div>
           </div>
         </sc-for>
       </nav>
 
-      <a class="cal-btn" href="#/calendar" onClick="{{ goCalendar }}" onMouseEnter="{{ logoHoverOn }}" onMouseLeave="{{ logoHoverOff }}" onFocus="{{ logoHoverOn }}" onBlur="{{ logoHoverOff }}" aria-label="{{ calLabel }}" style="display: {{ navDisplay }}; align-items: center; gap: 9px; flex: 0 0 auto; padding: 10px 18px 10px 14px; border-radius: 99px; background: #f15d2a; color: #fff; font-size: 13.5px; font-weight: 600; white-space: nowrap; transition: background .3s, color .3s, transform .45s cubic-bezier(.23,1,.32,1);" style-hover="background: #f7f5f2; color: #282829; transform: translateY(-2px);">
-        <svg data-draw="" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; display: block; flex: 0 0 18px; overflow: visible;"><path d="M5 4.5h14A2.5 2.5 0 0121.5 7v12a2.5 2.5 0 01-2.5 2.5H5A2.5 2.5 0 012.5 19V7A2.5 2.5 0 015 4.5zM4.5 10v9a.5.5 0 00.5.5h14a.5.5 0 00.5-.5v-9z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M7.5 2.25a1 1 0 011 1v3a1 1 0 01-2 0v-3a1 1 0 011-1z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M16.5 2.25a1 1 0 011 1v3a1 1 0 01-2 0v-3a1 1 0 011-1z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M6.75 12h2.5v2.25h-2.5z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M10.75 12h2.5v2.25h-2.5z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M14.75 12h2.5v2.25h-2.5z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M6.75 15.75h2.5V18h-2.5z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M10.75 15.75h2.5V18h-2.5z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path></svg>
-        <span style="display: block;">{{ calLabel }}</span>
-      </a>
+      <div dir="ltr" style="display: flex; align-items: center; gap: 14px; flex: 0 0 auto;">
+        <span aria-hidden="true" style="display: {{ navDisplay }}; width: 1px; height: 18px; background: rgba(247,245,242,.16);"></span>
+        <a class="cal-btn" dir="{{ isAr ? 'rtl' : 'ltr' }}" href="#/calendar" onClick="{{ goCalendar }}" onMouseEnter="{{ logoHoverOn }}" onMouseLeave="{{ logoHoverOff }}" onFocus="{{ logoHoverOn }}" onBlur="{{ logoHoverOff }}" aria-label="{{ calLabel }}" style="display: {{ navDisplay }}; align-items: center; gap: 8px; flex: 0 0 auto; padding: 7px 14px; border-radius: 6px; border: 1px solid {{ calBd }}; background: {{ calBg }}; color: {{ calInk }}; font-size: 13px; font-weight: 500; white-space: nowrap; transition: background .25s, border-color .25s, color .25s;" style-hover="background: #f15d2a; border-color: #f15d2a; color: #ffffff;">
+          <svg data-draw="" viewBox="0 0 24 24" aria-hidden="true" style="width: 15px; height: 15px; display: block; flex: 0 0 15px; overflow: visible;"><path d="M5 4.5h14A2.5 2.5 0 0121.5 7v12a2.5 2.5 0 01-2.5 2.5H5A2.5 2.5 0 012.5 19V7A2.5 2.5 0 015 4.5zM4.5 10v9a.5.5 0 00.5.5h14a.5.5 0 00.5-.5v-9z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M7.5 2.25a1 1 0 011 1v3a1 1 0 01-2 0v-3a1 1 0 011-1z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M16.5 2.25a1 1 0 011 1v3a1 1 0 01-2 0v-3a1 1 0 011-1z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M6.75 12h2.5v2.25h-2.5z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M10.75 12h2.5v2.25h-2.5z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M14.75 12h2.5v2.25h-2.5z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M6.75 15.75h2.5V18h-2.5z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M10.75 15.75h2.5V18h-2.5z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path></svg>
+          <span style="display: block;">{{ calLabel }}</span>
+        </a>
 
-      <div style="display: flex; align-items: center; gap: 12px; margin-left: auto;">
         <sc-if value="{{ showLang }}" hint-placeholder-val="{{ true }}">
-          <div style="position: relative; display: {{ langDisplay }}; align-items: center; border: 1px solid {{ langBorder }}; border-radius: 99px; padding: 3px; font-size: 12px; font-weight: 500; transition: border-color .4s;">
-            <span class="lang-thumb" style="background: {{ thumbBg }}; transform: translateX({{ langX }});"></span>
-            <button onClick="{{ setEn }}" aria-label="{{ tx.k77 }}" aria-pressed="{{ enPressed }}" style="position: relative; flex: 1 1 0; min-width: 38px; border: 0; font-family: inherit; font-size: 12px; font-weight: 500; padding: 5px 11px; border-radius: 99px; background: transparent; color: {{ enFg }}; cursor: pointer; transition: color .4s;">EN</button>
-            <button onClick="{{ setAr }}" aria-label="العربية" aria-pressed="{{ arPressed }}" style="position: relative; flex: 1 1 0; min-width: 38px; border: 0; font-family: inherit; font-size: 13px; font-weight: 500; padding: 5px 11px; border-radius: 99px; background: transparent; color: {{ arFg }}; cursor: pointer; transition: color .4s;">ع</button>
+          <div data-lang-switcher="" dir="ltr" style="position: relative; display: {{ langDisplay }}; align-items: center; border: 1px solid {{ langBorder }}; border-radius: 6px; padding: 3px; font-size: 12px; font-weight: 600; transition: border-color .35s;">
+            <span class="lang-thumb" style="border-radius: 4px; background: {{ thumbBg }}; transform: translateX({{ langX }});"></span>
+            <button onClick="{{ setEn }}" aria-label="{{ tx.k77 }}" aria-pressed="{{ enPressed }}" style="position: relative; flex: 1 1 0; min-width: 36px; border: 0; font-family: inherit; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 4px; background: transparent; color: {{ enFg }}; cursor: pointer; transition: color .3s;">EN</button>
+            <button onClick="{{ setAr }}" aria-label="العربية" aria-pressed="{{ arPressed }}" style="position: relative; flex: 1 1 0; min-width: 36px; border: 0; font-family: inherit; font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 4px; background: transparent; color: {{ arFg }}; cursor: pointer; transition: color .3s;">ع</button>
           </div>
         </sc-if>
-        <button data-menu-btn="" aria-expanded="{{ menuExpanded }}" aria-controls="tact-menu" onClick="{{ toggleMenu }}" style="display: {{ burgerDisplay }}; align-items: center; gap: 10px; border: 1px solid {{ burgerBorder }}; background: transparent; color: {{ burgerInk }}; font-family: inherit; font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; padding: 10px 15px; border-radius: 99px; cursor: pointer; white-space: nowrap; transition: all .25s;" style-hover="border-color: #f15d2a; color: #f15d2a;">{{ menuLabel }}</button>
+        <button data-menu-btn="" aria-expanded="{{ menuExpanded }}" aria-controls="tact-menu" onClick="{{ toggleMenu }}" style="display: {{ burgerDisplay }}; align-items: center; gap: 10px; border: 1px solid {{ burgerBorder }}; background: transparent; color: {{ burgerInk }}; font-family: inherit; font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; padding: 9px 14px; border-radius: 6px; cursor: pointer; white-space: nowrap; transition: all .25s;" style-hover="border-color: #f15d2a; color: #f15d2a;">{{ menuLabel }}</button>
       </div>
     </div>
     <div class="tact-progress" style="height: 2px; background: #f15d2a; width: 100%; transform: scaleX({{ progressS }}); transition: transform .12s linear;"></div>
@@ -403,7 +402,7 @@
     <div id="tact-menu" data-overlay="" role="dialog" aria-modal="true" aria-label="{{ menuLabel }}" style="position: fixed; inset: 0; z-index: 55; background: #282829; padding: 96px 28px 32px; display: flex; flex-direction: column; overflow-y: auto; -webkit-overflow-scrolling: touch; animation: tact-slide-in .4s cubic-bezier(.2,.75,.2,1);">
       <div style="display: flex; flex-direction: column; border-top: 1px solid rgba(247,245,242,.16);">
         <sc-for list="{{ nav }}" as="item" hint-placeholder-count="6">
-          <a href="{{ item.href }}" onClick="{{ item.go }}" style="border: 0; border-bottom: 1px solid rgba(247,245,242,.16); background: transparent; color: #f7f5f2; font-family: inherit; text-align: left; cursor: pointer; padding: 13px 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: baseline; transition: padding-left .3s, color .3s;" style-hover="padding-left: 14px; color: #f15d2a;">
+          <a href="{{ item.href }}" onClick="{{ item.go }}" style="border: 0; border-bottom: 1px solid rgba(247,245,242,.16); background: transparent; color: #f7f5f2; font-family: inherit; text-align: start; cursor: pointer; padding: 13px 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: baseline; transition: padding-inline-start .3s, color .3s;" style-hover="padding-inline-start: 14px; color: #f15d2a;">
             <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .18em; color: #f15d2a;">{{ item.num }}</span>
             <span style="font-size: clamp(24px, 5vw, 34px); line-height: 1.05; letter-spacing: -.035em; font-weight: 600;">{{ item.label }}</span>
           </a>
@@ -414,7 +413,7 @@
         <p style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #f15d2a; margin: 0 0 10px;">{{ t.company }}</p>
         <div style="display: flex; flex-direction: column; border-top: 1px solid rgba(247,245,242,.16);">
           <sc-for list="{{ companyNav }}" as="c" hint-placeholder-count="5">
-            <a href="{{ c.href }}" onClick="{{ c.go }}" style="border: 0; border-bottom: 1px solid rgba(247,245,242,.16); background: transparent; color: rgba(247,245,242,.82); font-family: inherit; text-align: left; cursor: pointer; padding: 12px 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: baseline; transition: padding-left .3s, color .3s;" style-hover="padding-left: 14px; color: #f15d2a;">
+            <a href="{{ c.href }}" onClick="{{ c.go }}" style="border: 0; border-bottom: 1px solid rgba(247,245,242,.16); background: transparent; color: rgba(247,245,242,.82); font-family: inherit; text-align: start; cursor: pointer; padding: 12px 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: baseline; transition: padding-inline-start .3s, color .3s;" style-hover="padding-inline-start: 14px; color: #f15d2a;">
               <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .18em; color: rgba(241,93,42,.8);">{{ c.num }}</span>
               <span style="font-size: clamp(18px, 3.4vw, 24px); line-height: 1.15; letter-spacing: -.03em; font-weight: 600;">{{ c.label }}</span>
             </a>
@@ -427,8 +426,8 @@
           <a href="https://www.instagram.com/tactsa/" style="border: 1px solid rgba(247,245,242,.28); border-radius: 99px; padding: 8px 14px; font-size: 12.5px; color: #f7f5f2; transition: all .25s;" style-hover="background: #f15d2a; border-color: #f15d2a; color: #fff;">Instagram</a>
           <a href="https://www.linkedin.com/company/tact-digital-communication/" style="border: 1px solid rgba(247,245,242,.28); border-radius: 99px; padding: 8px 14px; font-size: 12.5px; color: #f7f5f2; transition: all .25s;" style-hover="background: #f15d2a; border-color: #f15d2a; color: #fff;">LinkedIn</a>
           <a href="https://x.com/tactSA" style="border: 1px solid rgba(247,245,242,.28); border-radius: 99px; padding: 8px 14px; font-size: 12.5px; color: #f7f5f2; transition: all .25s;" style-hover="background: #f15d2a; border-color: #f15d2a; color: #fff;">X</a>
-          <div style="display: flex; align-items: center; border: 1px solid rgba(247,245,242,.28); border-radius: 99px; padding: 3px;">
-            <button onClick="{{ setEn }}" aria-label="{{ tx.k77 }}" aria-pressed="{{ enPressed }}" style="border: 0; font-family: inherit; font-size: 12px; font-weight: 500; padding: 6px 12px; border-radius: 99px; background: {{ enBg }}; color: {{ enFg }}; cursor: pointer;">EN</button>
+          <div dir="ltr" style="display: flex; align-items: center; border: 1px solid rgba(247,245,242,.28); border-radius: 6px; padding: 3px;">
+            <button onClick="{{ setEn }}" aria-label="{{ tx.k77 }}" aria-pressed="{{ enPressed }}" style="border: 0; font-family: inherit; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 4px; background: {{ enBg }}; color: {{ enFg }}; cursor: pointer;">EN</button>
             <button onClick="{{ setAr }}" aria-label="العربية" aria-pressed="{{ arPressed }}" style="border: 0; font-family: inherit; font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 99px; background: {{ arBg }}; color: {{ arFg }}; cursor: pointer;">ع</button>
           </div>
         </div>
@@ -454,7 +453,6 @@
         <div style="position: absolute; inset: 0; z-index: 5; pointer-events: none;">
           <div data-hs-text="" style="position: absolute; left: 0; right: 0; top: 150px; bottom: 80px; display: flex; flex-direction: column; justify-content: safe flex-end;">
             <div style="width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 28px; box-sizing: border-box;">
-              <p style="margin: 0 0 18px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #4cc0af; max-width: 60ch;">{{ heroKicker }}</p>
               <h1 style="margin: 0 0 24px; font-size: clamp(28px, min(4.8vw, 8vh), 80px); line-height: 1.15; letter-spacing: -.045em; font-weight: 600;">
                 <span style="display: block; overflow: visible; padding-bottom: .2em;"><span>{{ heroLine1a }}</span> <span style="color: #f15d2a;">{{ heroLine1b }}</span></span>
                 <span style="display: block; overflow: visible; padding-bottom: .2em;"><span>{{ heroLine2 }}</span></span>
@@ -489,16 +487,16 @@
           <p style="margin: 0; font-size: 16px; line-height: 1.65; color: rgba(40,40,41,.66); max-width: 44ch;">{{ t.servicesIntro }}</p>
         </sc-if>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 56px; align-items: start;">
-        <div style="display: flex; flex-direction: column;">
-          <sc-for list="{{ serviceList }}" as="s" hint-placeholder-count="5">
-            <button class="svc-row" onClick="{{ s.go }}" style="border: 0; border-top: 1px solid {{ s.rule }}; background: transparent; color: {{ s.color }}; opacity: {{ s.opacity }}; font-family: inherit; text-align: left; cursor: pointer; padding: 16px 0 16px {{ s.pad }}; display: block; transition: opacity .3s, color .3s, padding-left .35s, border-color .3s;" style-hover="opacity: 1;">
-              <span class="svc-t" style="font-size: clamp(18px, 1.9vw, 27px); line-height: 1.12; letter-spacing: -.03em; font-weight: 600;">{{ s.title }}</span>
-            </button>
-          </sc-for>
-        </div>
-        <div data-swap-group="svc" style="position: relative; padding: 4px 0 8px;">
-          <div data-home-devs="" style="position: relative; margin-bottom: 30px; display: grid; grid-template-rows: auto;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; margin-bottom: 42px;">
+        <sc-for list="{{ serviceList }}" as="s" hint-placeholder-count="5">
+          <button type="button" class="svc-row" onClick="{{ s.go }}" aria-pressed="{{ s.pressed }}" style="border: 1px solid {{ s.rule }}; border-radius: 14px; background: {{ s.cardBg }}; color: {{ s.color }}; opacity: {{ s.opacity }}; font-family: inherit; text-align: start; cursor: pointer; padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; transition: opacity .25s, color .25s, background .25s, border-color .25s, transform .25s;" style-hover="opacity: 1; border-color: #f15d2a; transform: translateY(-2px);">
+            <span class="svc-n" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .16em; color: {{ s.numColor }};">{{ s.num }}</span>
+            <span class="svc-t" style="font-size: clamp(16px, 1.3vw, 19px); line-height: 1.25; letter-spacing: -.02em; font-weight: 600;">{{ s.title }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div data-swap-group="svc" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 48px; align-items: start;">
+          <div data-home-devs="" style="position: relative; display: grid; grid-template-rows: auto;">
             <div data-home-dev="0" aria-hidden="{{ hdHid0 }}" style="grid-area: 1 / 1; visibility: {{ hdVis0 }}; display: flex; flex-direction: column; min-height: 0;">
               <div data-dev="cal" style="position: relative; width: 100%; max-width: 100%; flex: 1; min-height: clamp(300px, 30vw, 440px); box-sizing: border-box; border-radius: 24px; background: #282829; color: #f7f5f2; border: 1px solid rgba(247,245,242,.1); box-shadow: 0 40px 80px -40px rgba(40,40,41,.5); padding: clamp(20px, 2.6vw, 30px); display: flex; flex-direction: column; gap: 18px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: rgba(247,245,242,.6);"><span>{{ tx.k6 }}</span></div>
@@ -558,45 +556,50 @@
               </div>
             </div>
           </div>
-          <h3 data-swap="" style="--sd: 1; margin: 0 0 16px; font-size: clamp(22px, 2.4vw, 32px); letter-spacing: -.03em; line-height: 1.1; font-weight: 600;">{{ activeService.title }}</h3>
-          <p data-swap="" style="--sd: 2; margin: 0 0 24px; font-size: 15.5px; line-height: 1.75; color: rgba(40,40,41,.75); max-width: 54ch;">{{ activeService.body }}</p>
-          <div data-swap="" style="--sd: 3; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px;">
-            <sc-for list="{{ activeService.subServices }}" as="sub" hint-placeholder-count="4">
-              <div style="border-top: 1px solid rgba(40,40,41,.18); padding-top: 10px; transition: border-color .25s ease;" style-hover="border-color: #f15d2a;">
-                <div style="font-size: 14px; font-weight: 600; color: #282829; margin-bottom: 4px;">{{ sub.title }}</div>
-                <div style="font-size: 12.5px; line-height: 1.55; color: rgba(40,40,41,.68);">{{ sub.desc }}</div>
-              </div>
-            </sc-for>
-          </div>
+        <div style="display: flex; flex-direction: column; justify-content: center; padding: 8px 0;">
+          <p data-swap="" style="--sd: 0; margin: 0 0 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .18em; color: #f15d2a;">{{ activeService.num }}</p>
+          <h3 data-swap="" style="--sd: 1; margin: 0 0 16px; font-size: clamp(24px, 2.6vw, 36px); letter-spacing: -.03em; line-height: 1.12; font-weight: 600;">{{ activeService.title }}</h3>
+          <p data-swap="" style="--sd: 2; margin: 0; font-size: 16px; line-height: 1.75; color: rgba(40,40,41,.76); max-width: 56ch;">{{ activeService.body }}</p>
+          <sc-if value="{{ svcSubOpen }}" hint-placeholder-val="{{ false }}">
+            <div data-home-subservices="" data-swap="" style="--sd: 3; margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px;">
+              <sc-for list="{{ activeService.subServices }}" as="sub" hint-placeholder-count="4">
+                <div style="border-top: 2px solid rgba(241,93,42,.35); padding-top: 12px; transition: border-color .25s ease;" style-hover="border-color: #f15d2a;">
+                  <div style="font-size: 14.5px; font-weight: 600; color: #282829; margin-bottom: 5px;">{{ sub.title }}</div>
+                  <div style="font-size: 13px; line-height: 1.6; color: rgba(40,40,41,.7);">{{ sub.desc }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
         </div>
       </div>
     </section>
 
     <section style="position: relative; background: #282829; color: #f7f5f2; padding: 100px 28px; overflow: hidden;">
       <div style="position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(247,245,242,.04) 0 1px, transparent 1px 16px);"></div>
-      <div style="position: relative; max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 64px; align-items: start;">
-        <div>
-          <p style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #4cc0af; margin: 0 0 22px;">{{ t.numbersKicker }}</p>
-          <sc-if value="{{ t.numbersHead }}">
-            <h2 data-reveal="" style="font-size: clamp(30px, 3.8vw, 52px); line-height: 1.06; letter-spacing: -.04em; font-weight: 600; margin: 0 0 34px; max-width: 18ch;">{{ t.numbersHead }}</h2>
-          </sc-if>
+      <div style="position: relative; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px 64px; align-items: end;">
           <div>
-            <div style="font-size: clamp(34px, 4.6vw, 72px); font-weight: 600; letter-spacing: -.045em; line-height: .95; color: #f15d2a; font-variant-numeric: tabular-nums; white-space: nowrap;">{{ statsHero.shown }}</div>
-            <div style="margin-top: 14px; font-size: 15px; letter-spacing: .01em; color: rgba(247,245,242,.75);">{{ statsHero.labelYear }}</div>
+            <p style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0 0 20px;">{{ t.numbersKicker }}</p>
+            <sc-if value="{{ t.numbersHead }}">
+              <h2 data-reveal="" style="font-size: clamp(32px, 4.2vw, 56px); line-height: 1.06; letter-spacing: -.04em; font-weight: 600; margin: 0; max-width: 18ch;">{{ t.numbersHead }}</h2>
+            </sc-if>
           </div>
-          <sc-if value="{{ t.numbersNote }}">
-            <p style="margin: 30px 0 0; max-width: 38ch; font-size: 14.5px; line-height: 1.7; color: rgba(247,245,242,.6);">{{ t.numbersNote }}</p>
-          </sc-if>
+          <div style="display: flex; flex-wrap: wrap; gap: 20px 44px; align-items: baseline;">
+            <div>
+              <div dir="ltr" style="font-size: clamp(44px, 5vw, 76px); font-weight: 600; letter-spacing: -.045em; line-height: .95; color: #f15d2a; font-variant-numeric: tabular-nums; white-space: nowrap;">{{ statsHero.shown }}</div>
+              <div style="margin-top: 10px; font-size: 15px; color: rgba(247,245,242,.78);">{{ statsHero.labelYear }}</div>
+            </div>
+            <sc-if value="{{ t.numbersNote }}">
+              <p style="margin: 0; max-width: 34ch; font-size: 14.5px; line-height: 1.7; color: rgba(247,245,242,.64);">{{ t.numbersNote }}</p>
+            </sc-if>
+          </div>
         </div>
-        <div data-count-group="numbers" style="display: flex; flex-direction: column;">
+        <div data-count-group="numbers" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px;">
           <sc-for list="{{ statsRows }}" as="st" hint-placeholder-count="6">
-            <div class="stat-row" data-reveal="" style="position: relative; border-bottom: 1px solid rgba(247,245,242,.18); padding: 20px 0 18px; display: grid; grid-template-columns: {{ st.gridCols }}; gap: 18px; align-items: baseline; transition: padding-left .3s, background .3s;" style-hover="padding-left: 14px; background: rgba(247,245,242,.05);">
-              <sc-if value="{{ st.num }}">
-                <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .16em; color: rgba(247,245,242,.45);">{{ st.num }}</span>
-              </sc-if>
-              <span style="font-size: 15px; line-height: 1.4; color: rgba(247,245,242,.82);">{{ st.label }}</span>
-              <span class="stat-n" dir="{{ isAr ? 'rtl' : 'ltr' }}" style="font-size: clamp(34px, 9vw, 62px); font-weight: 600; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums">{{ st.shown }}</span>
-              <span style="position: absolute; left: 0; bottom: -1px; height: 2px; background: #4cc0af; width: {{ st.bar }}; transition: width 1.2s cubic-bezier(.2,.75,.2,1);"></span>
+            <div class="stat-row" data-reveal="" style="position: relative; background: rgba(247,245,242,.04); border: 1px solid rgba(247,245,242,.12); border-radius: 16px; padding: 28px 26px 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; overflow: hidden; transition: background .3s, border-color .3s, transform .3s;">
+              <span class="stat-n" dir="{{ isAr ? 'rtl' : 'ltr' }}" style="font-size: clamp(38px, 4vw, 58px); font-weight: 600; letter-spacing: -.04em; line-height: 1; color: #f7f5f2; font-variant-numeric: tabular-nums;">{{ st.shown }}</span>
+              <span style="font-size: 15px; line-height: 1.5; color: rgba(247,245,242,.78);">{{ st.label }}</span>
+              <span style="position: absolute; inset-inline-start: 0; bottom: 0; height: 3px; background: #f15d2a; width: {{ st.bar }}; transition: width 1.2s cubic-bezier(.2,.75,.2,1);"></span>
             </div>
           </sc-for>
         </div>
@@ -618,33 +621,36 @@
       </div>
     </section>
 
-    <section data-screen-label="Home sectors" style="position: relative; overflow: hidden; background: #f7f5f2; color: #282829; padding: 110px 28px 100px;">
+    <section data-screen-label="Home sectors" style="position: relative; overflow: hidden; background: #f7f5f2; color: #282829; padding: 120px 28px 110px;">
       <div style="position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(40,40,41,.03) 0 1px, transparent 1px 14px);"></div>
-      <div style="position: relative; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 40px;">
+      <div style="position: relative; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 44px;">
         <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center;">
-          <p style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #2f7d72; margin: 0;">{{ t.sectorsKicker }}</p>
+          <p style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ t.sectorsKicker }}</p>
           <sc-if value="{{ t.sectorsHead }}">
-            <h2 data-reveal="" style="font-size: clamp(32px, 4.4vw, 60px); line-height: 1.06; letter-spacing: -.04em; font-weight: 600; margin: 0; color: #282829;">{{ t.sectorsHead }}</h2>
+            <h2 data-reveal="" style="font-size: clamp(34px, 4.6vw, 62px); line-height: 1.06; letter-spacing: -.04em; font-weight: 600; margin: 0; color: #282829;">{{ t.sectorsHead }}</h2>
+          </sc-if>
+          <sc-if value="{{ t.sectorsIntro }}">
+            <p style="margin: 0; max-width: 54ch; font-size: 16px; line-height: 1.7; color: rgba(40,40,41,.7);">{{ t.sectorsIntro }}</p>
           </sc-if>
         </div>
         <div style="position: relative; width: {{ orbW }}px; height: {{ orbW }}px;">
-          <div style="position: absolute; left: 50%; top: 50%; width: 620px; height: 620px; margin: -310px 0 0 -310px; transform: scale({{ orbS }}); direction: ltr;">
-            <div style="position: absolute; inset: 70px; border-radius: 50%; border: 1px dashed rgba(40,40,41,.18);"></div>
+          <div style="position: absolute; left: 50%; top: 50%; width: 760px; height: 760px; margin: -380px 0 0 -380px; transform: scale({{ orbS }}); direction: ltr;">
+            <div style="position: absolute; inset: 86px; border-radius: 50%; border: 1px dashed rgba(241,93,42,.28);"></div>
             <div data-orb="" style="position: absolute; inset: 0; animation: tact-orbit 60s linear infinite;">
               <sc-for list="{{ orbRing }}" as="c" hint-placeholder-count="6">
                 <div data-orb="" style="position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: {{ c.pos }}; transition: transform 1s cubic-bezier(.77,0,.175,1);">
                   <div data-orb="" style="animation: tact-orbit-back 60s linear infinite;">
-                    <div data-orb="" style="transform: translate(-50%,-50%) scale({{ c.sc }}); opacity: {{ c.op }}; transition: opacity .5s cubic-bezier(.23,1,.32,1) {{ c.d }}, transform .7s cubic-bezier(.23,1,.32,1) {{ c.d }}; background: #ffffff; border-radius: 99px; height: 56px; min-width: 140px; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(40,40,41,.08); border: 1px solid rgba(40,40,41,.1); box-sizing: border-box;">
+                    <div data-orb="" style="transform: translate(-50%,-50%) scale({{ c.sc }}); opacity: {{ c.op }}; transition: opacity .5s cubic-bezier(.23,1,.32,1) {{ c.d }}, transform .7s cubic-bezier(.23,1,.32,1) {{ c.d }}; background: #ffffff; border-radius: 99px; height: 64px; min-width: 158px; padding: 0 22px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(40,40,41,.09); border: 1px solid rgba(40,40,41,.1); box-sizing: border-box;">
                       <div role="img" aria-label="{{ c.name }}" style="width: {{ c.w }}px; height: {{ c.h }}px; background: {{ c.bg }}; filter: {{ c.f }}; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 14px; font-weight: 600; line-height: 1.2; color: #282829; white-space: nowrap;">{{ c.txt }}</div>
                     </div>
                   </div>
                 </div>
               </sc-for>
             </div>
-            <div style="position: absolute; inset: 170px; border-radius: 50%; background: #f15d2a; color: #fff; box-shadow: 0 10px 30px rgba(241,93,42,.35);">
+            <div style="position: absolute; inset: 225px; border-radius: 50%; background: #f15d2a; color: #fff; box-shadow: 0 14px 36px rgba(241,93,42,.38);">
               <sc-for list="{{ orbCenter }}" as="x" hint-placeholder-count="1">
-                <div data-orb="" aria-hidden="{{ x.ah }}" style="position: absolute; inset: 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; direction: {{ x.dir }}; opacity: {{ x.op }}; transform: {{ x.tf }}; transition: opacity .45s cubic-bezier(.23,1,.32,1), transform .6s cubic-bezier(.23,1,.32,1);">
-                  <span style="font-size: 30px; font-weight: 600; letter-spacing: -.035em; line-height: 1.05;">{{ x.name }}</span>
+                <div data-orb="" aria-hidden="{{ x.ah }}" style="position: absolute; inset: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; direction: {{ x.dir }}; opacity: {{ x.op }}; transform: {{ x.tf }}; transition: opacity .45s cubic-bezier(.23,1,.32,1), transform .6s cubic-bezier(.23,1,.32,1);">
+                  <span style="font-size: 34px; font-weight: 600; letter-spacing: -.035em; line-height: 1.08;">{{ x.name }}</span>
                 </div>
               </sc-for>
             </div>
@@ -663,7 +669,7 @@
       <div style="position: relative; max-width: 1320px; margin: 0 auto; padding: 0 28px 52px;">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 40px; align-items: end;">
           <div>
-            <p style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #4cc0af; margin: 0 0 20px;">{{ t.valuesKicker }}</p>
+            <p style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0 0 20px;">{{ t.valuesKicker }}</p>
             <h2 data-reveal="" style="font-size: clamp(32px, 4.4vw, 60px); line-height: 1.06; letter-spacing: -.04em; font-weight: 600; margin: 0;">{{ t.valuesHead }}</h2>
           </div>
           <sc-if value="{{ t.valuesIntro }}">
@@ -673,7 +679,7 @@
       </div>
       <div style="position: relative; border-top: 1px solid rgba(247,245,242,.18); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1px; background: rgba(247,245,242,.18);">
         <sc-for list="{{ valueList }}" as="v" hint-placeholder-count="5">
-          <div class="val-card" style="background: #282829; color: #f7f5f2; padding: 30px 28px 34px; display: flex; flex-direction: column; gap: 12px; transition: color .4s ease;" style-hover="color: #282829;">
+          <div class="val-card" style="background: #282829; color: #f7f5f2; padding: 30px 28px 34px; display: flex; flex-direction: column; gap: 12px; transition: color .4s ease;" style-hover="color: #ffffff;">
             <h3 style="margin: 0; font-size: 21px; line-height: 1.15; letter-spacing: -.025em; font-weight: 600; color: inherit;">{{ v.title }}</h3>
             <p style="margin: 0; font-size: 14px; line-height: 1.65; color: inherit; opacity: .85;">{{ v.body }}</p>
           </div>
@@ -692,42 +698,28 @@
           <p style="margin: 0; font-size: 16px; line-height: 1.65; color: rgba(40,40,41,.68); max-width: 44ch;">{{ t.partnersIntro }}</p>
         </div>
 
-        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 40px;">
-          <sc-for list="{{ caseTabs }}" as="t" hint-placeholder-count="6">
-            <button onClick="{{ t.go }}" style="border: 1px solid {{ t.borderD }}; background: {{ t.bgD }}; color: {{ t.fgD }}; font-family: inherit; font-size: 13.5px; font-weight: 500; padding: 11px 17px; border-radius: 99px; cursor: pointer; transition: all .25s;" style-hover="border-color: #282829; color: #282829; transform: translateY(-2px);">{{ t.label }}</button>
+        <div data-partner-logos="" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 36px;">
+          <sc-for list="{{ caseTabs }}" as="t" hint-placeholder-count="8">
+            <button type="button" onClick="{{ t.go }}" aria-label="{{ t.label }}" aria-pressed="{{ t.pressed }}" style="border: 2px solid {{ t.borderD }}; background: #ffffff; border-radius: 14px; height: 84px; padding: 12px 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: {{ t.shadow }}; transition: border-color .25s, transform .25s, box-shadow .25s;" style-hover="border-color: #f15d2a; transform: translateY(-2px); box-shadow: 0 12px 26px rgba(40,40,41,.08);">
+              <img src="{{ t.logo }}" alt="{{ t.label }}" loading="lazy" style="max-width: 100%; max-height: 54px; width: auto; height: auto; object-fit: contain; display: block;">
+            </button>
           </sc-for>
         </div>
 
-        <div data-swap-group="case" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0; border-top: 1px solid rgba(40,40,41,.16);">
-          <div class="case-ph" onPointerMove="{{ casePhMove }}" onPointerLeave="{{ casePhLeave }}" style="position: relative; overflow: hidden; min-height: 560px;">
-            <div data-swap="img" style="position: absolute; inset: 0; width: 100%; height: 100%;"><div data-case-drift="" role="img" aria-label="{{ activeCase.name }}" style="width: 100%; height: 100%; {{ activeCase.imgBg }}"></div></div>
-            <div data-case-shade="" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,40,41,.15) 0%, rgba(40,40,41,.8) 100%);"></div>
+        <div data-swap-group="case" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0; border-top: 1px solid rgba(40,40,41,.16); background: #ffffff;">
+          <div class="case-ph" onPointerMove="{{ casePhMove }}" onPointerLeave="{{ casePhLeave }}" style="position: relative; overflow: hidden; min-height: clamp(340px, 42vw, 520px);">
+            <div data-swap="img" style="position: absolute; inset: 0; width: 100%; height: 100%;"><div data-case-drift="" role="img" aria-label="{{ activeCase.event }}" style="width: 100%; height: 100%; {{ activeCase.imgBg }}"></div></div>
+            <div data-case-shade="" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,40,41,.12) 0%, rgba(40,40,41,.72) 100%);"></div>
             <div data-case-spot="" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(380px circle at var(--px, 50%) var(--py, 50%), rgba(255,255,255,.22), transparent 65%); mix-blend-mode: soft-light;"></div>
-            <sc-if value="{{ activeCase.shotLabel }}">
-              <span data-case-cap="" style="position: absolute; left: 20px; bottom: 18px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: rgba(247,245,242,.8); max-width: 80%;">{{ activeCase.shotLabel }}</span>
-            </sc-if>
           </div>
 
-          <div style="min-height: 560px; padding-block: 40px 44px; padding-inline: 44px; border-inline-start: 3px solid #4cc0af; display: flex; flex-direction: column;">
-            <p data-swap="" style="--sd: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .16em; color: #4cc0af; margin: 0 0 14px;">{{ activeCase.year }}</p>
-            <h3 data-swap="" style="--sd: 1; font-size: clamp(26px, 3.4vw, 44px); line-height: 1.06; letter-spacing: -.04em; font-weight: 600; margin: 0 0 20px;">{{ activeCase.name }}</h3>
-            <p data-swap="" style="--sd: 2; margin: 0 0 30px; font-size: 15.5px; line-height: 1.75; color: rgba(40,40,41,.72); max-width: 54ch; flex: 1 1 auto;">{{ activeCase.body }}</p>
-            <p style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: rgba(40,40,41,.62); margin: 0 0 12px;">{{ t.servicesDelivered }}</p>
-            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-              <sc-for list="{{ activeCase.services }}" as="sv" hint-placeholder-count="4">
-                <span style="border: 1px solid rgba(40,40,41,.2); border-radius: 99px; padding: 8px 13px; font-size: 12.5px; transition: all .25s;" style-hover="background: #4cc0af; border-color: #4cc0af; color: #282829;">{{ sv }}</span>
-              </sc-for>
+          <div style="min-height: clamp(300px, 38vw, 520px); padding-block: 44px; padding-inline: clamp(24px, 4vw, 52px); border-inline-start: 3px solid #f15d2a; display: flex; flex-direction: column; justify-content: center; gap: 22px;">
+            <div data-swap="" style="--sd: 0; display: flex; align-items: center;">
+              <img src="{{ activeCase.logo }}" alt="{{ activeCase.tab }}" style="max-height: 62px; max-width: 190px; width: auto; height: auto; object-fit: contain; display: block;">
             </div>
+            <p data-swap="" style="--sd: 1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 600; letter-spacing: .06em; color: #f15d2a; margin: 0;">{{ activeCase.role }}</p>
+            <h3 data-swap="" style="--sd: 2; font-size: clamp(28px, 3.6vw, 46px); line-height: 1.12; letter-spacing: -.035em; font-weight: 600; margin: 0; color: #282829;">{{ activeCase.event }}</h3>
           </div>
-        </div>
-
-        <div data-count-group="cases" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); border-top: 1px solid rgba(40,40,41,.16);">
-          <sc-for list="{{ activeCase.metrics }}" as="m" hint-placeholder-count="4">
-            <div style="position: relative; padding: 34px 24px 38px; border-left: 1px solid rgba(40,40,41,.14); transition: background .35s;" style-hover="background: #fff;">
-              <div style="font-size: clamp(34px, 4.6vw, 62px); font-weight: 600; letter-spacing: -.05em; line-height: 1; color: #f15d2a; font-variant-numeric: tabular-nums;">{{ m.value }}</div>
-              <div style="margin-top: 12px; font-size: 13px; letter-spacing: .01em; color: rgba(40,40,41,.65);">{{ m.label }}</div>
-            </div>
-          </sc-for>
         </div>
 
       </div>
@@ -744,7 +736,7 @@
 
       <div data-count-group="awards" style="display: flex; flex-direction: column; border-top: 3px solid #f15d2a;">
         <sc-for list="{{ awardRows }}" as="a" hint-placeholder-count="4">
-          <article class="award-row" data-reveal="" style="border-bottom: 1px solid rgba(40,40,41,.16); padding: 30px 0; display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; transition: padding-left .35s, background .3s;" style-hover="padding-left: 18px; background: #fff;">
+          <article class="award-row" data-reveal="" style="border-bottom: 1px solid rgba(40,40,41,.16); padding: 30px 0; display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; transition: padding-inline-start .35s, background .3s;" style-hover="padding-inline-start: 18px; background: #fff;">
             <div style="width: 120px; height: 140px; flex: 0 0 auto; overflow: hidden; background: transparent; mix-blend-mode: multiply; filter: contrast(1.08) brightness(1.06);">
               <img src="{{ a.img }}" alt="{{ a.title }}" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; display: block;">
             </div>
@@ -752,7 +744,7 @@
               <h3 style="margin: 0 0 8px; font-size: clamp(19px, 2.2vw, 27px); line-height: 1.15; letter-spacing: -.025em; font-weight: 600;">{{ a.title }}</h3>
               <p style="margin: 0; font-size: 14.5px; line-height: 1.65; color: rgba(40,40,41,.7);">{{ a.body }}</p>
             </div>
-            <div style="text-align: right; margin-inline-start: auto; min-width: 140px;">
+            <div style="text-align: end; margin-inline-start: auto; min-width: 140px;">
               <div class="award-m" style="font-size: clamp(40px, 11vw, 62px); font-weight: 600; letter-spacing: -.045em; line-height: 1; color: #f15d2a; font-variant-numeric: tabular-nums">{{ a.metric }}</div>
               <div style="margin-top: 8px; font-size: 12.5px; color: rgba(40,40,41,.6);">{{ a.metricLabel }}</div>
             </div>
@@ -766,11 +758,11 @@
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 32px; align-items: end; padding: 34px 30px 28px; border-bottom: 1px solid rgba(40,40,41,.14);">
           <div>
             <sc-if value="{{ t.accredHead }}">
-              <p style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #2f7d72; margin: 0 0 16px;">{{ t.accredKicker }}</p>
+              <p style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0 0 16px;">{{ t.accredKicker }}</p>
               <h2 data-reveal="" style="font-size: clamp(26px, 3.2vw, 42px); line-height: 1.06; letter-spacing: -.035em; font-weight: 600; margin: 0; max-width: 22ch;">{{ t.accredHead }}</h2>
             </sc-if>
             <sc-if value="{{ !t.accredHead }}">
-              <p style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #2f7d72; margin: 0;">{{ t.accredKicker }}</p>
+              <p style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ t.accredKicker }}</p>
             </sc-if>
           </div>
           <sc-if value="{{ t.accredIntro }}">
@@ -779,8 +771,8 @@
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 252px), 1fr));">
           <sc-for list="{{ isoRows }}" as="iso" hint-placeholder-count="5">
-            <div class="iso-card" data-reveal="" style="padding: 28px 24px 32px; border-right: 1px solid rgba(40,40,41,.12); transition: background .3s, transform .3s;" style-hover="background: rgba(76,192,175,.1); transform: translateY(-4px);">
-              <div class="iso-bar" style="width: 30px; height: 3px; background: #4cc0af; margin-bottom: 20px;"></div>
+            <div class="iso-card" data-reveal="" style="padding: 28px 24px 32px; border-inline-end: 1px solid rgba(40,40,41,.12); transition: background .3s, transform .3s;" style-hover="background: rgba(241,93,42,.08); transform: translateY(-4px);">
+              <div class="iso-bar" style="width: 30px; height: 3px; background: #f15d2a; margin-bottom: 20px;"></div>
               <a href="{{ iso.pdf }}" target="_blank" rel="noopener" aria-label="{{ iso.code }} certificate" style="display: block; margin-bottom: 20px; aspect-ratio: 1 / 1.414; overflow: hidden; border-radius: 6px; border: 1px solid rgba(40,40,41,.14); background: #fff; box-shadow: 0 14px 30px -18px rgba(40,40,41,.45); transition: transform .35s cubic-bezier(.23,1,.32,1), box-shadow .35s;" style-hover="transform: translateY(-4px) rotate(-1deg); box-shadow: 0 22px 40px -18px rgba(40,40,41,.55);"><img src="{{ iso.thumb }}" alt="{{ iso.code }} certificate" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block;"></a>
               <div style="font-size: 15px; font-weight: 600; letter-spacing: -.01em;">{{ iso.code }}</div>
               <div style="margin-top: 10px; font-size: clamp(10px, 1.05vw, 11.5px); line-height: 1.5; letter-spacing: -.012em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(40,40,41,.65);">{{ iso.name }}</div>
@@ -1129,18 +1121,27 @@
         <div style="position: relative; width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 28px clamp(40px, 8vh, 88px); display: flex; flex-direction: column; gap: 28px;">
           <div style="display: flex; align-items: center; gap: 14px;">
             <span style="width: 52px; height: 3px; background: #f15d2a; display: block;"></span>
-            <p style="margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #f15d2a;">{{ tx.k30 }}</p>
+            <p style="margin: 0; display: inline-flex; align-items: center; gap: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: #f15d2a;">
+              <span>{{ aboutHeroPrefix }}</span>
+              <svg viewBox="0 0 106 41" role="img" aria-label="tact" style="height: 1.45em; width: auto; display: inline-block; vertical-align: middle;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg>
+            </p>
           </div>
           <h1 style="margin: 0; max-width: 13ch; font-size: clamp(44px, 7.4vw, 124px); line-height: 1.06; letter-spacing: -.05em; font-weight: 600; text-wrap: balance;">{{ tx.k31 }}</h1>
 
         </div>
       </div>
     </section>
-    <section data-ab-words="" style="position: relative; height: 240vh; background: #f7f5f2; color: #282829;">
-      <div data-lines="" style="position: sticky; top: 0; height: 100vh; display: flex; align-items: center;">
-        <p style="margin: 0 auto; max-width: 1180px; padding: 0 28px; font-size: clamp(28px, 4.2vw, 64px); line-height: 1.2; letter-spacing: -.035em; font-weight: 500; text-wrap: pretty;">
-          <sc-for list="{{ abWords }}" as="w" hint-placeholder-count="12"><span data-w="" style="display: inline-block; margin-inline-end: .24em; opacity: .14; color: {{ w.c }};">{{ w.t }} </span></sc-for>
-        </p>
+    <section data-ab-words="" style="position: relative; height: 220vh; background: #f7f5f2; color: #282829;">
+      <div data-lines="" style="position: sticky; top: 0; min-height: 100vh; display: flex; align-items: center; padding: 92px 0 48px; box-sizing: border-box;">
+        <div style="margin: 0 auto; max-width: 1060px; width: 100%; padding: 0 28px; box-sizing: border-box;">
+          <sc-for list="{{ abParagraphs }}" as="para" hint-placeholder-count="3">
+            <p style="margin: 0 0 24px; font-size: clamp(17px, 1.65vw, 24px); line-height: 1.85; letter-spacing: -.015em; font-weight: 500; text-align: start; text-wrap: pretty;">
+              <sc-for list="{{ para.tokens }}" as="w" hint-placeholder-count="16">
+                <span data-w="" style="opacity: .14; color: {{ w.c }}; font-weight: {{ w.fw }};"><sc-if value="{{ w.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: .94em; width: auto; vertical-align: -.16em; margin-inline: .12em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg><span> </span></sc-if><sc-if value="{{ !w.isLogo }}"><span>{{ w.t }} </span></sc-if></span>
+              </sc-for>
+            </p>
+          </sc-for>
+        </div>
       </div>
     </section>
     <section data-ab-vals="" style="position: relative; height: 400vh; background: #282829; color: #f7f5f2;">
@@ -1162,6 +1163,53 @@
               </button>
             </sc-for>
           </div>
+        </div>
+      </div>
+    </section>
+    <section id="about-history" data-a="" data-screen-label="History timeline" style="position: relative; overflow: hidden; background: #f7f5f2; color: #282829; padding-top: 110px;">
+      <svg data-a-svg="" aria-hidden="true" style="position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none;">
+        <defs>
+          <filter id="a-feather" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"></feGaussianBlur></filter>
+          <mask id="a-mask" maskUnits="userSpaceOnUse"><rect data-a-mbg="" x="0" y="0" width="100%" height="100%" fill="#fff"></rect><g data-a-holes="" filter="url(#a-feather)"></g></mask>
+        </defs>
+        <g mask="url(#a-mask)">
+        <path data-a-track="" fill="none" stroke="rgba(40,40,41,.18)" stroke-width="1.5" stroke-dasharray="2 9"></path>
+        <path data-a-line="" fill="none" stroke="#f15d2a" stroke-width="3" stroke-linecap="round"></path>
+        <circle data-a-halo="" r="20" fill="none" stroke="#f15d2a" stroke-width="1.5" opacity=".35"></circle>
+        <circle data-a-head="" r="7" fill="#f15d2a"></circle>
+        </g>
+      </svg>
+      <div style="position: relative; z-index: 2; max-width: 1000px; margin: 0 auto 14vh; padding: 0 28px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px;">
+        <p style="margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #f15d2a;">{{ tx.k53 }}</p>
+        <div style="container-type: inline-size; width: 100%;"><h2 style="margin: 0 auto; max-width: 18ch; font-size: clamp(32px, 4.4vw, 60px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600; text-wrap: balance;">{{ tx.k55 }}</h2></div>
+        <p style="margin: 0; max-width: 56ch; font-size: 16.5px; line-height: 1.75; color: rgba(40,40,41,.72); text-wrap: pretty;">{{ tx.k54 }}</p>
+        <span data-a-node="" style="margin-top: 12px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #f15d2a; background: #f7f5f2;"></span>
+      </div>
+      <div style="position: relative; max-width: 1320px; margin: 0 auto; padding: 0 28px; display: flex; flex-direction: column; gap: 20vh;">
+        <sc-for list="{{ timeline }}" as="m" hint-placeholder-count="8">
+          <div data-a-mile="" style="position: relative; z-index: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 40px 72px; align-items: center;">
+            <div data-a-txt="" style="display: flex; flex-direction: column; gap: 16px; opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform 1s cubic-bezier(.23,1,.32,1);">
+              <div style="display: flex; align-items: center; gap: 18px;">
+                <span data-a-node="" style="flex: 0 0 auto; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #f15d2a; background: #f7f5f2;"></span>
+                <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: rgba(40,40,41,.6);">{{ tx.kChapter }} {{ m.num }}</span>
+              </div>
+              <span style="font-size: clamp(72px, 10vw, 160px); font-weight: 600; letter-spacing: -.055em; line-height: 1.06; color: #f15d2a; font-variant-numeric: tabular-nums;">{{ m.year }}</span>
+              <h2 style="margin: 0; font-size: clamp(26px, 2.6vw, 40px); font-weight: 600; letter-spacing: -.035em; line-height: 1.15; max-width: 18ch;">{{ m.title }}</h2>
+              <p style="margin: 0; max-width: 48ch; font-size: 16px; line-height: 1.75; color: rgba(40,40,41,.74);">{{ m.body }}</p>
+            </div>
+            <div data-a-photo="" style="order: {{ m.order }}; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px; background: {{ m.photoBg }}; border: {{ m.photoBorder }}; box-shadow: {{ m.photoShadow }}; clip-path: inset(0 0 100% 0); transition: clip-path 1.2s cubic-bezier(.77,0,.18,1); display: flex; align-items: center; justify-content: center;">
+              <img src="{{ m.img }}" alt="{{ tx.k88 }}" loading="lazy" style="width: 100%; height: 100%; object-fit: {{ m.imgFit }}; object-position: {{ m.imgPos }}; padding: {{ m.imgPad }}; display: block; box-sizing: border-box;">
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div data-a-mile="" style="position: relative; z-index: 2; max-width: 900px; margin: 0 auto; padding: 22vh 28px 20vh; display: flex; flex-direction: column; align-items: center; text-align: center;">
+        <div data-a-txt="" style="display: flex; flex-direction: column; align-items: center; gap: 26px; opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform 1s cubic-bezier(.23,1,.32,1);">
+          <span data-a-node="" style="width: 22px; height: 22px; border-radius: 50%; background: #f15d2a;"></span>
+          <span style="display: inline-flex; background: #282829; border-radius: 10px; padding: 14px 22px;"><img src="assets/vision-2030.svg" alt="{{ tx.k89 }}" style="height: 52px; width: auto; display: block;"></span>
+          <div style="container-type: inline-size; width: 100%;"><h2 style="margin: 0 auto; max-width: 16ch; font-size: min(clamp(36px, 4.6vw, 72px), 12cqi); line-height: 1.06; letter-spacing: -.045em; font-weight: 600; text-wrap: balance;">{{ tx.k56 }}</h2></div>
+          <p style="margin: 0; max-width: 54ch; font-size: 17px; line-height: 1.75; color: rgba(40,40,41,.74);">{{ tx.k57 }}</p>
+          <a href="#/leadership" onClick="{{ goLeadership }}" style="display: inline-flex; align-items: center; gap: 12px; background: #282829; color: #f7f5f2; font-size: 15px; font-weight: 600; padding: 16px 26px; border-radius: 99px; transition: background .3s ease, transform .45s cubic-bezier(.23,1,.32,1);" style-hover="background: #f15d2a; color: #fff; transform: translateY(-3px);">{{ tx.k58 }} <span>→</span></a>
         </div>
       </div>
     </section>
@@ -1307,64 +1355,6 @@
         </sc-for>
       </div>
     </div>
-  </main>
-  </sc-if>
-
-  <!-- ============================ HISTORY ============================ -->
-  <sc-if value="{{ isHistory }}" hint-placeholder-val="{{ false }}">
-  <main>
-    <section data-a="" data-screen-label="History timeline" style="position: relative; overflow: hidden; background: #f7f5f2; color: #282829;">
-      <svg data-a-svg="" aria-hidden="true" style="position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none;">
-        <defs>
-          <filter id="a-feather" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"></feGaussianBlur></filter>
-          <mask id="a-mask" maskUnits="userSpaceOnUse"><rect data-a-mbg="" x="0" y="0" width="100%" height="100%" fill="#fff"></rect><g data-a-holes="" filter="url(#a-feather)"></g></mask>
-        </defs>
-        <g mask="url(#a-mask)">
-        <path data-a-track="" fill="none" stroke="rgba(40,40,41,.18)" stroke-width="1.5" stroke-dasharray="2 9"></path>
-        <path data-a-line="" fill="none" stroke="#f15d2a" stroke-width="3" stroke-linecap="round"></path>
-        <circle data-a-halo="" r="20" fill="none" stroke="#f15d2a" stroke-width="1.5" opacity=".35"></circle>
-        <circle data-a-head="" r="7" fill="#f15d2a"></circle>
-        </g>
-      </svg>
-      <div style="position: relative; background: #282829; color: #f7f5f2; margin-bottom: 18vh;">
-      <div style="position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(247,245,242,.045) 0 1px, transparent 1px 14px);"></div>
-      <div style="position: relative; max-width: 1100px; margin: 0 auto; padding: calc(22vh + 80px) 28px 14vh; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 26px;">
-        <p style="margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #f15d2a;">{{ tx.k53 }}</p>
-        <div style="container-type: inline-size; width: 100%;"><h1 style="margin: 0 auto; max-width: 14ch; font-size: min(clamp(42px, 6.4vw, 104px), 13cqi); line-height: 1.06; letter-spacing: -.045em; font-weight: 600; text-wrap: balance;">{{ tx.k31 }}</h1></div>
-        <p style="margin: 0; max-width: 56ch; font-size: 17px; line-height: 1.75; color: rgba(247,245,242,.75); text-wrap: pretty;">{{ tx.k54 }}</p>
-        <p style="margin: 6vh 0 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: rgba(247,245,242,.6);">{{ tx.k55 }}</p>
-        <span data-a-node="" style="width: 16px; height: 16px; border-radius: 50%; border: 2px solid #f15d2a; background: #282829;"></span>
-      </div>
-      </div>
-      <div style="position: relative; max-width: 1320px; margin: 0 auto; padding: 0 28px; display: flex; flex-direction: column; gap: 20vh;">
-        <sc-for list="{{ timeline }}" as="m" hint-placeholder-count="3">
-          <div data-a-mile="" style="position: relative; z-index: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 40px 72px; align-items: center;">
-            
-            <div data-a-txt="" style="display: flex; flex-direction: column; gap: 16px; opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform 1s cubic-bezier(.23,1,.32,1);">
-              <div style="display: flex; align-items: center; gap: 18px;">
-                <span data-a-node="" style="flex: 0 0 auto; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #f15d2a; background: #f7f5f2;"></span>
-                <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: rgba(40,40,41,.6);">{{ tx.kChapter }} {{ m.num }}</span>
-              </div>
-              <span style="font-size: clamp(72px, 10vw, 160px); font-weight: 600; letter-spacing: -.055em; line-height: 1.06; color: #f15d2a; font-variant-numeric: tabular-nums;">{{ m.year }}</span>
-              <h2 style="margin: 0; font-size: clamp(26px, 2.6vw, 40px); font-weight: 600; letter-spacing: -.035em; line-height: 1.15; max-width: 18ch;">{{ m.title }}</h2>
-              <p style="margin: 0; max-width: 48ch; font-size: 16px; line-height: 1.75; color: rgba(40,40,41,.74);">{{ m.body }}</p>
-            </div>
-            <div data-a-photo="" style="order: {{ m.order }}; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px; background: {{ m.photoBg }}; border: {{ m.photoBorder }}; box-shadow: {{ m.photoShadow }}; clip-path: inset(0 0 100% 0); transition: clip-path 1.2s cubic-bezier(.77,0,.18,1); display: flex; align-items: center; justify-content: center;">
-              <img src="{{ m.img }}" alt="{{ tx.k88 }}" loading="lazy" style="width: 100%; height: 100%; object-fit: {{ m.imgFit }}; object-position: {{ m.imgPos }}; padding: {{ m.imgPad }}; display: block; box-sizing: border-box;">
-            </div>
-          </div>
-        </sc-for>
-      </div>
-      <div data-a-mile="" style="position: relative; z-index: 2; max-width: 900px; margin: 0 auto; padding: 22vh 28px 20vh; display: flex; flex-direction: column; align-items: center; text-align: center;">
-        <div data-a-txt="" style="display: flex; flex-direction: column; align-items: center; gap: 26px; opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform 1s cubic-bezier(.23,1,.32,1);">
-          <span data-a-node="" style="width: 22px; height: 22px; border-radius: 50%; background: #f15d2a;"></span>
-          <span style="display: inline-flex; background: #282829; border-radius: 10px; padding: 14px 22px;"><img src="assets/vision-2030.svg" alt="{{ tx.k89 }}" style="height: 52px; width: auto; display: block;"></span>
-          <div style="container-type: inline-size; width: 100%;"><h2 style="margin: 0 auto; max-width: 16ch; font-size: min(clamp(36px, 4.6vw, 72px), 12cqi); line-height: 1.06; letter-spacing: -.045em; font-weight: 600; text-wrap: balance;">{{ tx.k56 }}</h2></div>
-          <p style="margin: 0; max-width: 54ch; font-size: 17px; line-height: 1.75; color: rgba(40,40,41,.74);">{{ tx.k57 }}</p>
-          <a href="#/leadership" onClick="{{ goLeadership }}" style="display: inline-flex; align-items: center; gap: 12px; background: #282829; color: #f7f5f2; font-size: 15px; font-weight: 600; padding: 16px 26px; border-radius: 99px; transition: background .3s ease, transform .45s cubic-bezier(.23,1,.32,1);" style-hover="background: #f15d2a; color: #fff; transform: translateY(-3px);">{{ tx.k58 }} <span>→</span></a>
-        </div>
-      </div>
-    </section>
   </main>
   </sc-if>
 
@@ -1598,7 +1588,7 @@
       <nav style="display: flex; flex-direction: column;">
         <p style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: rgba(40,40,41,.62); margin: 0 0 16px;">{{ tx.k72 }}</p>
         <sc-for list="{{ legalNav }}" as="d" hint-placeholder-count="9">
-          <button onClick="{{ d.go }}" style="border: 0; border-top: 1px solid {{ d.rule }}; background: transparent; color: {{ d.ink }}; opacity: {{ d.op }}; font-family: inherit; text-align: left; cursor: pointer; padding: 14px 0 14px {{ d.pad }}; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: baseline; transition: opacity .3s, color .3s, padding-left .3s, border-color .3s;" style-hover="opacity: 1; padding-left: 12px;">
+          <button onClick="{{ d.go }}" style="border: 0; border-top: 1px solid {{ d.rule }}; background: transparent; color: {{ d.ink }}; opacity: {{ d.op }}; font-family: inherit; text-align: start; cursor: pointer; padding: 14px 0; padding-inline-start: {{ d.pad }}; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: baseline; transition: opacity .3s, color .3s, padding-inline-start .3s, border-color .3s;" style-hover="opacity: 1; padding-inline-start: 12px;">
             <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .16em; opacity: .65;">{{ d.num }}</span>
             <span style="font-size: 15.5px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3;">{{ d.title }}</span>
           </button>
@@ -1631,7 +1621,7 @@
 
   <footer style="position: relative; background: #282829; color: rgba(247,245,242,.75); border-top: 4px solid #f15d2a; overflow: hidden;">
     <div onMouseMove="{{ magMove }}" onMouseLeave="{{ magLeave }}" style="position: relative; max-width: 1320px; margin: 0 auto; padding: clamp(72px, 10vw, 120px) 28px clamp(48px, 6vw, 72px); display: flex; flex-direction: column; gap: 40px; cursor: default;">
-      <svg ref="{{ ftrLogoRef }}" onMouseEnter="{{ logoHoverOn }}" onMouseLeave="{{ logoHoverOff }}" viewBox="0 0 157 41" role="img" aria-label="{{ tx.k76 }}" style="height: 44px; width: auto; display: block; align-self: flex-start; overflow: visible; aspect-ratio: 157 / 41; color: #F7F5F2; transition: color .4s ease;"><sc-for list="{{ logoPaths }}" as="p" hint-placeholder-count="18"><path data-lw="{{ p.w }}" d="{{ p.d }}" fill="{{ p.f }}" style="stroke: {{ p.s }}; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path></sc-for></svg>
+      <div dir="ltr" style="display: flex; justify-content: flex-start; width: 100%;"><svg ref="{{ ftrLogoRef }}" onMouseEnter="{{ logoHoverOn }}" onMouseLeave="{{ logoHoverOff }}" viewBox="0 0 157 41" role="img" aria-label="{{ tx.k76 }}" style="height: 44px; width: auto; display: block; overflow: visible; aspect-ratio: 157 / 41; color: #F7F5F2; transition: color .4s ease;"><sc-for list="{{ logoPaths }}" as="p" hint-placeholder-count="18"><path data-lw="{{ p.w }}" d="{{ p.d }}" fill="{{ p.f }}" style="stroke: {{ p.s }}; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path></sc-for></svg></div>
       <h2 aria-label="{{ magLabel }}" style="margin: 0; font-size: clamp(48px, 7vw, 96px); line-height: 1.05; letter-spacing: -.05em; font-weight: 600; color: #f7f5f2; display: flex; flex-wrap: wrap; gap: 0 .26em;"><sc-for list="{{ magWords }}" as="w" hint-placeholder-count="4"><span style="display: inline-flex; white-space: nowrap;"><sc-for list="{{ w.chars }}" as="c" hint-placeholder-count="4"><span data-mag="" aria-hidden="true" style="display: inline-block; color: {{ c.ink }}; transition: transform .6s cubic-bezier(.34,1.4,.64,1);">{{ c.ch }}</span></sc-for></span></sc-for></h2>
       <a href="#/contact" onClick="{{ goContact }}" style="align-self: flex-start; display: inline-flex; gap: 12px; background: #f15d2a; color: #fff; font-size: 15px; font-weight: 600; padding: 16px 26px; border-radius: 99px; transition: background .3s, color .3s;" style-hover="background: #f7f5f2; color: #282829;">{{ magCta }} <span>{{ arrow }}</span></a>
     </div>
@@ -1794,7 +1784,7 @@ const LEGAL = [
 
 const PAGES = ["home", "services", "sectors", "work", "contact"];
 const LABELS_EN = { calendar: "tact Calendar", company: "Company", home: "Home", services: "Services", sectors: "Sectors", work: "Partnership", career: "Career", contact: "Contact", about: "About tact", history: "History timeline", leadership: "Leadership", stories: "Success stories" };
-const COMPANY = ["about", "history", "leadership", "stories"];
+const COMPANY = ["about", "leadership", "stories"];
 const NAV = [
   { key: "home" },
   { key: "company", children: COMPANY },
@@ -1850,9 +1840,8 @@ const HIRING = [
 ];
 
 const SECTORS_EN = [
-  { name: "Public Sector", body: "We provide communication strategies that strengthen the presence of government entities, and highlight their national initiatives and projects with clarity and credibility.", clients: ["Ministry of Culture", "Ministry of Health", "Ministry of Finance", "Ministry of Investment", "Ministry of Tourism", "Ministry of Hajj and Umrah", "Ministry of Transport and Logistic Services", "Local Content and Government Procurement Authority", "General Authority for Awqaf", "Saudi Ports Authority - Mawani", "Zakat, Tax and Customs Authority"] },
+  { name: "Public Sector", body: "We provide communication strategies that strengthen the presence of government entities, and highlight their national initiatives and projects with clarity and credibility.", clients: ["Ministry of Culture", "Ministry of Health", "Health Holding", "Ministry of Finance", "Ministry of Investment", "Ministry of Tourism", "Ministry of Hajj and Umrah", "Ministry of Transport and Logistic Services", "Local Content and Government Procurement Authority", "General Authority for Awqaf", "Saudi Ports Authority - Mawani", "Zakat, Tax and Customs Authority"] },
   { name: "Culture", body: "We help cultural institutions build their public presence, bring their initiatives into view, and keep audiences engaged over time.", clients: ["Ministry of Culture", "Literature, Publishing & Translation Commission", "Heritage Commission", "The Royal Institute of Traditional Arts", "Theater and Performing Arts Commission", "Architecture & Design Commission", "Film Commission", "Museums Commission"] },
-  { name: "Healthcare", body: "We help healthcare organizations build awareness and earn public trust by making health information clear and easy to understand.", clients: ["Ministry of Health", "Health Holding"] },
   { name: "Sports", body: "We help sports organizations grow their digital presence and give fans more ways to connect with the clubs and sports they follow.", clients: ["Saudi Sports for All Federation", "Saudi Esports Federation", "Saudi Games", "Al-Qadsiah Club", "Diriyah Club"] },
   { name: "Entertainment", body: "We manage digital communications for events and seasons, adapting as programs unfold to bring the experience to wider audiences and keep them engaged.", clients: ["General Entertainment Authority", "Riyadh Season", "Jeddah Season", "Diriyah Season", "National Events Center", "Enjoy Saudi", "Qiddiya"] },
   { name: "Technology Services", body: "We help technology providers grow their digital presence, make their services easier to understand, and give users a clearer path to what they need.", clients: ["Thiqah", "Cyberani", "Elm", "Mobily"] },
@@ -1860,7 +1849,7 @@ const SECTORS_EN = [
 ];
 
 const SECTOR_PAGE_AR = [
-  { name: "القطاع الحكومي العام", body: "نصنع استراتيجيات اتصالية تعزز حضور الجهات الحكومية، وتبرز مبادراتها ومشاريعها الوطنية بوضوح وموثوقية.", clients: ["وزارة الثقافة", "وزارة الصحة", "وزارة المالية", "وزارة الاستثمار", "وزارة السياحة", "وزارة الحج والعمرة", "وزارة النقل والخدمات اللوجستية", "هيئة المحتوى المحلي والمشتريات الحكومية", "الهيئة العامة للأوقاف", "الهيئة العامة للموانئ", "هيئة الزكاة والضريبة والجمارك"], wins: [] },
+  { name: "القطاع الحكومي العام", body: "نصنع استراتيجيات اتصالية تعزز حضور الجهات الحكومية، وتبرز مبادراتها ومشاريعها الوطنية بوضوح وموثوقية.", clients: ["وزارة الثقافة", "وزارة الصحة", "الصحة القابضة", "وزارة المالية", "وزارة الاستثمار", "وزارة السياحة", "وزارة الحج والعمرة", "وزارة النقل والخدمات اللوجستية", "هيئة المحتوى المحلي والمشتريات الحكومية", "الهيئة العامة للأوقاف", "الهيئة العامة للموانئ", "هيئة الزكاة والضريبة والجمارك"], wins: [] },
   { name: "القطاع الثقافي", body: "نصنع استراتيجيات إتصالية تعزز حضور الجهات الثقافية، وتبرز مبادراتها، وتوصل رسائلها إلى الجمهور بأثر مستدام.", clients: ["وزارة الثقافة", "المعهد الملكي للفنون التقليدية", "هيئة المسرح والفنون الأدائية", "هيئة الأدب والنشر والترجمة", "هيئة التراث", "هيئة فنون العمارة والتصميم", "هيئة الأفلام", "هيئة المتاحف"], wins: [] },
   { name: "القطاع التقني", body: "نعزز ظهور الجهات التقنية من إيصال خدماتها بوضوح، وتعزيز تجربة المستفيد عبر تواصل رقمي فعّال.", clients: ["ثقة", "سبراني", "علم", "موبايلي"], wins: [] },
   { name: "القطاع الرياضي", body: "نبني تجارب رقمية تعزز ارتباط الجماهير، وترتقي بحضور الجهات الرياضية عبر محتوى وتواصل فعّال.", clients: ["الاتحاد السعودي للرياضة للجميع", "الاتحاد السعودي للرياضات الإلكترونية", "دورة الألعاب السعودية", "نادي القادسية", "نادي الدرعية"], wins: [] },
@@ -1868,12 +1857,11 @@ const SECTOR_PAGE_AR = [
   { name: "قطاع الترفيه", body: "ندير التواصل الرقمي للفعاليات والمواسم بمرونة عالية، لنحوّل التجارب الترفيهية إلى حضور وتفاعل واسع.", clients: ["الهيئة العامة للترفيه", "موسم الرياض", "موسم جدة", "موسم الدرعية", "المركز الوطني للفعاليات", "عيشها", "القدية"], wins: [] },
   { name: "شركات صندوق الاستثمارات العامة", body: "ندعم المشاريع والشركات الكبرى التابعة لصندوق الاستثمارات العامة بحلول تسويق واتصال رقمي عالمية المعايير.", clients: ["شركة الدرعية", "شركة المربع الجديد", "شركة القدية للاستثمار", "الشركة السعودية للصناعات العسكرية (SAMI)", "شركة سايت (SITE)"], wins: [] },
   { name: "القطاع المالي", body: "نطوّر حلولًا اتصالية للمؤسسات والجهات المالية تبسط المفاهيم وتعزز الثقة والشفافية.", clients: ["مصرف الراجحي", "المدفوعات السعودية", "البنوك السعودية", "بنك التنمية الاجتماعية", "مدى"], wins: [] },
-  { name: "القطاع الصحي", body: "نطوّر حلولًا اتصالية تدعم بناء الوعي، وتعزز الثقة، وتبسط الرسائل الصحية بأساليب مؤثرة.", clients: ["وزارة الصحة", "الصحة القابضة"], wins: [] },
   { name: "القطاع غير الربحي", body: "نصيغ رسائل اتصالية تبرز الأثر الإنساني والمجتمعي، وتحفز المشاركة التطوعية والمبادرات الخيرية.", clients: ["منصة إحسان", "المنصة الوطنية للتبرعات", "مستشفى الملك فيصل التخصصي ومركز الأبحاث", "جمعية زهرة"], wins: [] }
 ];
 
 const SECTOR_PAGE = [
-  { name: "Public Sector", body: "We build communication strategies that strengthen the presence of government entities, and highlight their national initiatives and projects with clarity and credibility.", clients: ["Ministry of Culture", "Ministry of Health", "Ministry of Finance", "Ministry of Investment", "Ministry of Tourism", "Ministry of Hajj and Umrah", "Ministry of Transport and Logistic Services", "Local Content and Government Procurement Authority", "General Authority for Awqaf", "Saudi Ports Authority - Mawani", "Zakat, Tax and Customs Authority"], wins: [] },
+  { name: "Public Sector", body: "We build communication strategies that strengthen the presence of government entities, and highlight their national initiatives and projects with clarity and credibility.", clients: ["Ministry of Culture", "Ministry of Health", "Health Holding", "Ministry of Finance", "Ministry of Investment", "Ministry of Tourism", "Ministry of Hajj and Umrah", "Ministry of Transport and Logistic Services", "Local Content and Government Procurement Authority", "General Authority for Awqaf", "Saudi Ports Authority - Mawani", "Zakat, Tax and Customs Authority"], wins: [] },
   { name: "Culture", body: "We help cultural institutions build their public presence, bring their initiatives into view, and keep audiences engaged over time.", clients: ["Ministry of Culture", "The Royal Institute of Traditional Arts", "Theater and Performing Arts Commission", "Literature, Publishing & Translation Commission", "Heritage Commission", "Architecture & Design Commission", "Film Commission", "Museums Commission"], wins: [] },
   { name: "Technology", body: "We help technology providers grow their digital presence, make their services easier to understand, and give users a clearer path to what they need.", clients: ["Thiqah", "Cyberani", "Elm", "Mobily"], wins: [] },
   { name: "Sports", body: "We help sports organizations grow their digital presence and give fans more ways to connect with the clubs and sports they follow.", clients: ["Saudi Sports for All Federation", "Saudi Esports Federation", "Saudi Games", "Al-Qadsiah Club", "Diriyah Club"], wins: [] },
@@ -1881,51 +1869,58 @@ const SECTOR_PAGE = [
   { name: "Entertainment", body: "We manage digital communications for events and seasons, adapting as programs unfold to bring the experience to wider audiences and keep them engaged.", clients: ["General Entertainment Authority", "Riyadh Season", "Jeddah Season", "Diriyah Season", "National Events Center", "Enjoy Saudi", "Qiddiya"], wins: [] },
   { name: "Public Investment Fund (PIF) Portfolio Companies", body: "We support major projects and companies owned by the Public Investment Fund with world-class digital communication and marketing solutions.", clients: ["Diriyah Company", "New Murabba", "Qiddiya Investment Company", "Saudi Arabian Military Industries (SAMI)", "SITE"], wins: [] },
   { name: "Financial Services", body: "We develop communication solutions for financial institutions that simplify concepts and build trust and transparency.", clients: ["Al Rajhi Bank", "Saudi Payments", "Saudi Banks", "Social Development Bank", "Mada"], wins: [] },
-  { name: "Healthcare", body: "We help healthcare organizations build awareness and earn public trust by making health information clear and easy to understand.", clients: ["Ministry of Health", "Health Holding"], wins: [] },
   { name: "Nonprofit Sector", body: "We craft communication messages that highlight human and social impact, driving volunteer participation and charitable giving.", clients: ["Ehsan Platform", "National Donations Platform", "King Faisal Specialist Hospital & Research Centre", "Zahra Association"], wins: [] }
 ];
 
 const CASES_EN = [
-  { tab: "Impact Makers", year: "2026 — Impact Makers Forum", name: "Impact Makers Forum 2026 Marketing Partner",
-    body: "Comprehensive digital coverage during the Innovation Summit 2026 across social media, documenting activities and driving engagement.",
+  { tab: "Creative Summit", logo: "assets/partners/creative-summit.webp", role: "Marketing Partner", event: "Creative Summit 2026",
+    year: "2026 — Creative Summit", name: "Creative Summit 2026 | Marketing Partner",
+    body: "Comprehensive digital coverage during the Creative Summit Forum 2026 across social media, documenting activities and driving engagement.",
     metrics: [{ value: "+149", label: "Posts" }, { value: "+5.03K", label: "Engagements" }, { value: "291.2K+", label: "Views" }, { value: "101.41K+", label: "Followers" }],
     services: ["Project management", "Full account management", "Final report", "3-day event coverage"],
     img: "assets/stories/impact-makers-2026.webp", shotLabel: "" },
-  { tab: "TEDx KSU", year: "2025 — TEDx King Saud University", name: "TEDx King Saud University 2025 Strategic Media Partner",
-    body: "An inspiring conference and exhibition organised by King Saud University providing a platform for changemakers to share their stories under the theme 'Opportunities Told'.",
-    metrics: [{ value: "299", label: "Posts" }, { value: "1M", label: "Impressions" }, { value: "151K", label: "Views" }, { value: "8K", label: "Engagements" }],
-    services: ["Project management", "Copywriting", "Weekly, monthly & closing reports", "Video editing"],
-    img: "assets/web/tedx-ksu-2025.webp", shotLabel: "" },
-  { tab: "Wrth", year: "2026 — Wrth Ramadan Nights", name: "Wrth Ramadan Nights 2026",
-    body: "Tact sponsored Wrth Ramadan Nights, a cultural program organized by the Royal Institute of Traditional Arts (Wrth) to celebrate Saudi heritage. Hands-on crafts, creative activities, and live experiences brought traditional arts into the Ramadan evenings.",
-    metrics: [{ value: "5.2M", label: "Impressions" }, { value: "1.2M", label: "Views" }, { value: "43K", label: "Engagements" }, { value: "155", label: "Posts" }],
-    services: ["Project management", "Copywriting", "Graphic design", "Daily and final reporting", "Daily event monitoring"],
-    img: "assets/web/wirth-nights-new.webp", shotLabel: "" },
-  { tab: "Hajj Media Hub", year: "2026 — Hajj Media Hub", name: "Hajj Media Hub 2026",
+  { tab: "Hajj Media Hub", logo: "assets/partners/hajj-media-hub.webp", role: "Digital Communications Partner", event: "Hajj Media Hub 2026",
+    year: "2026 — Hajj Media Hub", name: "Hajj Media Hub 2026",
     body: "As the digital communications partner for Hajj Media Hub, Tact supported an initiative designed to help journalists cover the Hajj season. The hub brought interactive technology and dedicated media spaces together with a unified media operations center, a press briefing platform, and an exhibition showcasing how services for Hajj pilgrims have evolved.",
     metrics: [{ value: "2.2M", label: "Impressions" }, { value: "631K", label: "Views" }, { value: "6.2K", label: "Engagements" }, { value: "77", label: "Posts" }],
     services: ["Media coverage", "Project management", "Copywriting", "Production"],
     img: "assets/web/hajj-new.webp", shotLabel: "" },
-  { tab: "Riyadh Marathon", year: "2026 — Riyadh Marathon", name: "Riyadh Marathon 2026",
+  { tab: "Riyadh Marathon", logo: "assets/partners/riyadh-marathon.webp", role: "Supporting Partner", event: "Riyadh Marathon 2026",
+    year: "2026 — Riyadh Marathon", name: "Riyadh Marathon 2026",
     body: "As a supporting partner of the Riyadh Marathon, Tact led digital communications for the race. We created interactive content for runners and fans and covered race day in real time, from the start line and the action along the course to the closing sponsor recognition.",
     metrics: [{ value: "265.6M", label: "Impressions" }, { value: "36K", label: "Views" }, { value: "8.2K", label: "Engagements" }, { value: "116", label: "Posts" }],
     services: ["Project management", "Copywriting", "Weekly, monthly, and final reporting", "Graphic design and presentations", "Video editing", "Influencer engagement"],
     img: "assets/web/riyadh-marathon-new.webp", shotLabel: "" },
-  { tab: "Banan", year: "2025 — Banan, Saudi International Handicrafts Week", name: "Banan 2025 | Saudi International Handicrafts Week",
-    body: "As Banan’s official digital communications partner, Tact put the artisans and their work at the center of the story. Through daily coverage, photography, and video, we captured the details that make each craft distinctive and brought Saudi Arabia’s traditional arts to a wider audience.",
-    metrics: [{ value: "387K", label: "Impressions" }, { value: "17.7K", label: "Views" }, { value: "13K", label: "Engagements" }, { value: "125", label: "Posts" }],
-    services: ["Project management", "Copywriting", "Final reporting", "Graphic design", "Photography", "Video editing"],
-    img: "assets/web/banan-booth.webp", shotLabel: "" },
-  { tab: "LiveWell Zone", year: "2025 — Global Health Exhibition", name: "LiveWell Zone | Global Health Exhibition 2025",
+  { tab: "Wrth", logo: "assets/partners/wrth.webp", role: "Sponsor", event: "Wrth Ramadan Nights 2026",
+    year: "2026 — Wrth Ramadan Nights", name: "Wrth Ramadan Nights 2026",
+    body: "Tact sponsored Wrth Ramadan Nights, a cultural program organized by the Royal Institute of Traditional Arts (Wrth) to celebrate Saudi heritage. Hands-on crafts, creative activities, and live experiences brought traditional arts into the Ramadan evenings.",
+    metrics: [{ value: "5.2M", label: "Impressions" }, { value: "1.2M", label: "Views" }, { value: "43K", label: "Engagements" }, { value: "155", label: "Posts" }],
+    services: ["Project management", "Copywriting", "Graphic design", "Daily and final reporting", "Daily event monitoring"],
+    img: "assets/web/wirth-nights-new.webp", shotLabel: "" },
+  { tab: "LiveWell Zone", logo: "assets/partners/livewell.webp", role: "Marketing Partner", event: "LiveWell Zone — Global Health Exhibition 2025",
+    year: "2025 — Global Health Exhibition", name: "LiveWell Zone | Global Health Exhibition 2025",
     body: "As the marketing partner for the LiveWell Zone, Tact created interactive digital content that gave visitors a reason to explore the space and take part in its activities. The campaign highlighted practical ways to build healthier habits and encouraged visitors to try the experiences for themselves throughout the exhibition.",
     metrics: [{ value: "27K", label: "Impressions" }, { value: "4.5K", label: "Views" }, { value: "270", label: "Engagements" }, { value: "19", label: "Posts" }],
     services: ["Project management", "Copywriting", "Final reporting", "Graphic design"],
     img: "assets/web/live-well-new.webp", shotLabel: "" },
-  { tab: "Translation Forum", year: "2025 — International Translation Forum", name: "International Translation Forum 2025",
+  { tab: "Banan", logo: "assets/partners/banan.webp", role: "Official Digital Communications Partner", event: "Banan 2025 — Saudi International Handicrafts Week",
+    year: "2025 — Banan, Saudi International Handicrafts Week", name: "Banan 2025 | Saudi International Handicrafts Week",
+    body: "As Banan’s official digital communications partner, Tact put the artisans and their work at the center of the story. Through daily coverage, photography, and video, we captured the details that make each craft distinctive and brought Saudi Arabia’s traditional arts to a wider audience.",
+    metrics: [{ value: "387K", label: "Impressions" }, { value: "17.7K", label: "Views" }, { value: "13K", label: "Engagements" }, { value: "125", label: "Posts" }],
+    services: ["Project management", "Copywriting", "Final reporting", "Graphic design", "Photography", "Video editing"],
+    img: "assets/web/banan-booth.webp", shotLabel: "" },
+  { tab: "Translation Forum", logo: "assets/partners/translation-forum.webp", role: "Digital Communications Partner", event: "International Translation Forum 2025",
+    year: "2025 — International Translation Forum", name: "International Translation Forum 2025",
     body: "As the forum’s digital communications partner, Tact brought its sessions and speakers’ insights to audiences online. Our coverage drew on the perspectives of translators and specialists to show how translation helps knowledge travel and brings cultures closer together.",
     metrics: [{ value: "27K", label: "Impressions" }, { value: "4.5K", label: "Views" }, { value: "270", label: "Engagements" }, { value: "19", label: "Posts" }],
     services: ["Project management", "Copywriting", "Final reporting", "Graphic design"],
-    img: "assets/web/translation-forum-new.webp", shotLabel: "" }
+    img: "assets/web/translation-forum-new.webp", shotLabel: "" },
+  { tab: "TEDx KSU", logo: "assets/partners/tedx-ksu.webp", role: "Strategic Media Partner", event: "TEDx King Saud University 2025",
+    year: "2025 — TEDx King Saud University", name: "TEDx King Saud University 2025 Strategic Media Partner",
+    body: "An inspiring conference and exhibition organised by King Saud University providing a platform for changemakers to share their stories under the theme 'Opportunities Told'.",
+    metrics: [{ value: "299", label: "Posts" }, { value: "1M", label: "Impressions" }, { value: "151K", label: "Views" }, { value: "8K", label: "Engagements" }],
+    services: ["Project management", "Copywriting", "Weekly, monthly & closing reports", "Video editing"],
+    img: "assets/web/tedx-ksu-2025.webp", shotLabel: "" }
 ];
 
 const SERVICES_EN = [
@@ -2362,9 +2357,8 @@ const SERVICES_AR = [
 ];
 
 const SECTORS_AR = [
-  { name: "القطاع الحكومي العام", body: "نقدّم استراتيجيات اتصال تعزز حضور الجهات الحكومية، وتبرز مبادراتها ومشاريعها الوطنية بوضوح وموثوقية.", clients: ["وزارة الثقافة", "وزارة الصحة", "وزارة المالية", "وزارة الاستثمار", "وزارة السياحة", "وزارة الحج والعمرة", "وزارة النقل والخدمات اللوجستية", "هيئة المحتوى المحلي والمشتريات الحكومية", "الهيئة العامة للأوقاف", "الهيئة العامة للموانئ", "هيئة الزكاة والضريبة والجمارك"] },
+  { name: "القطاع الحكومي العام", body: "نقدّم استراتيجيات اتصال تعزز حضور الجهات الحكومية، وتبرز مبادراتها ومشاريعها الوطنية بوضوح وموثوقية.", clients: ["وزارة الثقافة", "وزارة الصحة", "الصحة القابضة", "وزارة المالية", "وزارة الاستثمار", "وزارة السياحة", "وزارة الحج والعمرة", "وزارة النقل والخدمات اللوجستية", "هيئة المحتوى المحلي والمشتريات الحكومية", "الهيئة العامة للأوقاف", "الهيئة العامة للموانئ", "هيئة الزكاة والضريبة والجمارك"] },
   { name: "القطاع الثقافي", body: "نصنع استراتيجيات إتصالية تعزز حضور الجهات الثقافية، وتبرز مبادراتها، وتوصل رسائلها إلى الجمهور بأثر مستدام.", clients: ["وزارة الثقافة", "المعهد الملكي للفنون التقليدية", "هيئة المسرح والفنون الأدائية", "هيئة الأدب والنشر والترجمة", "هيئة التراث", "هيئة فنون العمارة والتصميم", "هيئة الأفلام", "هيئة المتاحف"] },
-  { name: "القطاع الصحي", body: "نطوّر حلولًا اتصالية تدعم بناء الوعي، وتعزز الثقة، وتبسط الرسائل الصحية بأساليب مؤثرة.", clients: ["وزارة الصحة", "الصحة القابضة"] },
   { name: "القطاع الرياضي", body: "نبني تجارب رقمية تعزز ارتباط الجماهير، وترتقي بحضور الجهات الرياضية عبر محتوى وتواصل فعّال.", clients: ["الاتحاد السعودي للرياضة للجميع", "الاتحاد السعودي للرياضات الإلكترونية", "دورة الألعاب السعودية", "نادي القادسية", "نادي الدرعية"] },
   { name: "برامج الرؤية", body: "نواكب برامج تحقيق رؤية السعودية 2030 بحملات نوعية تعكس التحول الوطني وتبرز الإنجازات للأجيال القادمة.", clients: ["برنامج تحول القطاع الصحي", "برنامج الإسكان", "برنامج تطوير الصناعة الوطنية والخدمات اللوجستية", "برنامج التحول الوطني", "برنامج جودة الحياة"] },
   { name: "قطاع الترفيه", body: "ندير التواصل الرقمي للفعاليات والمواسم بمرونة عالية، لنحوّل التجارب الترفيهية إلى حضور وتفاعل واسع.", clients: ["الهيئة العامة للترفيه", "موسم الرياض", "موسم جدة", "موسم الدرعية", "المركز الوطني للفعاليات", "عيشها", "القدية"] },
@@ -2393,46 +2387,54 @@ const VALUES_AR = [
 ];
 
 const CASES_AR = [
-  { tab: "ملتقى صناع التأثير", year: "2026 — ملتقى صناع التأثير", name: "الشريك التسويقي لــملتقى صناع التأثير 2026",
+  { tab: "قمة الإبداع", logo: "assets/partners/creative-summit.webp", role: "الشريك التسويقي", event: "قمة الإبداع 2026",
+    year: "2026 — قمة الإبداع", name: "الشريك التسويقي لقمة الإبداع 2026",
     body: "شهدت قمة الإبداع 2026 تغطية رقمية مكثفة خلال أيام انعقادها، عبر نشر محتوى متنوع على منصات التواصل الاجتماعي أسهم ذلك في تعزيز الحضور الرقمي وتوثيق فعالياتها، مع تحقيق مشاهدات وتفاعلات عبر مختلف المنصات.",
     metrics: [{ value: "+149", label: "عدد المنشورات" }, { value: "+5.03K", label: "التفاعل" }, { value: "291.2K+", label: "المشاهدات" }, { value: "101.41K+", label: "المتابعين" }],
     services: ["إدارة مشروع", "إدارة كافة الحسابات", "تقرير ختامي", "تغطية الحدث لمدة 3 أيام"],
     img: "assets/stories/impact-makers-2026.webp", shotLabel: "" },
-  { tab: "تيدكس جامعة الملك سعود", year: "2025 — تيدكس جامعة الملك سعود", name: "الشريك الإعلامي الاستراتيجي لتيدكس جامعة الملك سعود 2025",
-    body: "هو مؤتمر ومعرض إلهامي نظمته جامعة الملك سعود ممثلةً بعمادة شؤون الطلاب وبرنامج الشراكة الطلابية، بهدف توفير منصة تجمع أصحاب الأفكار والتجارب الملهمة لمشاركة قصصهم وأفكارهم مع المجتمع الجامعي والجمهور تحت شعار فرص تُروى.",
-    metrics: [{ value: "299", label: "عدد المنشورات" }, { value: "1M", label: "الظهور" }, { value: "151K", label: "المشاهدات" }, { value: "8K", label: "التفاعل" }],
-    services: ["إدارة مشروع", "كتابة محتوى", "تقارير أسبوعية وشهرية وختامية", "مونتاج فيديوهات"],
-    img: "assets/web/tedx-ksu-2025.webp", shotLabel: "" },
-  { tab: "المعهد الملكي للفنون التقليدية - ورث", year: "2026 — المعهد الملكي للفنون التقليدية - ورث", name: "المعهد الملكي للفنون التقليدية - ورث 2026",
-    body: "جاءت شراكة تاكت بوصفها راعيًا لليالي وِرث الرمضانية ممثلة فعالية ثقافية ينظمها المعهد الملكي للفنون التقليدية للاحتفاء بالإرث السعودي. وتتضمن الفعالية أنشطة متنوعة مثل: الحرف اليدوية، المسارات الإبداعية، والتجارب الحية التي تُقام لإحياء الأجواء الرمضانية.",
-    metrics: [{ value: "5.2M", label: "الظهور" }, { value: "1.2M", label: "المشاهدات" }, { value: "43K", label: "التفاعلات" }, { value: "155", label: "قطعة محتوى إبداعي" }],
-    services: ["إدارة المشروع", "كتابة المحتوى", "التصاميم", "تقرير يومي وختامي", "رصد يومي خلال الايفنت"],
-    img: "assets/web/wirth-nights-new.webp", shotLabel: "" },
-  { tab: "ملتقى إعلام الحج", year: "2026 — ملتقى إعلام الحج", name: "ملتقى إعلام الحج 2026",
+  { tab: "ملتقى إعلام الحج", logo: "assets/partners/hajj-media-hub.webp", role: "شريك التواصل الرقمي", event: "ملتقى إعلام الحج 2026",
+    year: "2026 — ملتقى إعلام الحج", name: "ملتقى إعلام الحج 2026",
     body: "في ملتقى إعلام الحج مثلت شراكة تاكت شريك التواصل الرقمي بمجتمع وبيئة إعلامية متكاملة، تدعم الإعلاميين في إنجاز تغطياتهم لموسم الحج عبر تقنيات تفاعلية، ومناطق إعلامية داعمة، تضم مقرًا لمركز العمليات الإعلامي الموحّد للحج، ومنصة الإيجاز الصحفي، بالإضافة إلى معرض إبداعي يبرز التحوّل في الخدمات المقدمة لضيوف الرحمن.",
     metrics: [{ value: "2.2M", label: "الظهور" }, { value: "631K", label: "المشاهدات" }, { value: "6.2K", label: "التفاعلات" }, { value: "77", label: "قطعة محتوى إبداعي" }],
     services: ["التغطيات الإعلامية", "إدارة مشروع", "كتابة محتوى", "الإنتاج"],
     img: "assets/web/hajj-new.webp", shotLabel: "" },
-  { tab: "ماراثون الرياض", year: "2026 — ماراثون الرياض", name: "ماراثون الرياض 2026",
+  { tab: "ماراثون الرياض", logo: "assets/partners/riyadh-marathon.webp", role: "الشريك الداعم", event: "ماراثون الرياض 2026",
+    year: "2026 — ماراثون الرياض", name: "ماراثون الرياض 2026",
     body: 'بصفتنا الشريك الداعم لماراثون الرياض 2026، تولت "تاكت" مسؤولية إدارة التواصل الرقمي للحدث، حيث ابتكرنا محتوى تفاعلياً يحفز المشاركين والمتابعين ،واكبنا الحدث منذ لحظات البداية ، مروراً بأجواء السباق ومساراته، وصولاً إلى تتويج الرعاة، لنقدم تغطية لحظية وشاملة تعكس ضخامة هذا الحدث الرياضي الأبرز في العاصمة.',
     metrics: [{ value: "265,646", label: "الظهور" }, { value: "36,463+", label: "المشاهدات" }, { value: "8,228", label: "التفاعلات" }, { value: "116", label: "المنشورات" }],
     services: ["إدارة مشروع", "كتابة محتوى", "تقارير أسبوعية وشهرية وختامية", "تصاميم وعروض تقديمية", "مونتاج فيديوهات", "التفاعل مع المؤثرين"],
     img: "assets/web/riyadh-marathon-new.webp", shotLabel: "" },
-  { tab: "معرض بنان", year: "2025 — أسبوع الحرف اليدوية الدولي السعودي (بنان)", name: 'معرض "بنان" الأسبوع السعودي الدولي للحرف اليدوية 2025',
-    body: 'بصفتنا الشريك الرسمي للتواصل الرقمي لمعرض "بنان"، تولت "تاكت" مهمة إبراز جوهر الأسبوع السعودي الدولي للحرف اليدوية 2025. قدمنا تغطية يومية مكثفة سلطت الضوء على الحرفيين المبدعين ومنتجاتهم الفريدة، مع إنتاج محتوى إبداعي يربط بين أصالة الهوية الثقافية السعودية وتطلعات الجمهور المهتم بالفنون التقليدية، مما أسهم في استقطاب شريحة واسعة من المهتمين، وتوثيق هذا المحفل الثقافي بأسلوب بصري وفني مميز.',
-    metrics: [{ value: "387K", label: "الظهور" }, { value: "17.7K", label: "المشاهدات" }, { value: "13K", label: "التفاعلات" }, { value: "125", label: "المنشورات" }],
-    services: ["إدارة مشروع", "كتابة محتوى", "تقارير ختامية", "التصاميم", "التصوير", "مونتاج فيديوهات"],
-    img: "assets/web/banan-booth.webp", shotLabel: "" },
-  { tab: "عش بصحة", year: "2025 — ملتقى الصحة العالمي", name: "مساحة عش بصحة في ملتقى الصحة 2025",
+  { tab: "المعهد الملكي للفنون التقليدية - ورث", logo: "assets/partners/wrth.webp", role: "الراعي", event: "ليالي وِرث الرمضانية 2026",
+    year: "2026 — المعهد الملكي للفنون التقليدية - ورث", name: "المعهد الملكي للفنون التقليدية - ورث 2026",
+    body: "جاءت شراكة تاكت بوصفها راعيًا لليالي وِرث الرمضانية ممثلة فعالية ثقافية ينظمها المعهد الملكي للفنون التقليدية للاحتفاء بالإرث السعودي. وتتضمن الفعالية أنشطة متنوعة مثل: الحرف اليدوية، المسارات الإبداعية، والتجارب الحية التي تُقام لإحياء الأجواء الرمضانية.",
+    metrics: [{ value: "5.2M", label: "الظهور" }, { value: "1.2M", label: "المشاهدات" }, { value: "43K", label: "التفاعلات" }, { value: "155", label: "قطعة محتوى إبداعي" }],
+    services: ["إدارة المشروع", "كتابة المحتوى", "التصاميم", "تقرير يومي وختامي", "رصد يومي خلال الايفنت"],
+    img: "assets/web/wirth-nights-new.webp", shotLabel: "" },
+  { tab: "عش بصحة", logo: "assets/partners/livewell.webp", role: "الشريك التسويقي", event: "مساحة عش بصحة — ملتقى الصحة العالمي 2025",
+    year: "2025 — ملتقى الصحة العالمي", name: "مساحة عش بصحة في ملتقى الصحة 2025",
     body: 'بصفتنا الشريك التسويقي لمساحة "عش بصحة" في ملتقى الصحة العالمي 2025، تولت "تاكت" مهمة إبراز هذا الجناح التوعوي الاستثنائي. من خلال إنتاج محتوى رقمي تفاعلي، ركزنا على الأنشطة والفعاليات التي تعزز تبني أنماط الحياة الصحية. هدفنا تحفيز زوار الملتقى على التفاعل مع التجارب المقدمة داخل المساحة طوال أيام انعقاد الملتقى، وترك بصمة توعوية تسهم في إحداث تغيير إيجابي ملموس في المجتمع.',
     metrics: [{ value: "27K", label: "الظهور" }, { value: "4.5K", label: "المشاهدات" }, { value: "270", label: "التفاعلات" }, { value: "19", label: "المنشورات" }],
     services: ["إدارة مشروع", "كتابة محتوى", "تقارير ختامية", "التصاميم"],
     img: "assets/web/live-well-new.webp", shotLabel: "" },
-  { tab: "ملتقى الترجمة", year: "2025 — ملتقى الترجمة الدولي", name: "ملتقى الترجمة الدولي 2025",
+  { tab: "معرض بنان", logo: "assets/partners/banan.webp", role: "الشريك الرسمي للتواصل الرقمي", event: "معرض بنان — الأسبوع السعودي الدولي للحرف اليدوية 2025",
+    year: "2025 — أسبوع الحرف اليدوية الدولي السعودي (بنان)", name: 'معرض "بنان" الأسبوع السعودي الدولي للحرف اليدوية 2025',
+    body: 'بصفتنا الشريك الرسمي للتواصل الرقمي لمعرض "بنان"، تولت "تاكت" مهمة إبراز جوهر الأسبوع السعودي الدولي للحرف اليدوية 2025. قدمنا تغطية يومية مكثفة سلطت الضوء على الحرفيين المبدعين ومنتجاتهم الفريدة، مع إنتاج محتوى إبداعي يربط بين أصالة الهوية الثقافية السعودية وتطلعات الجمهور المهتم بالفنون التقليدية، مما أسهم في استقطاب شريحة واسعة من المهتمين، وتوثيق هذا المحفل الثقافي بأسلوب بصري وفني مميز.',
+    metrics: [{ value: "387K", label: "الظهور" }, { value: "17.7K", label: "المشاهدات" }, { value: "13K", label: "التفاعلات" }, { value: "125", label: "المنشورات" }],
+    services: ["إدارة مشروع", "كتابة محتوى", "تقارير ختامية", "التصاميم", "التصوير", "مونتاج فيديوهات"],
+    img: "assets/web/banan-booth.webp", shotLabel: "" },
+  { tab: "ملتقى الترجمة", logo: "assets/partners/translation-forum.webp", role: "شريك التواصل الرقمي", event: "ملتقى الترجمة الدولي 2025",
+    year: "2025 — ملتقى الترجمة الدولي", name: "ملتقى الترجمة الدولي 2025",
     body: 'بصفتنا شريك التواصل الرقمي لملتقى الترجمة الدولي 2025، تولت "تاكت" إدارة الحضور الرقمي للحدث، حيث قمنا بإنتاج محتوىً متخصص يبرز جلسات الملتقى ورؤى ضيوفه من المترجمين والمختصين. سلطنا الضوء بفاعلية على الدور المحوري للترجمة في نقل المعرفة وتقريب الثقافات، مع تقديم تغطية مكثفة واكبت تفاصيل الملتقى طوال أيامه، لتعكس القيمة المعرفية لهذا الحدث العالمي وتصل بها إلى الجمهور الرقمي.',
     metrics: [{ value: "27K", label: "الظهور" }, { value: "4.5K", label: "المشاهدات" }, { value: "270", label: "التفاعلات" }, { value: "19", label: "المنشورات" }],
     services: ["إدارة مشروع", "كتابة محتوى", "تقارير ختامية", "التصاميم"],
-    img: "assets/web/translation-forum-new.webp", shotLabel: "" }
+    img: "assets/web/translation-forum-new.webp", shotLabel: "" },
+  { tab: "تيدكس جامعة الملك سعود", logo: "assets/partners/tedx-ksu.webp", role: "الشريك الإعلامي الاستراتيجي", event: "تيدكس جامعة الملك سعود 2025",
+    year: "2025 — تيدكس جامعة الملك سعود", name: "الشريك الإعلامي الاستراتيجي لتيدكس جامعة الملك سعود 2025",
+    body: "هو مؤتمر ومعرض إلهامي نظمته جامعة الملك سعود ممثلةً بعمادة شؤون الطلاب وبرنامج الشراكة الطلابية، بهدف توفير منصة تجمع أصحاب الأفكار والتجارب الملهمة لمشاركة قصصهم وأفكارهم مع المجتمع الجامعي والجمهور تحت شعار فرص تُروى.",
+    metrics: [{ value: "299", label: "عدد المنشورات" }, { value: "1M", label: "الظهور" }, { value: "151K", label: "المشاهدات" }, { value: "8K", label: "التفاعل" }],
+    services: ["إدارة مشروع", "كتابة محتوى", "تقارير أسبوعية وشهرية وختامية", "مونتاج فيديوهات"],
+    img: "assets/web/tedx-ksu-2025.webp", shotLabel: "" }
 ];
 
 const AWARDS_AR = [
@@ -2501,7 +2503,7 @@ const T_EN = {
   servicesKicker: "Services", whatWeDo: "What we do", servicesIntro: "Our experience leading digital campaigns has shaped the way we work. We bring strategy, content, and the latest digital tools together to turn marketing goals into creative, measurable results that keep audiences engaged.",
   strip1: "tact team", strip2: "tact events", strip3: "tact interactive experiences",
   numbersKicker: "tact in numbers", numbersHead: "14B+ in Annual Digital Reach", numbersNote: "That’s our formula at work.",
-  sectorsKicker: "Sectors", sectorsHead: "", sectorsIntro: "Culture, health, sport, entertainment and technology — each with its own audience, tone and pace.",
+  sectorsKicker: "Sectors", sectorsHead: "Sectors we work in", sectorsIntro: "Culture, health, sport, entertainment and technology — each with its own audience, tone and pace.",
   partnersKicker: "Partnerships", partnersHead: "Partnerships with lasting impact", partnersIntro: "At Tact, we believe the real value of a partnership lies in what we can create together and how it continues to resonate long after the work is done.", servicesDelivered: "Services delivered",
   awardsKicker: "Awards and Certifications", awardsHead: "We’ve led major campaigns alongside our clients and delivered some of our best work together.", awardsIntro: "Every project starts with a conversation about what success looks like for the client. From there, we bring together the right people and expertise to take on the challenge.",
   accredKicker: "Accreditations", accredHead: "", accredIntro: "", viewCert: "View certificate",
@@ -2536,7 +2538,7 @@ const T_AR = {
   servicesKicker: "خدماتنا", whatWeDo: "الخدمات", servicesIntro: "",
   strip1: "فريق عمل تاكت", strip2: "فعاليات تاكت", strip3: "تجارب تاكت التفاعلية",
   numbersKicker: "تاكت بالأرقام", numbersHead: "", numbersNote: "",
-  sectorsKicker: "القطاعات", sectorsHead: "", sectorsIntro: "الثقافة والصحة والرياضة والترفيه والتقنية — لكل قطاع جمهوره ونبرته وإيقاعه.",
+  sectorsKicker: "القطاعات", sectorsHead: "القطاعات التي نعمل فيها", sectorsIntro: "الثقافة والصحة والرياضة والترفيه والتقنية — لكل قطاع جمهوره ونبرته وإيقاعه.",
   partnersKicker: "الشراكات", partnersHead: "شراكات تصنع أثرًا", partnersIntro: "في تاكت، نؤمن أن الشراكة الناجحة ما تكون مجرد حضور، بل فرصة نصنع من خلالها أثرًا يمتد أبعد من الحدث.", servicesDelivered: "الخدمات المقدمة",
   awardsKicker: "الجوائز — حفل جوائز الإعلام الرقمي 2025", awardsHead: "أربع جوائز لأعمال صُنعت في المملكة", awardsIntro: "خلال مسيرتنا الممتدة؛ وبالشراكة مع عملائنا، قدنا كبرى الحملات، وحققنا أفضل النتائج، بالاعتماد على منهجية تضع العميل أوّلًا، وتسخّر الخبرات والكفاءات لتحقيق المنجزات التي نفخر دومًا بتحقيقها، مع فريقنا الذي يبحث عن النجاح في كل تحدّي.",
   accredKicker: "الاعتمادات", accredHead: "", accredIntro: "", viewCert: "عرض الشهادة",
@@ -2854,7 +2856,7 @@ const logoItem = (name, id) => {
 };
 const ROUTES = ["home", "services", "sectors", "work", "about", "leadership", "history", "calendar", "contact", "stories"];
 class Component extends DCLogic {
-  state = { lang: (() => { try { return localStorage.getItem("tact-lang") || "en"; } catch (e) { return "en"; } })(), page: (() => { try { const m = /^#\/([a-z]+)$/.exec(location.hash); if (m && ROUTES.includes(m[1])) return m[1]; const s = sessionStorage.getItem("tact-page"); return s && (ROUTES.includes(s) || s === "legal") ? s : "home"; } catch (e) { return "home"; } })(), legalIdx: (() => { try { return +(sessionStorage.getItem("tact-legal") || 0); } catch (e) { return 0; } })(), openSector: 0, openRow: 1, caseIdx: 0, t: 0, intro: (() => { try { return !window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return true; } })(), w: typeof window !== "undefined" ? window.innerWidth : 1200, menuOpen: false, slide: 0, hoverService: -1 };
+  state = { lang: (() => { try { return localStorage.getItem("tact-lang") || "en"; } catch (e) { return "en"; } })(), page: (() => { try { const m = /^#\/([a-z]+)$/.exec(location.hash); if (m && ROUTES.includes(m[1])) return m[1] === "history" ? "about" : m[1]; const s = sessionStorage.getItem("tact-page"); return s === "history" ? "about" : (s && (ROUTES.includes(s) || s === "legal") ? s : "home"); } catch (e) { return "home"; } })(), legalIdx: (() => { try { return +(sessionStorage.getItem("tact-legal") || 0); } catch (e) { return 0; } })(), openSector: 0, openRow: 1, caseIdx: 0, t: 0, intro: (() => { try { return !window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return true; } })(), w: typeof window !== "undefined" ? window.innerWidth : 1200, menuOpen: false, slide: 0, hoverService: -1, showSvcSub: false };
 
   applyDir() {
     const ar = this.state.lang === "ar";
@@ -2944,8 +2946,18 @@ class Component extends DCLogic {
         });
       } catch (err) {}
       const m = /^#\/([a-z]+)$/.exec(location.hash);
-      const page = m && ROUTES.includes(m[1]) ? m[1] : "home";
-      if (page !== this.state.page) { this.setState({ page, menuOpen: false }); this.jumpTop(); setTimeout(() => this.watchReveals(), 0); }
+      const raw = m && ROUTES.includes(m[1]) ? m[1] : "home";
+      const page = raw === "history" ? "about" : raw;
+      if (page !== this.state.page) {
+        this.setState({ page, menuOpen: false }, () => {
+          if (raw === "history") setTimeout(() => { const el = document.getElementById("about-history"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 150);
+        });
+        this.jumpTop();
+        setTimeout(() => this.watchReveals(), 0);
+      } else if (raw === "history") {
+        const el = document.getElementById("about-history");
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }
     };
     window.addEventListener("popstate", this._onPop);
     window.addEventListener("hashchange", this._onPop);
@@ -3843,11 +3855,14 @@ class Component extends DCLogic {
           el.classList.add("is-closed");
         });
       } catch (err) {}
-      try { if (location.hash !== "#/" + page) history.pushState(null, "", "#/" + page); } catch (err) {}
+      const wantHistory = page === "history";
+      const dest = wantHistory ? "about" : page;
+      try { if (location.hash !== "#/" + dest) history.pushState(null, "", "#/" + dest); } catch (err) {}
       this._introAtLoad = false;
       this.jumpTop();
-      this.setState({ page, menuOpen: false, t: 0 }, () => {
+      this.setState({ page: dest, menuOpen: false, t: 0 }, () => {
         this.jumpTop();
+        if (wantHistory) setTimeout(() => { const el = document.getElementById("about-history"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 150);
       });
       setTimeout(() => this.watchReveals(), 0);
       setTimeout(() => this.watchReveals(), 300);
@@ -3954,10 +3969,10 @@ class Component extends DCLogic {
       calMonths: CAL_MONTHS.map((m, i) => { const cur = new Date().getFullYear() === 2026 && new Date().getMonth() === i, sh = CAL_SHAPES[i], ring = sh[0] === "ring", hv = this.state.calHov === i; const base = { num: String(i + 1).padStart(2, "0"), name: ar ? m[1] : m[0], hijri: ar ? m[3] : m[2], day: ar ? m[5] : m[4], hasDay: !!m[4], bg: cur ? "#282829" : "#f15d2a", ink: "#fff", r: sh[2], br: ring ? "50%" : sh[0], sbg: ring ? "transparent" : (cur && sh[1] === "#282829" ? "#f15d2a" : sh[1]), bd: ring ? "3px solid " + (cur && sh[1] === "#282829" ? "#f15d2a" : sh[1]) : "0px solid transparent", enter: () => this.setState({ calHov: i }), leave: () => this.setState((st) => (st.calHov === i ? { calHov: null } : null)) }; return hv ? { ...base, bg: sh[1], ink: sh[1] === "#282829" ? "#fff" : "#282829", sbg: ring ? "transparent" : "#f15d2a", bd: ring ? "3px solid #f15d2a" : "0px solid transparent" } : base; }),
       arrow: ar ? "←" : "→",
       setEn: this.setLang("en"), setAr: this.setLang("ar"),
-      enBg: ar ? "transparent" : (onDark ? "#f7f5f2" : "#282829"),
-      enFg: ar ? (onDark ? "rgba(247,245,242,.6)" : "rgba(40,40,41,.62)") : (onDark ? "#282829" : "#f7f5f2"),
-      arBg: ar ? (onDark ? "#f7f5f2" : "#282829") : "transparent",
-      arFg: ar ? (onDark ? "#282829" : "#f7f5f2") : (onDark ? "rgba(247,245,242,.6)" : "rgba(40,40,41,.62)"),
+      enBg: ar ? "transparent" : "#f15d2a",
+      enFg: ar ? "rgba(247,245,242,.72)" : "#ffffff",
+      arBg: ar ? "#f15d2a" : "transparent",
+      arFg: ar ? "#ffffff" : "rgba(247,245,242,.72)",
       team: TEAM.map((m) => ({ ...m, imgBg: "background-image: url(" + m.img + "); background-size: cover; background-position: center;", basis: "calc((100% - " + (teamPer - 1) * 16 + "px) / " + teamPer + ")" })),
       teamTrack: "translateX(calc((100% + 16px) * " + (-teamSlide / teamPer).toFixed(6) + "))",
       teamCounter: String(teamSlide + 1).padStart(2, "0") + " / " + String(TEAM.length).padStart(2, "0"),
@@ -3965,29 +3980,28 @@ class Component extends DCLogic {
       teamNext: () => this.setState({ teamSlide: teamSlide >= teamMax ? 0 : teamSlide + 1 }),
       compact,
       headerShift: "translateY(0)",
-      headerShadow: this.state.scrolled ? "0 6px 24px rgba(40,40,41,.1)" : "none",
-      // header rides transparent over the dark hero, then solidifies on scroll
-      hdrBg: onDark ? "transparent" : "rgba(247,245,242,.92)",
-      hdrBlur: onDark ? "none" : "blur(14px)",
-      hdrBorder: onDark ? "1px solid rgba(247,245,242,.14)" : "1px solid rgba(40,40,41,.1)",
-      hdrPad: this.state.scrolled ? "10px 28px" : "20px 28px",
-      logoDarkOp: this.state.intro ? "0" : (onDark ? "0" : "1"), logoInk: onDark ? "#F7F5F2" : "#292829",
-      logoLightOp: this.state.intro ? "0" : (onDark ? "1" : "0"),
-      logoH: this.state.scrolled ? "32px" : "40px",
-      railBg: onDark ? "rgba(247,245,242,.08)" : "rgba(40,40,41,.05)",
-      langBorder: onDark ? "rgba(247,245,242,.3)" : "rgba(40,40,41,.18)",
-      langOnBg: onDark ? "#f7f5f2" : "#282829",
-      langOnFg: onDark ? "#282829" : "#f7f5f2",
-      langOffFg: onDark ? "rgba(247,245,242,.55)" : "rgba(40,40,41,.62)",
-      burgerInk: onDark ? "#f7f5f2" : "#282829",
-      burgerBorder: onDark ? "rgba(247,245,242,.3)" : "rgba(40,40,41,.2)",
+      headerShadow: this.state.scrolled ? "0 8px 28px rgba(0,0,0,.22)" : "none",
+      hdrBg: this.state.scrolled ? "rgba(40,40,41,.97)" : "rgba(40,40,41,.78)",
+      hdrBlur: "blur(14px)",
+      hdrBorder: "1px solid rgba(247,245,242,.1)",
+      hdrPad: this.state.scrolled ? "10px 28px" : "16px 28px",
+      logoDarkOp: this.state.intro ? "0" : "0", logoInk: "#F7F5F2",
+      logoLightOp: this.state.intro ? "0" : "1",
+      logoH: this.state.scrolled ? "32px" : "38px",
+      railBg: "transparent",
+      langBorder: "rgba(247,245,242,.24)",
+      langOnBg: "#f15d2a",
+      langOnFg: "#ffffff",
+      langOffFg: "rgba(247,245,242,.7)",
+      burgerInk: "#f7f5f2",
+      burgerBorder: "rgba(247,245,242,.3)",
       progressW: (this.state.pct || 0) + "%",
       menuExpanded: menuOpen ? "true" : "false",
       skipLabel: ar ? "تخطَّ إلى المحتوى" : "Skip to content",
       skipToMain: (e) => { e.preventDefault(); const m = document.querySelector("main"); if (m) { m.setAttribute("tabindex", "-1"); m.focus(); } },
       progressS: ((this.state.pct || 0) / 100).toFixed(3),
-      thumbBg: onDark ? "#f7f5f2" : "#282829",
-      langX: ar ? "-100%" : "0",
+      thumbBg: "#f15d2a",
+      langX: ar ? "100%" : "0",
       enPressed: ar ? "false" : "true",
       arPressed: ar ? "true" : "false",
       heroDelay: (this._introAtLoad === undefined ? (this._introAtLoad = !!this.state.intro) : this._introAtLoad) ? "1.2s" : "0s",
@@ -4009,7 +4023,7 @@ class Component extends DCLogic {
         panelDisplay: n.children ? "flex" : "none",
         children: (n.children || []).map((c) => ({ label: LABELS[c], go: this.go(c), href: "#/" + c })),
         ...(() => { const p = n.children ? (n.children.includes(page) ? page : "") : n.key; return {
-        ink: p === page ? (onDark ? "#f7f5f2" : "#282829") : (onDark ? "rgba(247,245,242,.66)" : "rgba(40,40,41,.6)"),
+        ink: p === page ? "#ffffff" : "rgba(247,245,242,.72)",
         railW: p === page ? "100%" : "0%",
         dotOp: p === page ? "1" : "0",
         bg: p === page ? "rgba(241,93,42,.12)" : "transparent",
@@ -4053,10 +4067,49 @@ class Component extends DCLogic {
         };
       }),
       goLeadership: this.go("leadership"),
+      aboutHeroPrefix: ar ? "عن" : "About",
+      tactWordPaths: LOGO_PATHS.slice(0, 4),
       ...(() => {
-        const nar = w < 1040, ai = this.state.abIdx || 0, words = (this.state.lang === "ar" ? "تأسست tact عام 2014 برؤية سبّاقة وواعدة تستند على مسار استراتيجي واضح، وأهداف مدروسة تستشرف المستقبل التواصلي، حيث تميزت في تنفيذ الخدمات الاتصالية التي تتمثل في التخطيط وبناء الاستراتيجيات وتقديم الاستشارات لكافة مشاريع التواصل في كبرى الجهات الحكومية والشركات الخاصة والمؤسسات غير الربحية على أكمل وجه، بأيدي فريق عمل محترف يتكوّن من 250 موظفًا مؤهلًا ومتميزًا، واقتناص احتياجات سوق العمل الاتصالي في المملكة وتلبيتها بكل كفاءة في تنفيذ وإدارة المشاريع التسويقية والاتصالية بأنواعها من خلال العمل وفق أفضل الممارسات والأدوات الحديثة واستقطاب المزيد من الكفاءات وأصحاب الخبرة، واليوم نتطلع بطموح ممتد لنكون ذراع التواصل الفعّال للمشاريع الوطنية وضمان سير مراحل عملها بسلاسةٍ واحترافية؛ للمساهمة في تحقيق تطلعات رؤية السعودية 2030 على كافة المجالات والأصعدة." : AB_STATEMENT).split(" ");
+        const nar = w < 1040, ai = this.state.abIdx || 0;
+        const arParas = [
+          "تأسست tact عام 2014 برؤية سبّاقة وواعدة تستند على مسار استراتيجي واضح، وأهداف مدروسة تستشرف المستقبل التواصلي، حيث تميزت في تنفيذ الخدمات الاتصالية التي تتمثل في التخطيط وبناء الاستراتيجيات وتقديم الاستشارات لكافة مشاريع التواصل في كبرى الجهات الحكومية والشركات الخاصة والمؤسسات غير الربحية على أكمل وجه.",
+          "بأيدي فريق عمل محترف يتكوّن من 250 موظفًا مؤهلًا ومتميزًا، واقتناص احتياجات سوق العمل الاتصالي في المملكة وتلبيتها بكل كفاءة في تنفيذ وإدارة المشاريع التسويقية والاتصالية بأنواعها من خلال العمل وفق أفضل الممارسات والأدوات الحديثة واستقطاب المزيد من الكفاءات وأصحاب الخبرة.",
+          "واليوم نتطلع بطموح ممتد لنكون ذراع التواصل الفعّال للمشاريع الوطنية وضمان سير مراحل عملها بسلاسةٍ واحترافية؛ للمساهمة في تحقيق تطلعات رؤية السعودية 2030 على كافة المجالات والأصعدة."
+        ];
+        const enParas = AB_STATEMENT.split("\n\n");
+        const hiPhrases = ar ? [
+          "مسار استراتيجي واضح",
+          "كبرى الجهات الحكومية والشركات الخاصة والمؤسسات غير الربحية على أكمل وجه",
+          "250 موظفًا",
+          "لنكون ذراع التواصل الفعّال للمشاريع الوطنية",
+          "كافة المجالات والأصعدة"
+        ] : [
+          "clear vision",
+          "major government entities, private companies, and nonprofits",
+          "team of 250",
+          "Saudi Arabia’s national projects",
+          "Saudi Vision 2030"
+        ];
+        const buildPara = (text) => {
+          const ranges = [];
+          hiPhrases.forEach((ph) => {
+            const idx = text.indexOf(ph);
+            if (idx >= 0) ranges.push([idx, idx + ph.length]);
+          });
+          const isHi = (pos) => ranges.some(([a, b]) => pos >= a && pos < b);
+          const tokens = [];
+          let pos = 0;
+          text.split(" ").forEach((tok) => {
+            const hi = isHi(pos);
+            pos += tok.length + 1;
+            const isLogo = /^tact$/i.test(tok);
+            tokens.push({ t: tok, isLogo, c: hi ? "#f15d2a" : "inherit", fw: hi ? "600" : "500" });
+          });
+          return { tokens };
+        };
+        const abParagraphs = (ar ? arParas : enParas).map(buildPara);
         return {
-          abWords: words.map((t, i) => ({ t, c: i >= words.length - 3 ? "#f15d2a" : "inherit" })),
+          abParagraphs,
           abValDir: nar ? "column" : "row", abValNum: "0" + (ai + 1),
           abVals: (ar ? VALUES_AR : AB_VALUES).map((v, i) => { const on = i === ai; return { ...v, num: "0" + (i + 1), flex: on ? (nar ? 5 : 4) : 1, bg: on ? "#f15d2a" : "rgba(247,245,242,.04)", bd: on ? "#f15d2a" : "rgba(247,245,242,.16)", fg: on ? "#ffffff" : "#f7f5f2", vOp: !nar && !on ? 1 : 0, tOp: nar || on ? 1 : 0, bOp: on ? 1 : 0, bDisp: on || !nar ? "block" : "none", numDisp: nar && !on ? "none" : "block", exp: on ? "true" : "false", minW: on ? "0" : "min(30ch, 60vw)", go: () => this.goAbVal(i) }; })
         };
@@ -4068,7 +4121,7 @@ class Component extends DCLogic {
       _navOld: PAGES.map((p, i) => ({
         label: LABELS[p], go: this.go(p),
         num: "0" + (i + 1),
-        ink: p === page ? (onDark ? "#f7f5f2" : "#282829") : (onDark ? "rgba(247,245,242,.66)" : "rgba(40,40,41,.6)"),
+        ink: p === page ? "#ffffff" : "rgba(247,245,242,.72)",
         railW: p === page ? "100%" : "0%",
         dotOp: p === page ? "1" : "0",
         bg: p === page ? "rgba(241,93,42,.12)" : "transparent",
@@ -4133,23 +4186,27 @@ class Component extends DCLogic {
       magLeave: (e) => e.currentTarget.querySelectorAll("[data-mag]").forEach((s) => { s.style.transform = ""; }),
       calLabel: ar ? "تقويم تاكت" : "tact Calendar",
       ...(() => { const n = new Date(), d = n.getFullYear() === 2026 ? n : new Date(2026, 0, 1), nx = new Date(d.getTime() + 864e5); return { calDay: String(d.getDate()).padStart(2, "0"), calNext: String(nx.getDate()).padStart(2, "0") }; })(),
-      calBd: page === "calendar" ? "#f15d2a" : (onDark ? "rgba(247,245,242,.28)" : "rgba(40,40,41,.18)"),
-      calBg: onDark ? "rgba(247,245,242,.06)" : "#fff",
-      calInk: onDark ? "#f7f5f2" : "#282829", goWork: this.go("stories"),
+      calBd: page === "calendar" ? "#f15d2a" : "rgba(247,245,242,.22)",
+      calBg: page === "calendar" ? "#f15d2a" : "rgba(247,245,242,.04)",
+      calInk: page === "calendar" ? "#ffffff" : "#f7f5f2", goWork: this.go("stories"),
       showLang: this.props.showLangToggle ?? true,
       marquee: (() => {
         const words = ar ? ["استراتيجية", "محتوى", "حملات", "تغطيات", "تحليلات", "مجتمع", "إنتاج", "مؤثرون", "تقارير", "شراء إعلامي"] : ["Strategy", "Content", "Campaigns", "Coverage", "Analytics", "Community", "Production", "Influencers", "Reporting", "Media buying"];
         return words.concat(words);
       })(),
+      svcSubOpen: !!this.state.showSvcSub,
       serviceList: SERVICES.map((s, i) => {
         const on = i === (this.state.serviceIdx || 0);
         return {
           title: s.title, num: s.num,
-          go: () => this.setState({ serviceIdx: i }),
-          color: on ? "#f15d2a" : "#282829",
-          opacity: on ? "1" : ".66",
-          pad: on ? "18px" : "0px",
-          rule: on ? "#f15d2a" : "rgba(40,40,41,.18)"
+          pressed: on ? "true" : "false",
+          go: () => this.setState({ serviceIdx: i, showSvcSub: true }),
+          color: on ? "#ffffff" : "#282829",
+          numColor: on ? "rgba(255,255,255,.85)" : "#f15d2a",
+          cardBg: on ? "#282829" : "#ffffff",
+          opacity: on ? "1" : ".85",
+          pad: "18px",
+          rule: on ? "#f15d2a" : "rgba(40,40,41,.14)"
         };
       }),
       ...Object.fromEntries([0, 1, 2, 3, 4].flatMap((k) => { const on = (this.state.serviceIdx || 0) === k; return [["hdVis" + k, on ? "visible" : "hidden"], ["hdHid" + k, on ? "false" : "true"]]; })),
@@ -4273,15 +4330,15 @@ class Component extends DCLogic {
         };
       }),
       ...(() => {
-        const D = this.state.orbD || 0, R0 = 240, all = [];
+        const D = this.state.orbD || 0, R0 = 294, all = [];
         SECTORS.forEach((s, si) => s.clients.forEach((n, j) => all.push({ n, si, j, id: clientLogoId(n) })));
         const sz = (x) => { const r = LOGO_SVG[x.id] || 2.0;
-          let hh = Math.sqrt(4600 / r); hh = Math.max(30, Math.min(44, hh)); let ww = hh * r; if (ww > 140) { ww = 140; hh = ww / r; }
+          let hh = Math.sqrt(5600 / r); hh = Math.max(34, Math.min(50, hh)); let ww = hh * r; if (ww > 158) { ww = 158; hh = ww / r; }
           return { w: Math.round(ww), h: Math.round(hh), bg: logoItem(x.n, x.id).svgBg + " center / contain no-repeat", txt: LOGO_SVG[x.id] ? "" : x.n, f: "none" }; };
         const act = (SECTORS[D] && SECTORS[D].clients.length) ? SECTORS[D].clients.length : 1;
-        const ow = Math.max(260, Math.min(620, (w || 1200) - 56));
+        const ow = Math.max(280, Math.min(760, (w || 1200) - 56));
         return {
-          orbW: ow, orbS: ow / 620,
+          orbW: ow, orbS: ow / 760,
           orbRing: all.map((x, k) => { const on = x.si === D, ang = on ? (x.j / act) * 360 - 90 : (k / (all.length || 1)) * 360, rad = on ? R0 : R0 + 60;
             return { name: x.n, ...sz(x), pos: "rotate(" + ang + "deg) translate(" + rad + "px) rotate(" + (-ang) + "deg)", sc: on ? 1 : 0.65, op: on ? 1 : 0.18, d: on ? (x.j * 80) + "ms" : "0ms" }; }),
           orbCenter: SECTORS.map((s, i) => ({ name: s.name, dir: ar ? "rtl" : "ltr", ah: i === D ? "false" : "true", body: ar ? (s.clients.length === 1 ? "عميل واحد" : s.clients.length + " عملاء") : s.clients.length + (s.clients.length === 1 ? " client" : " clients"), op: i === D ? 1 : 0, tf: i === D ? "none" : "translateY(8px)" })),
@@ -4324,7 +4381,7 @@ class Component extends DCLogic {
         const oi = this.state.wkOpen ?? -1, cur = CASES[Math.max(0, oi)];
         const chip = (key, label, count) => { const on = sel === key; return { label, count, on: on ? "true" : "false", bg: on ? "#f7f5f2" : "transparent", fg: on ? "#282829" : "#f7f5f2", bd: on ? "#f7f5f2" : "rgba(247,245,242,.28)", go: () => this.setState({ wkYear: key }) }; };
         return {
-          wkFilters: [chip("all", ar ? "الكل" : "All", CASES.length)].concat(yrs.map((y) => chip(y, y, CASES.filter((c) => yrOf(c) === y).length))),
+          wkFilters: [chip("all", ar ? "الكل" : "All", CASES.length)],
           wkTiles: list.map((x, k) => {
             const isRecent = yrOf(x.c) === "2025" || yrOf(x.c) === "2026";
             return {
@@ -4353,13 +4410,15 @@ class Component extends DCLogic {
         };
       })(),
       caseTabs: CASES.map((c, i) => ({
-        label: c.tab, go: () => this.setState({ caseIdx: i }),
+        label: c.tab, logo: c.logo, go: () => this.setState({ caseIdx: i }),
+        pressed: i === caseIdx ? "true" : "false",
+        shadow: i === caseIdx ? "0 10px 24px rgba(241,93,42,.18)" : "0 2px 8px rgba(40,40,41,.05)",
         bg: i === caseIdx ? "#f15d2a" : "transparent",
         fg: i === caseIdx ? "#ffffff" : "rgba(40,40,41,.7)",
         border: i === caseIdx ? "#f15d2a" : "rgba(40,40,41,.2)",
-        bgD: i === caseIdx ? "#f15d2a" : "transparent",
+        bgD: i === caseIdx ? "#f15d2a" : "#ffffff",
         fgD: i === caseIdx ? "#ffffff" : "rgba(40,40,41,.72)",
-        borderD: i === caseIdx ? "#f15d2a" : "rgba(40,40,41,.22)"
+        borderD: i === caseIdx ? "#f15d2a" : "rgba(40,40,41,.14)"
       })),
       svcPhMove: this.svcPhMove, svcPhLeave: this.svcPhLeave, casePhMove: this.casePhMove, casePhLeave: this.casePhLeave,
       activeCase: { ...CASES[caseIdx], imgBg: "background-image: url(" + CASES[caseIdx].img + "); background-size: cover; background-position: center;", metrics: CASES[caseIdx].metrics.map((m) => ({ value: this.cnt(m.value, "cases"), label: m.label })) },
