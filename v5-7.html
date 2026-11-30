@@ -361,7 +361,7 @@
         </div>
       </div>
 
-      <nav dir="{{ isAr ? 'rtl' : 'ltr' }}" style="display: {{ navDisplay }}; align-items: center; gap: 22px; margin: 0; padding: 0;">
+      <nav dir="{{ navDir }}" style="display: {{ navDisplay }}; direction: {{ navDir }}; align-items: center; gap: 22px; margin: 0; padding: 0;">
         <sc-for list="{{ nav }}" as="item" hint-placeholder-count="7">
           <div class="nav-item" onMouseEnter="{{ onNavEnter }}" onMouseLeave="{{ onNavLeave }}">
             <a class="nav-btn" href="{{ item.href }}" aria-haspopup="{{ item.popup }}" onClick="{{ item.go }}" style="position: relative; border: 0; background: transparent; color: {{ item.ink }}; font-family: inherit; font-size: 13.5px; font-weight: 500; letter-spacing: .01em; padding: 10px 2px 12px; cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 6px; transition: color .25s;" style-hover="color: {{ item.hov }};">
@@ -380,7 +380,7 @@
 
       <div dir="ltr" style="display: flex; align-items: center; gap: 14px; flex: 0 0 auto;">
         <span aria-hidden="true" style="display: {{ navDisplay }}; width: 1px; height: 18px; background: rgba(247,245,242,.16);"></span>
-        <a class="cal-btn" dir="{{ isAr ? 'rtl' : 'ltr' }}" href="#/calendar" onClick="{{ goCalendar }}" onMouseEnter="{{ logoHoverOn }}" onMouseLeave="{{ logoHoverOff }}" onFocus="{{ logoHoverOn }}" onBlur="{{ logoHoverOff }}" aria-label="{{ calLabel }}" style="display: {{ navDisplay }}; align-items: center; gap: 8px; flex: 0 0 auto; padding: 7px 14px; border-radius: 6px; border: 1px solid {{ calBd }}; background: {{ calBg }}; color: {{ calInk }}; font-size: 13px; font-weight: 500; white-space: nowrap; transition: background .25s, border-color .25s, color .25s;" style-hover="background: #f15d2a; border-color: #f15d2a; color: #ffffff;">
+        <a class="cal-btn" dir="{{ navDir }}" href="#/calendar" onClick="{{ goCalendar }}" onMouseEnter="{{ logoHoverOn }}" onMouseLeave="{{ logoHoverOff }}" onFocus="{{ logoHoverOn }}" onBlur="{{ logoHoverOff }}" aria-label="{{ calLabel }}" style="display: {{ navDisplay }}; align-items: center; gap: 8px; flex: 0 0 auto; padding: 7px 14px; border-radius: 6px; border: 1px solid {{ calBd }}; background: {{ calBg }}; color: {{ calInk }}; font-size: 13px; font-weight: 500; white-space: nowrap; transition: background .25s, border-color .25s, color .25s;" style-hover="background: #f15d2a; border-color: #f15d2a; color: #ffffff;">
           <svg data-draw="" viewBox="0 0 24 24" aria-hidden="true" style="width: 15px; height: 15px; display: block; flex: 0 0 15px; overflow: visible;"><path d="M5 4.5h14A2.5 2.5 0 0121.5 7v12a2.5 2.5 0 01-2.5 2.5H5A2.5 2.5 0 012.5 19V7A2.5 2.5 0 015 4.5zM4.5 10v9a.5.5 0 00.5.5h14a.5.5 0 00.5-.5v-9z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M7.5 2.25a1 1 0 011 1v3a1 1 0 01-2 0v-3a1 1 0 011-1z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M16.5 2.25a1 1 0 011 1v3a1 1 0 01-2 0v-3a1 1 0 011-1z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M6.75 12h2.5v2.25h-2.5z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M10.75 12h2.5v2.25h-2.5z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M14.75 12h2.5v2.25h-2.5z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M6.75 15.75h2.5V18h-2.5z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M10.75 15.75h2.5V18h-2.5z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path></svg>
           <span style="display: block;">{{ calLabel }}</span>
         </a>
@@ -597,7 +597,7 @@
         <div data-count-group="numbers" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px;">
           <sc-for list="{{ statsRows }}" as="st" hint-placeholder-count="6">
             <div class="stat-row" data-reveal="" style="position: relative; background: rgba(247,245,242,.04); border: 1px solid rgba(247,245,242,.12); border-radius: 16px; padding: 28px 26px 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; overflow: hidden; transition: background .3s, border-color .3s, transform .3s;">
-              <span class="stat-n" dir="{{ isAr ? 'rtl' : 'ltr' }}" style="font-size: clamp(38px, 4vw, 58px); font-weight: 600; letter-spacing: -.04em; line-height: 1; color: #f7f5f2; font-variant-numeric: tabular-nums;">{{ st.shown }}</span>
+              <span class="stat-n" dir="{{ navDir }}" style="font-size: clamp(38px, 4vw, 58px); font-weight: 600; letter-spacing: -.04em; line-height: 1; color: #f7f5f2; font-variant-numeric: tabular-nums;">{{ st.shown }}</span>
               <span style="font-size: 15px; line-height: 1.5; color: rgba(247,245,242,.78);">{{ st.label }}</span>
               <span style="position: absolute; inset-inline-start: 0; bottom: 0; height: 3px; background: #f15d2a; width: {{ st.bar }}; transition: width 1.2s cubic-bezier(.2,.75,.2,1);"></span>
             </div>
@@ -4010,6 +4010,7 @@ class Component extends DCLogic {
       overlayOpen: compact && menuOpen,
       menuOpen: compact && menuOpen,
       toggleMenu: () => this.setState((s) => ({ menuOpen: !s.menuOpen })),
+      navDir: ar ? "rtl" : "ltr",
       navDisplay: compact ? "none" : "flex",
       burgerDisplay: compact ? "flex" : "none",
       langDisplay: compact ? "none" : "flex",
