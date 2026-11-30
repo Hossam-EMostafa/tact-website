@@ -68,6 +68,7 @@ Object.assign(window.TACT_AR = window.TACT_AR || {}, {
 "Send brief": "إرسال الرسالة",
 "Direct": "تواصل مباشر",
 "Website": "الموقع الإلكتروني",
+"Social": "منصات التواصل الإجتماعي",
 "All legal documents": "جميع الوثائق القانونية",
 "Questions": "الاستفسارات",
 "Anything on this page, or a request about your data, goes to the same address.": "أي استفسار عن هذه الصفحة أو طلب يخص بياناتك يُرسل إلى العنوان نفسه.",

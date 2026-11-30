@@ -63,7 +63,7 @@ Object.assign(window.TACT_AR = window.TACT_AR || {
 "Full-time": "دوام كامل",
 "Riyadh — on site": "الرياض · حضوري",
 "Write for government and cultural accounts where the tone carries national identity. Arabic first, English strong.": "الكتابة لحسابات حكومية وثقافية تحمل نبرتها الهوية الوطنية. العربية أولاً، مع إنجليزية قوية.",
-"Social": "التواصل الاجتماعي",
+"Social": "منصات التواصل الإجتماعي",
 "Social media specialist": "أخصائي تواصل اجتماعي",
 "Own the daily rhythm of a major account: planning, publishing, community management and live coverage.": "إدارة الإيقاع اليومي لحساب كبير: التخطيط والنشر وإدارة المجتمع والتغطية المباشرة.",
 "Creative": "الإبداع",

@@ -564,16 +564,12 @@
           <p data-swap="" style="--sd: 0; margin: 0 0 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .18em; color: #f15d2a;">{{ activeService.num }}</p>
           <h3 data-swap="" style="--sd: 1; margin: 0 0 16px; font-size: clamp(24px, 2.6vw, 36px); letter-spacing: -.03em; line-height: 1.12; font-weight: 600;">{{ activeService.title }}</h3>
           <p data-swap="" style="--sd: 2; margin: 0; font-size: 16px; line-height: 1.75; color: rgba(40,40,41,.76); max-width: 56ch;">{{ activeService.body }}</p>
-          <sc-if value="{{ svcSubOpen }}" hint-placeholder-val="{{ false }}">
-            <div data-home-subservices="" data-swap="" style="--sd: 3; margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px;">
-              <sc-for list="{{ activeService.subServices }}" as="sub" hint-placeholder-count="4">
-                <div style="border-top: 2px solid rgba(241,93,42,.35); padding-top: 12px; transition: border-color .25s ease;" style-hover="border-color: #f15d2a;">
-                  <div style="font-size: 14.5px; font-weight: 600; color: #282829; margin-bottom: 5px;">{{ sub.title }}</div>
-                  <div style="font-size: 13px; line-height: 1.6; color: rgba(40,40,41,.7);">{{ sub.desc }}</div>
-                </div>
-              </sc-for>
-            </div>
-          </sc-if>
+          <div data-swap="" style="--sd: 3; margin-top: 24px;">
+            <a href="#/services" onClick="{{ goServices }}" style="display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; border-radius: 99px; background: #282829; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background .25s ease, transform .25s ease, box-shadow .25s ease;" style-hover="background: #f15d2a; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(241,93,42,.25);">
+              <span>{{ t.learnMoreWork }}</span>
+              <span style="font-size: 15px; display: inline-block;">{{ arrow }}</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -1530,9 +1526,7 @@
         <div role="img" aria-label="tact" style="width: 100%; aspect-ratio: 3 / 2; background-color: #343435; background-image: url(assets/web/contact-image.webp); background-size: cover; background-position: 50% 70%;"></div>
         <div style="display: flex; flex-direction: column; gap: 26px; padding: 30px 34px 34px;">
           <div>
-            <div style="font-size: 15px; font-weight: 600; color: #f7f5f2; margin-bottom: 4px;">+966 53 335 1389</div>
-            <div style="font-size: 13.5px; color: rgba(247,245,242,.7); margin-bottom: 14px;">info@tact.sa · BD@tact.sa</div>
-            <div style="font-size: 12.5px; color: rgba(247,245,242,.55); margin-bottom: 10px;">{{ tx.k71 }}</div>
+            <div style="font-size: 14px; font-weight: 600; color: #f7f5f2; margin-bottom: 14px;">{{ tx.k71 }}</div>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
               <a href="https://www.instagram.com/tactsa/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(247,245,242,.28); border-radius: 99px; color: #f7f5f2; transition: all .25s;" style-hover="background: #f15d2a; border-color: #f15d2a; color: #fff; transform: translateY(-3px);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="width: 18px; height: 18px; display: block; flex: 0 0 18px;"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"></circle></svg></a>
               <a href="https://www.linkedin.com/company/tact-digital-communication/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(247,245,242,.28); border-radius: 99px; color: #f7f5f2; transition: all .25s;" style-hover="background: #f15d2a; border-color: #f15d2a; color: #fff; transform: translateY(-3px);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="width: 18px; height: 18px; display: block; flex: 0 0 18px;"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M7.3 10.4v6.3M7.3 7.6v.1"></path><path d="M11.4 16.7v-6.3M11.4 13.2c0-1.6 1-2.6 2.4-2.6s2.5 1 2.5 2.7v3.4"></path></svg></a>
@@ -4166,7 +4160,7 @@ class Component extends DCLogic {
       founder: (() => { const l = LEADERS[0]; return { ...l, imgUrl: l.img ? "url(" + l.img + ")" : "none", slotLabel: l.img ? "none" : "block" }; })(),
       ceo: (() => { const l = LEADERS[1]; return { ...l, nameShown: l.name || "Name to be added", nameOp: l.name ? "1" : ".62", imgUrl: l.img ? "url(" + l.img + ")" : "none", slotLabel: l.img ? "none" : "block" }; })(),
       leaders: LEADERS.slice(2).map((l, i) => ({ ...l, num: String(i + 1).padStart(2, "0"), nameShown: l.name || "Name to be added", nameOp: l.name ? "1" : ".62", imgUrl: l.img ? "url(" + l.img + ")" : "none", iconDisplay: l.isIcon ? "flex" : "none", slotLabel: l.img || l.isIcon ? "none" : "block" })),
-      goHome: this.go("home"), goContact: this.go("contact"), goCalendar: this.go("calendar"),
+      goHome: this.go("home"), goContact: this.go("contact"), goCalendar: this.go("calendar"), goServices: this.go("services"),
       magLabel: ar ? "نصنع الأثر" : "We make an impact", magCta: ar ? "ابدأ مشروعك" : "Start a project",
       magWords: (ar ? "نصنع الأثر" : "We make an impact").split(" ").map((w, wi) => ({ chars: (ar ? [w] : w.split("")).map((ch) => ({ ch, ink: wi >= (ar ? 1 : 2) ? "#f15d2a" : "#f7f5f2" })) })),
       magMove: (e) => { if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return; e.currentTarget.querySelectorAll("[data-mag]").forEach((s) => { const r = s.getBoundingClientRect(), dx = r.left + r.width / 2 - e.clientX, dy = r.top + r.height / 2 - e.clientY, d = Math.hypot(dx, dy), f = Math.max(0, 1 - d / 220); s.style.transform = f ? "translate(" + (dx / (d || 1) * f * 34).toFixed(1) + "px," + (dy / (d || 1) * f * 34).toFixed(1) + "px) rotate(" + (dx / (d || 1) * f * 8).toFixed(1) + "deg)" : ""; }); },
