@@ -545,7 +545,7 @@
       <div style="position: relative; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px;">
         
         <div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px;">
-          <p style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ t.numbersKicker }}</p>
+          <p style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0;"><sc-for list="{{ numbersKickerTokens }}" as="tk" hint-placeholder-count="3"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: 1.15em; width: auto; vertical-align: -.2em; margin-inline: .18em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for></p>
           <h2 data-reveal="" style="font-size: clamp(32px, 4.2vw, 56px); line-height: 1.08; letter-spacing: -.04em; font-weight: 700; margin: 0; color: #ffffff;">{{ statsHeadline }}</h2>
           <p style="margin: 0; font-size: 16px; line-height: 1.7; color: rgba(255,255,255,.72);">{{ statsSub }}</p>
         </div>
@@ -1395,7 +1395,7 @@
       <div style="position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255,255,255,.045) 0 1px, transparent 1px 14px);"></div>
       <div style="position: relative; max-width: 1320px; margin: 0 auto;">
         <p style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #4cc0af; margin: 0 0 20px;">{{ tx.k46 }}</p>
-        <h1 data-reveal="" style="font-size: clamp(36px, 5.5vw, 80px); line-height: 1.06; letter-spacing: -.045em; font-weight: 600; margin: 0 0 20px; max-width: 15ch;">{{ tx.k47 }}</h1>
+        <h1 data-reveal="" style="font-size: clamp(36px, 5.5vw, 80px); line-height: 1.06; letter-spacing: -.045em; font-weight: 600; margin: 0 0 20px; max-width: 15ch;"><sc-for list="{{ k47Tokens }}" as="tk" hint-placeholder-count="3"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: .82em; width: auto; vertical-align: -.14em; margin-inline: .14em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for></h1>
         <p style="margin: 0; font-size: 16.5px; line-height: 1.7; color: rgba(255,255,255,.75); max-width: 58ch;">{{ tx.k48 }}</p>
       </div>
     </section>
@@ -1478,7 +1478,7 @@
                 </div>
               </div>
               <h2 style="margin: 0 0 18px; font-size: 48px; line-height: 1.06; letter-spacing: -.04em; font-weight: 600;">{{ t.calHead }}</h2>
-              <p style="margin: 0 0 36px; max-width: 46ch; font-size: 17px; line-height: 1.7; color: rgba(255,255,255,.75); text-wrap: pretty;">{{ t.calLead }}</p>
+              <p style="margin: 0 0 36px; max-width: 46ch; font-size: 17px; line-height: 1.7; color: rgba(255,255,255,.75); text-wrap: pretty;"><sc-for list="{{ calLeadTokens }}" as="tk" hint-placeholder-count="4"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: 1.05em; width: auto; vertical-align: -.2em; margin-inline: .18em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for></p>
               <div style="display: flex; flex-wrap: wrap; gap: 12px;">
                 <a href="#/calendar" style="display: inline-flex; align-items: center; gap: 12px; background: #f15d2a; color: #fff; font-size: 15px; font-weight: 600; padding: 17px 28px; border-radius: 99px;" style-hover="background: #ffffff; color: #282829;">{{ t.calDownloadFull }} <span>↓</span></a>
                 <a href="#/calendar" onClick="{{ cp.toApp }}" style="display: inline-flex; align-items: center; gap: 12px; border: 1px solid rgba(255,255,255,.4); color: #ffffff; font-size: 15px; font-weight: 600; padding: 16px 26px; border-radius: 99px;" style-hover="background: #ffffff; color: #282829;">{{ t.calApp }}</a>
@@ -1739,7 +1739,7 @@
       </a>
       <div style="padding: 0 0 26px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 24px; font-size: 12.5px;">
         <div style="display: flex; flex-direction: column; gap: 7px;">
-          <p style="margin: 0; font-size: 12.5px; color: rgba(255,255,255,.7);">{{ t.copyright }}</p>
+          <p style="margin: 0; font-size: 12.5px; color: rgba(255,255,255,.7);"><sc-for list="{{ copyrightTokens }}" as="tk" hint-placeholder-count="3"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: 1.05em; width: auto; vertical-align: -.2em; margin-inline: .16em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for></p>
           <p style="margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .06em; color: rgba(255,255,255,.72);">{{ t.crvat }}</p>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 8px;">
@@ -4072,6 +4072,10 @@ class Component extends DCLogic {
     return {
       ...this.hsVals(ar, TX),
       t: TX, ar, isAr: ar, isEn: !ar, tx: TX_STATIC,
+      numbersKickerTokens: tokTact(TX.numbersKicker),
+      k47Tokens: tokTact(txTr(TX_STATIC.k47)),
+      calLeadTokens: tokTact(TX.calLead),
+      copyrightTokens: tokTact(TX.copyright),
       partnersIntroTokens: tokTact(TX.partnersIntro),
       awardsIntroTokens: tokTact(TX.awardsIntro),
       svHeroIntroTokens: tokTact(txTr(TX_STATIC.k4)),
