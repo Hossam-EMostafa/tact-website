@@ -148,6 +148,8 @@ Object.assign(window.TACT_AR = window.TACT_AR || {
 "Non-profit sector": "القطاع غير الربحي",
 "Account Director": "مدير الحساب",
 "Name to be added": "يُضاف الاسم لاحقاً",
+"The Stories Behind the Numbers": "القصص خلف الأرقام",
+"At Tact, we help shape how people experience some of Saudi Arabia’s biggest cultural and entertainment seasons. We manage digital communities of millions, help raise awareness of public health issues, and bring the Kingdom’s sporting and cultural milestones to wider audiences. Each project starts with a different challenge. Our team finds a creative way to solve it, and the results tell the story of what we achieved together.": "في تاكت، نشارك في صناعة التجربة الرقمية لأبرز المواسم الثقافية والترفيهية في المملكة. ندير مجتمعات رقمية بملايين المتابعين، ونسهم في رفع الوعي بالصحة العامة، وننقل المنجزات الرياضية والثقافية السعودية إلى جمهور أوسع. كل مشروع يبدأ بتحدٍّ مختلف، يبتكر فريقنا له حلولًا إبداعية تروي نتائجها قصة نجاحنا معاً.",
 "Owns the partnership end to end and the relationship with the client team.": "يتولى الشراكة من بدايتها إلى نهايتها والعلاقة مع فريق العميل.",
 "Project Manager": "مدير المشروع",
 "Runs the plan, the approvals and the daily coverage schedule on site.": "يدير الخطة والاعتمادات وجدول التغطية اليومي في الموقع.",
