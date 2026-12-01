@@ -51,7 +51,7 @@ Object.assign(window.TACT_AR = window.TACT_AR || {}, {
 "“[Founder's quote": "«[كلمة المؤسس",
 "to be added.]”": "تُضاف لاحقاً.]»",
 "The tact team": "فريق تاكت",
-"History timeline · Riyadh, since 2014": "مسيرتنا · الرياض، منذ 2014",
+"Since 2014": "منذ 2014",
 "tact was founded to meet rising demand for digital communication services, as social platforms, digital transformation and institutional awareness all grew in importance at once.": "تأسست تاكت لتلبية الطلب المتزايد على خدمات التواصل الرقمي، مع تنامي أهمية منصات التواصل الاجتماعي والتحول الرقمي والوعي المؤسسي في آن واحد.",
 "Scroll to follow the thread": "مرّر لتتابع المسيرة",
 "Building effective digital communities": "نبني مجتمعات رقمية فعّالة",
