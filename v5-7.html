@@ -24,11 +24,9 @@
   @media (max-width: 600px) { .cal-strip { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
   @keyframes tact-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   @keyframes tact-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-  50% { opacity: .8; } }
   @keyframes tact-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
   @keyframes tact-slide-in { from { transform: translateY(28px); } to { transform: translateY(0); } }
   @keyframes tact-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-  50% { transform: translateY(-5px); } }
   @keyframes tact-card-out { 0% { opacity: 0; transform: translateX(-190px) scale(.9); } 45% { opacity: 1; } 100% { opacity: 1; transform: translateX(0) scale(1); } }
   @keyframes tact-intro { 0%,74% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 100% 0); } }
   @keyframes tact-fly { 0% { opacity: 0; transform: translate(0,22px) scale(.94); } 18% { opacity: 1; transform: translate(0,0) scale(1); } 46% { opacity: 1; transform: translate(0,0) scale(1); } 58% { transform: translate(calc(var(--dx,0px) * .18), calc(var(--dy,0px) * .1)) scale(1.04); } 100% { opacity: 1; transform: translate(var(--dx,0px), var(--dy,0px)) scale(var(--s,.85)); } }
@@ -37,15 +35,12 @@
   @media (max-height: 720px) { [data-hs-text] { top: 104px !important; } [data-hs-lead], [data-hs-sub] { display: none !important; } }
   @font-face { font-family: "Effra"; src: local("Effra Bold"), local("Effra-Bold"), url("assets/fonts/Effra-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
   @font-face { font-family: "Effra"; src: local("Effra"), local("Effra-Regular"), url("assets/fonts/Effra-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
-  }
   @keyframes tact-mq-l { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
   @keyframes tact-mq-r { from { transform: translate3d(-50%,0,0); } to { transform: translate3d(0,0,0); } }
-  }
-  50% { transform: scale(1.4); opacity: 0.6; } }
-  50% { transform: scaleY(1); } }
+
   .num-bento { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.45fr); gap: 16px; align-items: stretch; }
-  .num-ledger { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.12); border-radius: 24px; overflow: hidden; }
-  .num-cell { position: relative; background: #282829; padding: clamp(22px, 2.8vw, 34px); display: flex; flex-direction: column; justify-content: space-between; gap: 22px; transition: background .3s ease; }
+  .num-ledger { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.12); border-radius: 20px; overflow: hidden; }
+  .num-cell { position: relative; background: #282829; padding: clamp(24px, 2.8vw, 34px); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: background .3s ease; }
   .num-cell-rule { position: absolute; top: 0; inset-inline: 0; height: 2px; background: #f15d2a; transform: scaleX(0); transform-origin: start; transition: transform .35s cubic-bezier(.23,1,.32,1); }
   .num-cell:hover { background: #303032; }
   .num-cell:hover .num-cell-rule { transform: scaleX(1); }
@@ -179,7 +174,7 @@
   [dir="rtl"] [style*="border-left: 1px solid rgba(40,40,41,.14)"] { border-left-width: 0 !important; border-right: 1px solid rgba(40,40,41,.14) !important; }
   [dir="rtl"] [style*="border-right: 1px solid rgba(40,40,41,.12)"] { border-right-width: 0 !important; border-left: 1px solid rgba(40,40,41,.12) !important; }
   [dir="rtl"] [style*="background-position: left center"] { background-position: right center !important; }
-  [dir="rtl"] .sec-rule, [dir="rtl"] .ld-bar { transform-origin: right !important; } 50% { transform: translate3d(0, -4px, 0); filter: brightness(1.14); } }
+  [dir="rtl"] .sec-rule, [dir="rtl"] .ld-bar { transform-origin: right !important; }
   @keyframes slat-enter { from { translate: 0 18px; opacity: 0; clip-path: inset(0 3px); } to { translate: 0 0; opacity: 1; clip-path: inset(0 0); } }
   .svc-ph .slat { position: absolute; top: 0; bottom: 0; overflow: hidden; clip-path: inset(0 0); translate: 0 calc(var(--lift, 0) * -16px); scale: 1 calc(1 + var(--lift, 0) * .05); transition: translate .5s var(--ease-out), scale .5s var(--ease-out), filter .5s var(--ease-out), clip-path .45s var(--ease-out); animation: slat-enter .9s var(--ease-out) backwards; animation-delay: var(--dl, 0s); }
   .svc-ph .slat-in { position: absolute; top: 0; bottom: 0; background-size: cover; background-position: center; }
@@ -203,7 +198,6 @@
   }
   @media (max-width: 720px) { .ph-strip { flex-direction: column; } .ph-cell { flex: none; height: 240px; } }
   @media (prefers-reduced-motion: reduce) { .ph-cell img, .ph-cell::after { animation: none !important; } .ph-cell img { transform: scale(1.04); } .ph-cell { transition: none; } }
-  to { transform: scale(1.14) translate3d(-1.4%, -1.2%, 0); } }
   .case-ph [data-case-drift] { transform: scale(1.03); }
   .case-ph [data-swap="img"] { translate: var(--cx, 0) var(--cy, 0); scale: var(--cs, 1); transition: translate .9s var(--ease-out), scale .9s var(--ease-out), filter .5s; }
   .case-ph [data-case-shade] { transition: opacity .6s var(--ease-out); }
@@ -252,7 +246,6 @@
   @keyframes tact-swap { from { opacity: 0; transform: translate3d(0,14px,0); } to { opacity: 1; transform: none; } }
   @keyframes tact-swap-img { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
   @keyframes tact-item { from { opacity: 0; transform: translate3d(-8px,0,0); } to { opacity: 1; transform: none; } }
-  100% { transform: scale(2.2); opacity: 0; } }
   @keyframes tact-hop { 0% { transform: none; } 45% { transform: translateY(-120%); } 46% { transform: translateY(120%); } 100% { transform: none; } }
   @keyframes tact-fade { from { opacity: 0; } to { opacity: 1; } }
   :focus-visible { outline: 2px solid #4cc0af; outline-offset: 3px; }
@@ -414,18 +407,18 @@
       <div style="display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,.16);">
         <sc-for list="{{ nav }}" as="item" hint-placeholder-count="6">
           <a href="{{ item.href }}" onClick="{{ item.go }}" style="border: 0; border-bottom: 1px solid rgba(255,255,255,.16); background: transparent; color: #ffffff; font-family: inherit; text-align: start; cursor: pointer; padding: 13px 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: baseline; transition: padding-inline-start .3s, color .3s;" style-hover="padding-inline-start: 14px; color: #f15d2a;">
-            <span style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .18em; color: #f15d2a;">{{ item.num }}</span>
+            <span style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .18em; color: #f15d2a;">{{ item.num }}</span>
             <span style="font-size: clamp(24px, 5vw, 34px); line-height: 1.05; letter-spacing: -.035em; font-weight: 600;">{{ item.label }}</span>
           </a>
         </sc-for>
       </div>
       <a href="#/calendar" onClick="{{ goCalendar }}" style="margin-top: 22px; align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,.28); border-radius: 99px; padding: 10px 18px; color: #ffffff; font-size: 15px; font-weight: 600;" style-hover="border-color: #f15d2a; color: #f15d2a;"><span style="width: 8px; height: 8px; border-radius: 99px; background: #f15d2a; display: block;"></span>{{ calLabel }} 2026</a>
       <div style="margin-top: 30px;">
-        <p style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #f15d2a; margin: 0 0 10px;">{{ t.company }}</p>
+        <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #f15d2a; margin: 0 0 10px;">{{ t.company }}</p>
         <div style="display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,.16);">
           <sc-for list="{{ companyNav }}" as="c" hint-placeholder-count="5">
             <a href="{{ c.href }}" onClick="{{ c.go }}" style="border: 0; border-bottom: 1px solid rgba(255,255,255,.16); background: transparent; color: rgba(255,255,255,.82); font-family: inherit; text-align: start; cursor: pointer; padding: 12px 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: baseline; transition: padding-inline-start .3s, color .3s;" style-hover="padding-inline-start: 14px; color: #f15d2a;">
-              <span style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .18em; color: rgba(241,93,42,.8);">{{ c.num }}</span>
+              <span style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .18em; color: rgba(241,93,42,.8);">{{ c.num }}</span>
               <span style="font-size: clamp(18px, 3.4vw, 24px); line-height: 1.15; letter-spacing: -.03em; font-weight: 600;">{{ c.label }}</span>
             </a>
           </sc-for>
@@ -491,7 +484,7 @@
     <section id="services" style="max-width: 1320px; margin: 0 auto; padding: 76px 28px 56px;">
       <div style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 36px; align-items: end; margin-bottom: 32px;">
         <div>
-          <p style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0 0 16px;">{{ t.servicesKicker }}</p>
+          <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0 0 16px;">{{ t.servicesKicker }}</p>
           <h2 data-reveal="" style="font-size: clamp(30px, 4vw, 54px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600; margin: 0;">{{ t.whatWeDo }}</h2>
         </div>
         <sc-if value="{{ t.servicesIntro }}">
@@ -523,7 +516,7 @@
         <div style="display: flex; flex-direction: column; justify-content: center; padding: 8px 0;">
           <div data-swap="" style="--sd: 0; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px;">
             <span style="width: 28px; height: 2px; background: #f15d2a; display: block;"></span>
-            <span style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: #f15d2a; font-weight: 600;">{{ t.servicesKicker }}</span>
+            <span style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: #f15d2a; font-weight: 600;">{{ t.servicesKicker }}</span>
           </div>
           <h3 data-swap="" style="--sd: 1; margin: 0 0 16px; font-size: clamp(24px, 2.6vw, 36px); letter-spacing: -.03em; line-height: 1.12; font-weight: 600;">{{ activeService.title }}</h3>
           <p data-swap="" style="--sd: 2; margin: 0; font-size: 16px; line-height: 1.75; color: rgba(40,40,41,.76); max-width: 56ch;">{{ activeService.body }}</p>
@@ -540,23 +533,15 @@
     <section style="position: relative; background: #282829; color: #ffffff; padding: clamp(84px, 9.5vw, 116px) 28px; overflow: hidden;">
       <div style="position: relative; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px;">
         <div style="display: flex; align-items: center; gap: 20px;">
-          <p style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0; white-space: nowrap;"><sc-for list="{{ numbersKickerTokens }}" as="tk" hint-placeholder-count="3"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: 1.15em; width: auto; vertical-align: -.2em; margin-inline: .18em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for></p>
+          <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #f15d2a; margin: 0; white-space: nowrap;"><sc-for list="{{ numbersKickerTokens }}" as="tk" hint-placeholder-count="3"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: 1.15em; width: auto; vertical-align: -.2em; margin-inline: .18em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for></p>
           <span aria-hidden="true" style="flex: 1; height: 1px; background: rgba(255,255,255,.14); display: block;"></span>
-          <span aria-hidden="true" dir="ltr" style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; color: rgba(255,255,255,.45); white-space: nowrap;">01 / 07</span>
         </div>
 
         <div data-count-group="numbers" class="num-bento">
-          <div data-reveal="" style="position: relative; background: #f15d2a; color: #ffffff; border-radius: 24px; padding: clamp(30px, 4vw, 48px); display: flex; flex-direction: column; justify-content: space-between; min-height: clamp(280px, 34vw, 420px); overflow: hidden;">
-            <svg aria-hidden="true" viewBox="0 0 220 220" style="position: absolute; inset-inline-end: -28px; top: -28px; width: clamp(160px, 20vw, 240px); height: auto; pointer-events: none; opacity: .16;">
-              <path d="M220 0 H60 A160 160 0 0 0 220 160 Z" fill="#ffffff"></path>
-              <circle cx="96" cy="140" r="34" fill="none" stroke="#ffffff" stroke-width="5"></circle>
-            </svg>
-            <div style="position: relative; display: flex; align-items: center; justify-content: space-between;">
-              <span dir="ltr" style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .2em; color: rgba(255,255,255,.82);">01</span>
-              <span aria-hidden="true" style="width: 32px; height: 2px; background: rgba(255,255,255,.65); display: block;"></span>
-            </div>
-            <div style="position: relative; margin-top: 36px;">
-              <div dir="ltr" style="font-size: clamp(68px, 8.2vw, 124px); font-weight: 700; letter-spacing: -.055em; line-height: .9; color: #ffffff; white-space: nowrap; font-variant-numeric: tabular-nums;">{{ statsHero.shown }}</div>
+          <div data-reveal="" style="position: relative; background: #f15d2a; color: #ffffff; border-radius: 20px; padding: clamp(32px, 4vw, 48px); display: flex; flex-direction: column; justify-content: space-between; min-height: clamp(280px, 32vw, 400px);">
+            <span aria-hidden="true" style="width: 40px; height: 2px; background: rgba(255,255,255,.8); display: block;"></span>
+            <div style="margin-top: 32px;">
+              <div dir="ltr" style="font-size: clamp(68px, 7.6vw, 118px); font-weight: 700; letter-spacing: -.05em; line-height: .92; color: #ffffff; white-space: nowrap; font-variant-numeric: tabular-nums;">{{ statsHero.shown }}</div>
               <div style="margin-top: 16px; font-size: clamp(20px, 2vw, 26px); font-weight: 600; color: #ffffff; letter-spacing: -.02em; line-height: 1.25;">{{ statsHero.labelYear }}</div>
             </div>
           </div>
@@ -565,13 +550,8 @@
             <sc-for list="{{ statsRows }}" as="st" hint-placeholder-count="6">
               <div class="num-cell" data-reveal="">
                 <span class="num-cell-rule" aria-hidden="true"></span>
-                <div style="display: flex; align-items: center; justify-content: space-between;">
-                  <span dir="ltr" style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 11.5px; letter-spacing: .18em; color: rgba(255,255,255,.42);">{{ st.num }}</span>
-                </div>
-                <div>
-                  <div class="num-cell-num" dir="{{ navDir }}" style="font-size: clamp(34px, 3.5vw, 52px); font-weight: 700; letter-spacing: -.04em; line-height: 1; color: #ffffff; font-variant-numeric: tabular-nums; transition: color .3s ease;">{{ st.shown }}</div>
-                  <div style="margin-top: 10px; font-size: 15px; font-weight: 500; line-height: 1.45; color: rgba(255,255,255,.74);">{{ st.label }}</div>
-                </div>
+                <div class="num-cell-num" dir="{{ navDir }}" style="font-size: clamp(36px, 3.6vw, 54px); font-weight: 700; letter-spacing: -.04em; line-height: 1; color: #ffffff; font-variant-numeric: tabular-nums; transition: color .3s ease;">{{ st.shown }}</div>
+                <div style="font-size: 15px; font-weight: 500; line-height: 1.45; color: rgba(255,255,255,.76);">{{ st.label }}</div>
               </div>
             </sc-for>
           </div>
@@ -598,7 +578,7 @@
       <div style="position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(40,40,41,.03) 0 1px, transparent 1px 14px);"></div>
       <div style="position: relative; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px;">
         <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;">
-          <p style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ t.sectorsKicker }}</p>
+          <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ t.sectorsKicker }}</p>
           <sc-if value="{{ t.sectorsHead }}">
             <h2 data-reveal="" style="font-size: clamp(34px, 4.6vw, 62px); line-height: 1.06; letter-spacing: -.04em; font-weight: 600; margin: 0; color: #282829;">{{ t.sectorsHead }}</h2>
           </sc-if>
@@ -680,7 +660,7 @@
       <div style="position: relative; max-width: 1320px; margin: 0 auto; padding: 0 28px 52px;">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 40px; align-items: end;">
           <div>
-            <p style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0 0 20px;">{{ t.valuesKicker }}</p>
+            <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0 0 20px;">{{ t.valuesKicker }}</p>
             <h2 data-reveal="" style="font-size: clamp(32px, 4.4vw, 60px); line-height: 1.06; letter-spacing: -.04em; font-weight: 600; margin: 0;">{{ t.valuesHead }}</h2>
           </div>
           <sc-if value="{{ t.valuesIntro }}">
@@ -704,7 +684,7 @@
     <section style="position: relative; background: #ffffff; color: #282829; padding: 110px 28px; overflow: hidden;">
       <div style="position: relative; max-width: 1320px; margin: 0 auto;">
         <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; margin-bottom: 48px;">
-          <p style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ t.partnersKicker }}</p>
+          <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ t.partnersKicker }}</p>
           <h2 data-reveal="" style="font-size: clamp(34px, 4.6vw, 60px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600; margin: 0;">{{ t.partnersHead }}</h2>
           <p style="margin: 0; font-size: 16.5px; line-height: 1.75; color: rgba(40,40,41,.7); max-width: 58ch;">
             <sc-for list="{{ partnersIntroTokens }}" as="tk" hint-placeholder-count="6"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: 1.05em; width: auto; vertical-align: -.2em; margin-inline: .18em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for>
@@ -730,7 +710,7 @@
               <div data-swap="" style="--sd: 0; display: flex; align-items: center;">
                 <img src="{{ activeCase.logo }}" alt="{{ activeCase.tab }}" style="max-height: 54px; max-width: 180px; width: auto; height: auto; object-fit: contain; display: block; filter: brightness(0) invert(1);">
               </div>
-              <p data-swap="" style="--sd: 1; font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ activeCase.role }}</p>
+              <p data-swap="" style="--sd: 1; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ activeCase.role }}</p>
               <h3 data-swap="" style="--sd: 2; font-size: clamp(26px, 3.2vw, 42px); line-height: 1.15; letter-spacing: -.03em; font-weight: 600; margin: 0; color: #ffffff;">{{ activeCase.event }}</h3>
               <p data-swap="" style="--sd: 2; font-size: 15px; line-height: 1.7; color: rgba(255,255,255,.74); margin: 0; max-width: 48ch;">
                 <sc-for list="{{ activeCase.bodyTokens }}" as="tk" hint-placeholder-count="6"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: 1.02em; width: auto; vertical-align: -.2em; margin-inline: .16em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for>
@@ -750,7 +730,7 @@
 
     <section style="max-width: 1320px; margin: 0 auto; padding: 110px 28px 56px;">
       <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; margin-bottom: 48px;">
-        <p style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ t.awardsKicker }}</p>
+        <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ t.awardsKicker }}</p>
         <h2 data-reveal="" style="font-size: clamp(32px, 4.4vw, 56px); line-height: 1.1; letter-spacing: -.04em; font-weight: 600; margin: 0; max-width: 24ch;">{{ t.awardsHead }}</h2>
         <p style="margin: 0; font-size: 16px; line-height: 1.75; color: rgba(40,40,41,.7); max-width: 58ch;">
           <sc-for list="{{ awardsIntroTokens }}" as="tk" hint-placeholder-count="6"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: 1.05em; width: auto; vertical-align: -.2em; margin-inline: .18em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for>
@@ -782,11 +762,11 @@
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 32px; align-items: end; padding: 34px 30px 28px; border-bottom: 1px solid rgba(40,40,41,.14);">
           <div>
             <sc-if value="{{ t.accredHead }}">
-              <p style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0 0 16px;">{{ t.accredKicker }}</p>
+              <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0 0 16px;">{{ t.accredKicker }}</p>
               <h2 data-reveal="" style="font-size: clamp(26px, 3.2vw, 42px); line-height: 1.06; letter-spacing: -.035em; font-weight: 600; margin: 0; max-width: 22ch;">{{ t.accredHead }}</h2>
             </sc-if>
             <sc-if value="{{ !t.accredHead }}">
-              <p style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ t.accredKicker }}</p>
+              <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ t.accredKicker }}</p>
             </sc-if>
           </div>
           <sc-if value="{{ t.accredIntro }}">
@@ -859,7 +839,7 @@
           </div>
           <div style="order: 2; display: grid; min-width: 0;">
               <div data-dev="cal" style="position: relative; width: 100%; max-width: 560px; justify-self: center; box-sizing: border-box; border-radius: 24px; background: #282829; color: #ffffff; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 40px 80px -40px rgba(40,40,41,.5); padding: clamp(16px, 2.2vw, 24px); display: flex; flex-direction: column; gap: 18px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.6);"><span>{{ tx.k6 }}</span></div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.6);"><span>{{ tx.k6 }}</span></div>
                 <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px;">
                   <sc-for list="{{ svDays }}" as="dy" hint-placeholder-count="7"><span style="font-family: inherit; font-size: clamp(9.5px, .8vw, 11.5px); font-weight: 500; text-align: center; color: rgba(255,255,255,.6); white-space: nowrap;">{{ dy }}</span></sc-for>
                   <sc-for list="{{ svCal }}" as="c" hint-placeholder-count="35"><span data-cal="" data-t="{{ c.t }}" data-o="{{ c.o }}" style="display: flex; align-items: center; justify-content: center; overflow: hidden; color: transparent; font-size: clamp(9px, .8vw, 11px); font-weight: 600; letter-spacing: .01em; aspect-ratio: 1; border-radius: 8px; background: rgba(255,255,255,.06); transition: background .35s ease, color .35s ease, transform .35s cubic-bezier(.23,1,.32,1);">{{ c.label }}</span></sc-for>
@@ -888,7 +868,7 @@
           </div>
           <div style="order: 0; display: grid; min-width: 0;">
               <div data-dev="type" style="position: relative; width: 100%; max-width: 560px; justify-self: center; box-sizing: border-box; border-radius: 24px; background: #343436; color: #ffffff; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 40px 80px -40px rgba(40,40,41,.5); padding: clamp(16px, 2.2vw, 24px); display: flex; flex-direction: column; gap: 22px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.6);"><span>{{ tx.k10 }}</span><span style="border: 1px solid rgba(255,255,255,.25); border-radius: 99px; padding: 4px 10px; letter-spacing: .1em;">{{ tx.k11 }}</span></div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.6);"><span>{{ tx.k10 }}</span><span style="border: 1px solid rgba(255,255,255,.25); border-radius: 99px; padding: 4px 10px; letter-spacing: .1em;">{{ tx.k11 }}</span></div>
                 <p data-full="{{ sv1.lead }}" style="margin: 0; min-height: 7.2em; font-size: clamp(20px, 2vw, 27px); line-height: 1.35; letter-spacing: -.02em; font-weight: 500;"><span data-type=""></span><span style="display: inline-block; width: 2px; height: 1em; background: #f15d2a; vertical-align: -.12em; margin-inline-start: 3px;"></span></p>
                 <div style="display: flex; flex-wrap: wrap; gap: 8px;">
                   <sc-for list="{{ sv1.items }}" as="it" hint-placeholder-count="4"><span data-chip="" style="border: 1px solid rgba(255,255,255,.2); border-radius: 99px; padding: 8px 13px; font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,.55); transition: background .35s ease, color .35s ease, border-color .35s ease;">{{ it }}</span></sc-for>
@@ -929,11 +909,11 @@
                 <span style="position: absolute; top: 18px; right: 18px; width: 22px; height: 22px; border-top: 2px solid rgba(255,255,255,.75); border-right: 2px solid rgba(255,255,255,.75);"></span>
                 <span style="position: absolute; bottom: 18px; left: 18px; width: 22px; height: 22px; border-bottom: 2px solid rgba(255,255,255,.75); border-left: 2px solid rgba(255,255,255,.75);"></span>
                 <span style="position: absolute; bottom: 18px; right: 18px; width: 22px; height: 22px; border-bottom: 2px solid rgba(255,255,255,.75); border-right: 2px solid rgba(255,255,255,.75);"></span>
-                <span style="position: absolute; top: 24px; left: 52px; display: flex; align-items: center; gap: 8px; font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; color: #ffffff;"><i style="width: 7px; height: 7px; border-radius: 2px; background: #f15d2a; display: block;"></i>{{ tx.k12 }}</span>
-                <span data-tc="" style="position: absolute; top: 24px; right: 52px; font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .12em; color: #ffffff; font-variant-numeric: tabular-nums;">00:00:00:00</span>
+                <span style="position: absolute; top: 24px; left: 52px; display: flex; align-items: center; gap: 8px; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; color: #ffffff;"><i style="width: 7px; height: 7px; border-radius: 2px; background: #f15d2a; display: block;"></i>{{ tx.k12 }}</span>
+                <span data-tc="" style="position: absolute; top: 24px; right: 52px; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .12em; color: #ffffff; font-variant-numeric: tabular-nums;">00:00:00:00</span>
                 <span data-vf-focus="" style="position: absolute; left: 50%; top: 48%; width: 24%; aspect-ratio: 1; border: 1.5px solid rgba(76,192,175,.85); border-radius: 12px; transform: translate(-50%, -50%) scale(1.4); opacity: 0; pointer-events: none;"></span>
                 <div style="position: absolute; bottom: 24px; left: 52px; right: 52px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
-                  <span style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #ffffff;">{{ svVfLabel }}</span>
+                  <span style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #ffffff;">{{ svVfLabel }}</span>
                   <div style="display: flex; align-items: flex-end; gap: 4px; height: 22px;" aria-hidden="true">
                     <span style="width: 3px; height: 10px; background: #4cc0af; border-radius: 2px;"></span>
                     <span style="width: 3px; height: 18px; background: #f15d2a; border-radius: 2px;"></span>
@@ -965,14 +945,14 @@
           </div>
           <div style="order: 0; display: grid; min-width: 0;">
               <div data-dev="chart" style="position: relative; width: 100%; max-width: 560px; justify-self: center; box-sizing: border-box; border-radius: 24px; background: #343436; color: #ffffff; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 40px 80px -40px rgba(40,40,41,.5); padding: clamp(16px, 2.2vw, 24px); display: flex; flex-direction: column; gap: 18px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.6);"><span>{{ tx.k13 }}</span><span style="display: flex; gap: 14px; letter-spacing: .08em; text-transform: none;"><span style="display: flex; align-items: center; gap: 6px;"><i style="width: 14px; height: 2px; background: #f15d2a; display: block;"></i>{{ tx.k14 }}</span><span style="display: flex; align-items: center; gap: 6px;"><i style="width: 14px; height: 2px; background: #4cc0af; display: block;"></i>{{ tx.k15 }}</span></span></div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.6);"><span>{{ tx.k13 }}</span><span style="display: flex; gap: 14px; letter-spacing: .08em; text-transform: none;"><span style="display: flex; align-items: center; gap: 6px;"><i style="width: 14px; height: 2px; background: #f15d2a; display: block;"></i>{{ tx.k14 }}</span><span style="display: flex; align-items: center; gap: 6px;"><i style="width: 14px; height: 2px; background: #4cc0af; display: block;"></i>{{ tx.k15 }}</span></span></div>
                 <svg viewBox="0 0 400 220" style="width: 100%; height: auto; display: block; overflow: visible;" aria-hidden="true">
                   <path d="M0 55 H400 M0 110 H400 M0 165 H400" stroke="rgba(255,255,255,.08)" stroke-width="1" fill="none"></path>
                   <path data-ch-cost="" d="M0 150 C 100 146, 200 152, 300 148 S 380 149, 400 150" pathLength="1" stroke="#4cc0af" stroke-width="2.5" fill="none" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round"></path>
                   <path data-ch-reach="" d="M0 205 C 60 200, 110 175, 160 150 S 260 80, 310 60 S 380 22, 400 16" pathLength="1" stroke="#f15d2a" stroke-width="3.5" fill="none" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round"></path>
                 </svg>
                 <div style="display: flex; flex-direction: column;">
-                  <sc-for list="{{ svOpt }}" as="o" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-top: 1px solid rgba(255,255,255,.1); font-size: 14px;"><span>{{ o }}</span><span data-opt="" style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; border-radius: 99px; padding: 5px 10px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.5); transition: background .35s ease, color .35s ease;">{{ tx.k16 }}</span></div></sc-for>
+                  <sc-for list="{{ svOpt }}" as="o" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-top: 1px solid rgba(255,255,255,.1); font-size: 14px;"><span>{{ o }}</span><span data-opt="" style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; border-radius: 99px; padding: 5px 10px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.5); transition: background .35s ease, color .35s ease;">{{ tx.k16 }}</span></div></sc-for>
                 </div>
               </div>
           </div>
@@ -997,12 +977,12 @@
           </div>
           <div style="order: 2; display: grid; min-width: 0;">
               <div data-dev="rep" style="position: relative; width: 100%; max-width: 560px; justify-self: center; box-sizing: border-box; border-radius: 24px; background: #282829; color: #ffffff; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 40px 80px -40px rgba(40,40,41,.5); padding: clamp(16px, 2.2vw, 24px); display: flex; flex-direction: column; gap: 18px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.6);"><span>{{ tx.k17 }}</span><span>{{ tx.k18 }}</span></div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.6);"><span>{{ tx.k17 }}</span><span>{{ tx.k18 }}</span></div>
                 <div style="display: flex; flex-direction: column; gap: 16px;">
                   <sc-for list="{{ svBars }}" as="r" hint-placeholder-count="4"><div style="display: flex; flex-direction: column; gap: 8px;"><span style="font-size: 13.5px; color: rgba(255,255,255,.8);">{{ r.t }}</span><span style="display: block; height: 10px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden;"><span data-bar="" data-w="{{ r.w }}" style="display: block; height: 100%; width: 0%; border-radius: 99px; background: #f15d2a;"></span></span></div></sc-for>
                 </div>
                 <div data-rec="" style="opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .6s cubic-bezier(.23,1,.32,1); border-radius: 14px; background: #f15d2a; color: #fff; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px;">
-                  <span style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase;">{{ tx.k19 }}</span>
+                  <span style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase;">{{ tx.k19 }}</span>
                   <span style="font-size: 15px; line-height: 1.5; font-weight: 500;">{{ tx.k20 }}</span>
                 </div>
               </div>
@@ -1021,7 +1001,7 @@
       <div style="position: relative; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px;">
         <div style="display: flex; align-items: center; gap: 14px;">
           <span style="width: 52px; height: 3px; background: #f15d2a; display: block;"></span>
-          <p style="margin: 0; font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #f15d2a;">{{ tx.k901 }}</p>
+          <p style="margin: 0; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #f15d2a;">{{ tx.k901 }}</p>
         </div>
         <div style="container-type: inline-size; width: 100%;"><h1 style="margin: 0; font-size: min(clamp(42px, 7vw, 116px), 10cqi); line-height: 1.06; letter-spacing: -.05em; font-weight: 600; max-width: 14ch; text-wrap: balance;">{{ tx.k21 }}</h1></div>
         <div style="border-top: 1px solid rgba(255,255,255,.18); padding-top: 24px;">
@@ -1066,13 +1046,13 @@
       <div style="position: relative; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px;">
         <div style="display: flex; align-items: center; gap: 14px;">
           <span style="width: 52px; height: 3px; background: #f15d2a; display: block;"></span>
-          <p style="margin: 0; font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #f15d2a;">{{ tx.k26 }}</p>
+          <p style="margin: 0; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #f15d2a;">{{ tx.k26 }}</p>
         </div>
         <h1 style="margin: 0; font-size: clamp(38px, 5.6vw, 88px); line-height: 1.06; letter-spacing: -.045em; font-weight: 600; max-width: 15ch; text-wrap: balance;">{{ tx.k27 }}</h1>
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid rgba(255,255,255,.18); padding-top: 22px;">
           <div role="group" aria-label="{{ tx.k83 }}" style="display: flex; flex-wrap: wrap; gap: 8px;">
             <sc-for list="{{ wkFilters }}" as="f" hint-placeholder-count="3">
-              <button type="button" onClick="{{ f.go }}" aria-pressed="{{ f.on }}" style="min-height: 40px; padding: 0 16px; border-radius: 99px; border: 1px solid {{ f.bd }}; background: {{ f.bg }}; color: {{ f.fg }}; font: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: background .25s ease, color .25s ease, border-color .25s ease;">{{ f.label }}<span style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; opacity: .7;">{{ f.count }}</span></button>
+              <button type="button" onClick="{{ f.go }}" aria-pressed="{{ f.on }}" style="min-height: 40px; padding: 0 16px; border-radius: 99px; border: 1px solid {{ f.bd }}; background: {{ f.bg }}; color: {{ f.fg }}; font: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: background .25s ease, color .25s ease, border-color .25s ease;">{{ f.label }}<span style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; opacity: .7;">{{ f.count }}</span></button>
             </sc-for>
           </div>
           <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;">
@@ -1083,7 +1063,7 @@
               </select>
               <span aria-hidden="true" style="position: absolute; inset-inline-end: 16px; pointer-events: none; font-size: 12px; color: {{ wkSvcFg }};">▾</span>
             </label>
-            <span style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.6);">{{ wkCount }}</span>
+            <span style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.6);">{{ wkCount }}</span>
           </div>
         </div>
       </div>
@@ -1094,7 +1074,7 @@
           <button type="button" class="wk-tile" onClick="{{ c.open }}" aria-label="Open {{ c.name }}" style="grid-column: span {{ c.span }}; position: relative; overflow: hidden; border: 0; padding: 0; border-radius: 22px; background: #1d1d1e; color: #ffffff; font: inherit; text-align: start; cursor: pointer;">
             <span class="wk-img" style="position: absolute; inset: 0; display: block; background-image: url({{ c.img }}); background-size: cover; background-position: center;"></span>
             <span style="position: absolute; inset: 0; display: block; background: linear-gradient(180deg, rgba(40,40,41,.35) 0%, transparent 35%, rgba(40,40,41,.88) 100%);"></span>
-            <span style="position: absolute; top: 20px; inset-inline: 20px; display: flex; justify-content: space-between; align-items: center; font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase;"><span>{{ c.meta }}</span><span class="wk-go" style="width: 40px; height: 40px; border-radius: 99px; background: rgba(255,255,255,.16); display: flex; align-items: center; justify-content: center; font-size: 16px; letter-spacing: 0;">↗</span></span>
+            <span style="position: absolute; top: 20px; inset-inline: 20px; display: flex; justify-content: space-between; align-items: center; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase;"><span>{{ c.meta }}</span><span class="wk-go" style="width: 40px; height: 40px; border-radius: 99px; background: rgba(255,255,255,.16); display: flex; align-items: center; justify-content: center; font-size: 16px; letter-spacing: 0;">↗</span></span>
             <span style="position: absolute; bottom: 22px; inset-inline: 22px; display: flex; flex-direction: column; gap: 12px;">
               <span style="font-size: clamp(22px, 2.2vw, 32px); font-weight: 600; letter-spacing: -.035em; line-height: 1.1;">{{ c.name }}</span>
               <span class="wk-meta" style="display: flex; flex-wrap: wrap; gap: 8px 22px;">
@@ -1112,15 +1092,15 @@
     <div role="dialog" aria-modal="true" aria-label="{{ wkCur.name }}" style="position: fixed; inset: 0; z-index: 200; background: rgba(20,20,21,.86); backdrop--webkit-backdrop-display: flex; align-items: center; justify-content: center; padding: clamp(12px, 3vw, 36px); animation: wk-in .35s ease both;" onClick="{{ wkBackdrop }}">
       <div data-wk-panel="" style="position: relative; width: min(1240px, 100%); max-height: 100%; overflow: auto; border-radius: 26px; background: #ffffff; color: #282829; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); animation: wk-up .55s cubic-bezier(.23,1,.32,1) both;">
         <div style="position: relative; min-height: 320px; background-image: url({{ wkCur.img }}); background-size: cover; background-position: center;">
-          <span style="position: absolute; inset-inline-start: 18px; bottom: 18px; font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .12em; color: #ffffff; background: rgba(40,40,41,.7); padding: 6px 10px; border-radius: 99px;">{{ wkCur.shotLabel }}</span>
+          <span style="position: absolute; inset-inline-start: 18px; bottom: 18px; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .12em; color: #ffffff; background: rgba(40,40,41,.7); padding: 6px 10px; border-radius: 99px;">{{ wkCur.shotLabel }}</span>
         </div>
         <div style="padding: clamp(24px, 3.4vw, 48px); display: flex; flex-direction: column; gap: 20px; min-width: 0;">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;">
-            <span style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; color: #f15d2a;">{{ wkCur.num }} / {{ wkTotal }}</span>
+            <span style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; color: #f15d2a;">{{ wkCur.num }} / {{ wkTotal }}</span>
             <button type="button" aria-label="{{ tx.k84 }}" onClick="{{ wkClose }}" style="width: 44px; height: 44px; border-radius: 99px; border: 1px solid rgba(40,40,41,.2); background: transparent; color: #282829; font: inherit; font-size: 18px; cursor: pointer; transition: background .25s ease, color .25s ease, border-color .25s ease;" style-hover="background: #282829; color: #ffffff; border-color: #282829;">✕</button>
           </div>
           <div data-wk-sw="" style="display: flex; flex-direction: column; gap: 18px;">
-            <p style="margin: 0; font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .12em; line-height: 1.6; color: rgba(40,40,41,.62);">{{ wkCur.year }}</p>
+            <p style="margin: 0; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .12em; line-height: 1.6; color: rgba(40,40,41,.62);">{{ wkCur.year }}</p>
             <h2 style="margin: 0; font-size: clamp(28px, 2.8vw, 42px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600;">{{ wkCur.name }}</h2>
             <p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: rgba(40,40,41,.76); max-width: 60ch;">{{ wkCur.body }}</p>
             <sc-if value="{{ wkCur.hasMetrics }}">
@@ -1151,7 +1131,7 @@
       <div style="position: relative; width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 28px; display: flex; flex-direction: column; gap: 26px;">
         <div style="display: flex; align-items: center; gap: 14px;">
           <span style="width: 52px; height: 3px; background: #f15d2a; display: block;"></span>
-          <p style="margin: 0; display: inline-flex; align-items: center; gap: 8px; font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: #f15d2a;">
+          <p style="margin: 0; display: inline-flex; align-items: center; gap: 8px; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: #f15d2a;">
             <span>{{ aboutHeroPrefix }}</span>
             <svg viewBox="0 0 106 41" role="img" aria-label="tact" style="height: 1.45em; width: auto; display: inline-block; vertical-align: middle;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg>
           </p>
@@ -1208,7 +1188,7 @@
         </g>
       </svg>
       <div style="position: relative; z-index: 2; max-width: 1000px; margin: 0 auto 12vh; padding: 0 28px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px;">
-        <p style="margin: 0; font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #f15d2a;">{{ tx.k53 }}</p>
+        <p style="margin: 0; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #f15d2a;">{{ tx.k53 }}</p>
         <div style="container-type: inline-size; width: 100%;"><h2 style="margin: 0 auto; max-width: 18ch; font-size: clamp(32px, 4.4vw, 60px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600; text-wrap: balance;">{{ tx.k55 }}</h2></div>
         <p style="margin: 0; max-width: 56ch; font-size: 16.5px; line-height: 1.75; color: rgba(40,40,41,.72); text-wrap: pretty;">
           <sc-for list="{{ abHistoryBriefTokens }}" as="tk" hint-placeholder-count="6"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: 1.05em; width: auto; vertical-align: -.2em; margin-inline: .18em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for>
@@ -1221,7 +1201,7 @@
             <div data-a-txt="" style="display: flex; flex-direction: column; gap: 16px; opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform 1s cubic-bezier(.23,1,.32,1);">
               <div style="display: flex; align-items: center; gap: 18px;">
                 <span data-a-node="" style="flex: 0 0 auto; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #f15d2a; background: #ffffff;"></span>
-                <span style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: rgba(40,40,41,.6);">{{ tx.kChapter }} {{ m.num }}</span>
+                <span style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: rgba(40,40,41,.6);">{{ tx.kChapter }} {{ m.num }}</span>
               </div>
               <span style="font-size: clamp(72px, 10vw, 150px); font-weight: 600; letter-spacing: -.055em; line-height: 1.06; color: #f15d2a; font-variant-numeric: tabular-nums;">{{ m.year }}</span>
               <h2 style="margin: 0; font-size: clamp(26px, 2.6vw, 40px); font-weight: 600; letter-spacing: -.035em; line-height: 1.15; max-width: 18ch;">
@@ -1255,7 +1235,7 @@
       <div style="position: relative; max-width: 1320px; margin: 0 auto;">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 28px 72px; align-items: end;">
           <div>
-            <p style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0 0 24px;">{{ tx.k42 }}</p>
+            <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0 0 24px;">{{ tx.k42 }}</p>
             <h1 style="font-size: clamp(40px, 6.2vw, 96px); line-height: 1.06; letter-spacing: -.045em; font-weight: 600; margin: 0; max-width: 14ch; text-wrap: balance;">{{ tx.k43 }}</h1>
           </div>
           <p style="margin: 0; font-size: 16.5px; line-height: 1.85; color: rgba(255,255,255,.78); max-width: 60ch; text-wrap: pretty;">
@@ -1291,7 +1271,7 @@
                 <img src="{{ st.logo }}" alt="{{ st.client }}" style="max-height: 46px; max-width: 180px; width: auto; height: auto; object-fit: contain; display: block;" loading="lazy" />
               </div>
             </sc-if>
-            <p style="margin: 0; font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; line-height: 1.6; color: rgba(40,40,41,.68);">{{ st.client }}</p>
+            <p style="margin: 0; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; line-height: 1.6; color: rgba(40,40,41,.68);">{{ st.client }}</p>
             <div>
               <div style="display: flex; align-items: baseline; font-size: clamp(72px, 10vw, 148px); font-weight: 600; letter-spacing: -.055em; line-height: 1; color: #f15d2a; font-variant-numeric: tabular-nums;"><span data-st-num="" data-to="{{ st.to }}" data-from="{{ st.from }}"></span><span>{{ st.suf }}</span></div>
               <p style="margin: 10px 0 0; font-size: 16.5px; line-height: 1.5; color: rgba(40,40,41,.74); max-width: 28ch;">{{ st.statLabel }}</p>
@@ -1306,7 +1286,7 @@
               <sc-for list="{{ st.restTokens }}" as="tk" hint-placeholder-count="4"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: 1.05em; width: auto; vertical-align: -.2em; margin-inline: .15em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for>
             </p>
             <div style="padding-top: 8px;">
-              <p style="margin: 0 0 14px; font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: rgba(40,40,41,.62);">{{ tx.k45 }}</p>
+              <p style="margin: 0 0 14px; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: rgba(40,40,41,.62);">{{ tx.k45 }}</p>
               <div style="display: flex; flex-wrap: wrap; gap: 10px;">
                 <sc-for list="{{ st.svc }}" as="sv" hint-placeholder-count="6">
                   <span style="padding: 9px 16px; border: 1px solid rgba(40,40,41,.14); border-radius: 99px; background: #ffffff; font-size: 14px; font-weight: 500; color: #282829; transition: border-color .25s ease, color .25s ease;" style-hover="border-color: #f15d2a; color: #f15d2a;">{{ sv.t }}</span>
@@ -1320,7 +1300,7 @@
     <section id="stories-awards" data-screen-label="Stories Awards" style="background: #282829; color: #ffffff; padding: clamp(80px, 12vh, 130px) 28px;">
       <div style="max-width: 1320px; margin: 0 auto;">
         <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; margin-bottom: 52px;">
-          <p style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ t.awardsKicker }}</p>
+          <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ t.awardsKicker }}</p>
           <h2 style="margin: 0; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.1; letter-spacing: -.04em; font-weight: 600; max-width: 24ch;">{{ t.awardsHead }}</h2>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px;">
@@ -1329,7 +1309,7 @@
               <div style="width: 130px; height: 156px; display: flex; align-items: center; justify-content: center;">
                 <img src="{{ a.img }}" alt="{{ a.title }}" loading="lazy" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; filter: drop-shadow(0 18px 26px rgba(0,0,0,.55));">
               </div>
-              <span style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: #f15d2a; font-weight: 600;">{{ a.subtitle }}</span>
+              <span style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: #f15d2a; font-weight: 600;">{{ a.subtitle }}</span>
               <h3 style="margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600; color: #ffffff;">{{ a.title }}</h3>
               <p style="margin: 0; font-size: 14px; line-height: 1.65; color: rgba(255,255,255,.72);">{{ a.body }}</p>
             </article>
@@ -1354,7 +1334,7 @@
     <section style="position: relative; overflow: hidden; background: #282829; color: #ffffff; padding: 140px 28px 80px;">
       <div style="position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255,255,255,.045) 0 1px, transparent 1px 14px);"></div>
       <div style="position: relative; max-width: 1320px; margin: 0 auto;">
-        <p style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #4cc0af; margin: 0 0 20px;">{{ tx.k46 }}</p>
+        <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #4cc0af; margin: 0 0 20px;">{{ tx.k46 }}</p>
         <h1 data-reveal="" style="font-size: clamp(36px, 5.5vw, 80px); line-height: 1.06; letter-spacing: -.045em; font-weight: 600; margin: 0 0 20px; max-width: 15ch;"><sc-for list="{{ k47Tokens }}" as="tk" hint-placeholder-count="3"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: .82em; width: auto; vertical-align: -.14em; margin-inline: .14em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for></h1>
         <p style="margin: 0; font-size: 16.5px; line-height: 1.7; color: rgba(255,255,255,.75); max-width: 58ch;">{{ tx.k48 }}</p>
       </div>
@@ -1368,7 +1348,7 @@
           <div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(40,40,41,.18) 100%); pointer-events: none;"></div>
         </div>
         <div style="padding: clamp(28px, 4.5vw, 56px); display: flex; flex-direction: column; justify-content: center; gap: 16px;">
-          <span style="width: fit-content; padding: 6px 14px; border-radius: 99px; background: rgba(241,93,42,.12); color: #f15d2a; font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;">{{ founderLeader.role }}</span>
+          <span style="width: fit-content; padding: 6px 14px; border-radius: 99px; background: rgba(241,93,42,.12); color: #f15d2a; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;">{{ founderLeader.role }}</span>
           <h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.15; letter-spacing: -.03em; font-weight: 600; color: #282829;">{{ founderLeader.nameShown }}</h2>
           <p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: rgba(40,40,41,.7); max-width: 46ch;">{{ tx.k48 }}</p>
           <div style="margin-top: 8px;">
@@ -1409,7 +1389,7 @@
       <!-- Bottom CTA to Success Stories -->
       <div style="margin-top: 16px; border-radius: 22px; background: #282829; color: #ffffff; padding: clamp(28px, 4vw, 44px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;">
         <div style="display: flex; flex-direction: column; gap: 8px;">
-          <p style="margin: 0; font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #f15d2a;">{{ tx.k42 }}</p>
+          <p style="margin: 0; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #f15d2a;">{{ tx.k42 }}</p>
           <h3 style="margin: 0; font-size: clamp(22px, 2.5vw, 32px); line-height: 1.2; font-weight: 600;">{{ tx.k43 }}</h3>
         </div>
         <a href="#/stories" onClick="{{ goStories }}" style="display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: 99px; background: #f15d2a; color: #ffffff; font-size: 14.5px; font-weight: 600; text-decoration: none; transition: background .25s ease, transform .25s ease;" style-hover="background: #ffffff; color: #282829; transform: translateY(-2px);">
@@ -1429,11 +1409,11 @@
           <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: calc((100% - 112px) / 7) 120px; background-position: 56px 72px; pointer-events: none;"></div>
           <div style="position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 600px; gap: 48px; align-items: center;">
             <div>
-              <p style="margin: 0 0 26px; display: flex; align-items: center; gap: 14px; font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a;"><span style="width: 10px; height: 10px; border-radius: 99px; background: #f15d2a; display: block;"></span>{{ t.calToday }} · {{ cp.today.long }}</p>
+              <p style="margin: 0 0 26px; display: flex; align-items: center; gap: 14px; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a;"><span style="width: 10px; height: 10px; border-radius: 99px; background: #f15d2a; display: block;"></span>{{ t.calToday }} · {{ cp.today.long }}</p>
               <div style="display: flex; align-items: flex-end; gap: 22px; margin: 0 0 30px;">
                 <h1 style="margin: 0; font-size: 188px; line-height: .82; letter-spacing: -.065em; font-weight: 600; color: #f15d2a;">2026</h1>
                 <div style="display: flex; flex-direction: column; gap: 6px; padding-bottom: 6px; border-inline-start: 2px solid rgba(255,255,255,.25); padding-inline-start: 18px;">
-                  <span style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.55);">{{ t.calHijri }}</span>
+                  <span style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.55);">{{ t.calHijri }}</span>
                   <span style="font-size: 30px; font-weight: 500; letter-spacing: .02em;">1447 / 1448</span>
                 </div>
               </div>
@@ -1450,7 +1430,7 @@
               <div style="position: absolute; left: 214px; right: 0; top: 54px; bottom: 30px; border-radius: 18px; background: #ffffff; color: #282829; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 40px 80px -40px rgba(0,0,0,.7);">
                 <div style="background: #f15d2a; color: #fff; padding: 30px 28px 18px; display: flex; justify-content: space-between; align-items: baseline;">
                   <span style="font-size: 26px; font-weight: 600; letter-spacing: -.02em;">{{ cp.today.month }}</span>
-                  <span style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .16em;">2026</span>
+                  <span style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .16em;">2026</span>
                 </div>
                 <div style="padding: 18px 28px 0; display: flex; flex-direction: column; align-items: center; text-align: center;">
                   <span style="font-size: 150px; line-height: .9; font-weight: 600; letter-spacing: -.07em; font-variant-numeric: tabular-nums;">{{ cp.today.day }}</span>
@@ -1486,11 +1466,11 @@
       <div style="padding: 88px 0 96px; border-top: 1px solid rgba(255,255,255,.12);">
           <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding: 0 56px; margin-bottom: 40px;">
             <div>
-              <p style="margin: 0 0 16px; font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a;">{{ t.calYearKicker }}</p>
+              <p style="margin: 0 0 16px; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a;">{{ t.calYearKicker }}</p>
               <h2 style="margin: 0; font-size: 56px; line-height: 1.04; letter-spacing: -.045em; font-weight: 600;">{{ t.calYearHead }}</h2>
             </div>
             <div style="display: flex; align-items: center; gap: 18px;">
-              <span style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 14px; letter-spacing: .12em; font-variant-numeric: tabular-nums;"><span style="color: #f15d2a;">{{ cp.aNum }}</span> / 12</span>
+              <span style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 14px; letter-spacing: .12em; font-variant-numeric: tabular-nums;"><span style="color: #f15d2a;">{{ cp.aNum }}</span> / 12</span>
               <button onClick="{{ cp.aPrev }}" aria-label="{{ t.calPrev }}" style="width: 52px; height: 52px; border-radius: 99px; border: 1px solid rgba(255,255,255,.3); background: transparent; color: #ffffff; font-size: 18px; cursor: pointer; font-family: inherit;" style-hover="background: #f15d2a; border-color: #f15d2a;">{{ cp.prevArrow }}</button>
               <button onClick="{{ cp.aNext }}" aria-label="{{ t.calNext }}" style="width: 52px; height: 52px; border-radius: 99px; border: 1px solid rgba(255,255,255,.3); background: transparent; color: #ffffff; font-size: 18px; cursor: pointer; font-family: inherit;" style-hover="background: #f15d2a; border-color: #f15d2a;">{{ cp.nextArrow }}</button>
             </div>
@@ -1501,7 +1481,7 @@
                 <button type="button" onClick="{{ m.pick }}" style="flex: 0 0 380px; text-align: start; font-family: inherit; border: 0; cursor: pointer; padding: 28px 26px 30px; border-radius: 18px; background: {{ m.bg }}; color: {{ m.ink }}; transition: background .45s ease, color .45s ease, opacity .45s; opacity: {{ m.op }}; display: flex; flex-direction: column; gap: 18px;">
                   <span style="display: flex; justify-content: space-between; align-items: baseline;">
                     <span style="font-size: 30px; font-weight: 600; letter-spacing: -.03em;">{{ m.name }}</span>
-                    <span style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 13px; letter-spacing: .14em; color: #f15d2a;">{{ m.num }}</span>
+                    <span style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 13px; letter-spacing: .14em; color: #f15d2a;">{{ m.num }}</span>
                   </span>
                   <span style="font-size: 14px; opacity: .72; margin-top: -10px;">{{ m.hijri }}</span>
                   <span style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; font-size: 13px; text-align: center; font-variant-numeric: tabular-nums;">
@@ -1524,7 +1504,7 @@
     <section style="background: #282829; color: #ffffff; overflow: hidden;">
       <div style="padding: 96px 56px; background: #ffffff; color: #282829; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 64px;">
           <div>
-            <p style="margin: 0 0 16px; font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a;">{{ t.calKeyKicker }}</p>
+            <p style="margin: 0 0 16px; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a;">{{ t.calKeyKicker }}</p>
             <h2 style="margin: 0 0 18px; font-size: 52px; line-height: 1.04; letter-spacing: -.045em; font-weight: 600;">{{ t.calKeyHead }}</h2>
             <p style="margin: 0; font-size: 15px; line-height: 1.7; color: rgba(40,40,41,.68); max-width: 38ch;">{{ t.calKeyNote }}</p>
           </div>
@@ -1543,7 +1523,7 @@
       <div style="padding: 96px 56px;">
           <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 36px;">
             <div>
-              <p style="margin: 0 0 16px; font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a;">{{ t.calIllusKicker }}</p>
+              <p style="margin: 0 0 16px; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a;">{{ t.calIllusKicker }}</p>
               <h2 style="margin: 0; font-size: 52px; line-height: 1.04; letter-spacing: -.045em; font-weight: 600;">{{ t.calIllusHead }}</h2>
             </div>
             <p style="margin: 0; font-size: 15px; line-height: 1.7; color: rgba(255,255,255,.7); max-width: 40ch;">{{ t.calIllusLead }}</p>
@@ -1584,7 +1564,7 @@
     <section style="position: relative; overflow: hidden; background: #282829; color: #ffffff; padding: 150px 28px 96px;">
       <div style="position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255,255,255,.045) 0 1px, transparent 1px 14px);"></div>
       <div style="position: relative; max-width: 1320px; margin: 0 auto;">
-        <p style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #4cc0af; margin: 0 0 24px;">{{ tx.k62 }}</p>
+        <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #4cc0af; margin: 0 0 24px;">{{ tx.k62 }}</p>
         <h1 data-reveal="" style="font-size: clamp(38px, 6vw, 88px); line-height: 1.06; letter-spacing: -.045em; font-weight: 600; margin: 0; max-width: 14ch;">{{ tx.k63 }}</h1>
       </div>
     </section>
@@ -1638,24 +1618,24 @@
   <main>
     <section style="background: #282829; color: #ffffff; padding: 118px 28px 44px;">
       <div style="max-width: 1320px; margin: 0 auto;">
-        <p style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #4cc0af; margin: 0 0 20px;">{{ tx.k902 }}</p>
+        <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #4cc0af; margin: 0 0 20px;">{{ tx.k902 }}</p>
         <h1 data-reveal="" style="font-size: clamp(32px, 5vw, 68px); line-height: 1.06; letter-spacing: -.045em; font-weight: 600; margin: 0 0 18px; max-width: 22ch;">{{ legalDoc.title }}</h1>
         <p style="margin: 0 0 10px; font-size: clamp(16px, 1.8vw, 20px); line-height: 1.6; color: rgba(255,255,255,.8); max-width: 58ch;">{{ legalDoc.intro }}</p>
-        <p style="margin: 0; font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .1em; color: rgba(255,255,255,.55);">{{ legalDoc.updated }} &nbsp;·&nbsp; tact.sa{{ legalDoc.slug }}</p>
+        <p style="margin: 0; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .1em; color: rgba(255,255,255,.55);">{{ legalDoc.updated }} &nbsp;·&nbsp; tact.sa{{ legalDoc.slug }}</p>
       </div>
     </section>
 
     <section style="max-width: 1320px; margin: 0 auto; padding: 56px 28px 90px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 56px; align-items: start;">
       <nav style="display: flex; flex-direction: column;">
-        <p style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: rgba(40,40,41,.62); margin: 0 0 16px;">{{ tx.k72 }}</p>
+        <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: rgba(40,40,41,.62); margin: 0 0 16px;">{{ tx.k72 }}</p>
         <sc-for list="{{ legalNav }}" as="d" hint-placeholder-count="9">
           <button onClick="{{ d.go }}" style="border: 0; border-top: 1px solid {{ d.rule }}; background: transparent; color: {{ d.ink }}; opacity: {{ d.op }}; font-family: inherit; text-align: start; cursor: pointer; padding: 14px 0; padding-inline-start: {{ d.pad }}; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: baseline; transition: opacity .3s, color .3s, padding-inline-start .3s, border-color .3s;" style-hover="opacity: 1; padding-inline-start: 12px;">
-            <span style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; opacity: .65;">{{ d.num }}</span>
+            <span style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; opacity: .65;">{{ d.num }}</span>
             <span style="font-size: 15.5px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3;">{{ d.title }}</span>
           </button>
         </sc-for>
         <div style="margin-top: 30px; border: 1px solid rgba(40,40,41,.18); border-radius: 12px; padding: 22px;">
-          <p style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #2f7d72; margin: 0 0 12px;">{{ tx.k73 }}</p>
+          <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #2f7d72; margin: 0 0 12px;">{{ tx.k73 }}</p>
           <p style="margin: 0 0 14px; font-size: 13.5px; line-height: 1.7; color: rgba(40,40,41,.75);">{{ tx.k74 }}</p>
           <a href="mailto:info@tact.sa" style="font-size: 16px; font-weight: 600; letter-spacing: -.01em;">info@tact.sa</a>
         </div>
@@ -1663,7 +1643,7 @@
 
       <article style="border-left: 3px solid #f15d2a; padding: 0 0 0 34px;">
         <div style="background: #fff; border: 1px solid rgba(40,40,41,.16); border-radius: 12px; padding: 22px 24px; margin-bottom: 38px;">
-          <p style="font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #2f7d72; margin: 0 0 10px;">{{ tx.k75 }}</p>
+          <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #2f7d72; margin: 0 0 10px;">{{ tx.k75 }}</p>
           <p style="margin: 0; font-size: 15px; line-height: 1.7; color: rgba(40,40,41,.82);">{{ legalDoc.note }}</p>
         </div>
         <div style="display: flex; flex-direction: column;">
@@ -1700,7 +1680,7 @@
       <div style="padding: 0 0 26px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 24px; font-size: 12.5px;">
         <div style="display: flex; flex-direction: column; gap: 7px;">
           <p style="margin: 0; font-size: 12.5px; color: rgba(255,255,255,.7);"><sc-for list="{{ copyrightTokens }}" as="tk" hint-placeholder-count="3"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: 1.05em; width: auto; vertical-align: -.2em; margin-inline: .16em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for></p>
-          <p style="margin: 0; font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .06em; color: rgba(255,255,255,.72);">{{ t.crvat }}</p>
+          <p style="margin: 0; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .06em; color: rgba(255,255,255,.72);">{{ t.crvat }}</p>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 8px;">
           <a href="https://www.instagram.com/tactsa/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.28); border-radius: 99px; color: #ffffff; transition: all .25s;" style-hover="background: #f15d2a; border-color: #f15d2a; color: #fff; transform: translateY(-3px);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="width: 18px; height: 18px; display: block; flex: 0 0 18px;"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"></circle></svg></a>
@@ -1713,7 +1693,7 @@
           <sc-for list="{{ legalQuick }}" as="q" hint-placeholder-count="3">
             <button onClick="{{ q.go }}" style="border: 0; background: transparent; color: rgba(255,255,255,.72); font-family: inherit; font-size: 12.5px; padding: 0; cursor: pointer; transition: color .25s;" style-hover="color: #f15d2a;">{{ q.title }}</button>
           </sc-for>
-          <button onClick="{{ backToTop }}" style="display: flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,.28); background: transparent; color: #ffffff; font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; padding: 10px 16px; border-radius: 99px; cursor: pointer; transition: all .25s;" style-hover="background: #f15d2a; border-color: #f15d2a; color: #fff;">{{ t.top }} <span class="up-arw" style="font-size: 13px;"><i>↑</i></span></button>
+          <button onClick="{{ backToTop }}" style="display: flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,.28); background: transparent; color: #ffffff; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; padding: 10px 16px; border-radius: 99px; cursor: pointer; transition: all .25s;" style-hover="background: #f15d2a; border-color: #f15d2a; color: #fff;">{{ t.top }} <span class="up-arw" style="font-size: 13px;"><i>↑</i></span></button>
         </div>
       </div>
     </div>
