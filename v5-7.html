@@ -693,8 +693,8 @@
         <div style="background: #282829; color: #ffffff; border-radius: 26px; overflow: hidden; box-shadow: 0 36px 80px -30px rgba(40,40,41,.35); border: 1px solid rgba(40,40,41,.1);">
           <div data-partner-logos="" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0; background: rgba(255,255,255,.03); border-bottom: 1px solid rgba(255,255,255,.1);">
             <sc-for list="{{ caseTabs }}" as="c" hint-placeholder-count="8">
-              <button type="button" onClick="{{ c.go }}" aria-label="{{ c.label }}" aria-pressed="{{ c.pressed }}" style="border: 0; border-inline-end: 1px solid rgba(255,255,255,.08); border-bottom: 2px solid {{ c.borderBottomDark }}; background: {{ c.bgDark }}; height: 82px; padding: 14px 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .25s ease, border-color .25s ease, opacity .25s ease; opacity: {{ c.opDark }};" style-hover="background: rgba(241,93,42,.12); opacity: 1;">
-                <img src="{{ c.logo }}" alt="{{ c.label }}" loading="lazy" style="max-width: 100%; max-height: 44px; width: auto; height: auto; object-fit: contain; display: block; filter: brightness(0) invert(1);">
+              <button type="button" onClick="{{ c.go }}" aria-label="{{ c.label }}" aria-pressed="{{ c.pressed }}" style="border: 0; border-inline-end: 1px solid rgba(255,255,255,.08); border-bottom: 2px solid {{ c.borderBottomDark }}; background: {{ c.bgDark }}; height: 84px; padding: 12px 14px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .25s ease, border-color .25s ease, opacity .25s ease; opacity: {{ c.opDark }};" style-hover="background: rgba(241,93,42,.12); opacity: 1;">
+                <img src="{{ c.logo }}" alt="{{ c.label }}" loading="lazy" style="width: {{ c.lw }}px; height: {{ c.lh }}px; max-width: 100%; max-height: 100%; object-fit: contain; display: block; filter: brightness(0) invert(1);">
               </button>
             </sc-for>
           </div>
@@ -706,8 +706,8 @@
               </div>
 
             <div style="min-height: clamp(320px, 38vw, 520px); padding-block: 44px; padding-inline: clamp(28px, 4.5vw, 56px); background: #282829; display: flex; flex-direction: column; justify-content: center; gap: 20px;">
-              <div data-swap="" style="--sd: 0; display: flex; align-items: center;">
-                <img src="{{ activeCase.logo }}" alt="{{ activeCase.tab }}" style="max-height: 54px; max-width: 180px; width: auto; height: auto; object-fit: contain; display: block; filter: brightness(0) invert(1);">
+              <div data-swap="" style="--sd: 0; min-height: 78px; display: flex; align-items: center;">
+                <img src="{{ activeCase.logo }}" alt="{{ activeCase.tab }}" style="width: {{ activeCase.lw }}px; height: {{ activeCase.lh }}px; max-width: 100%; object-fit: contain; display: block; filter: brightness(0) invert(1);">
               </div>
               <p data-swap="" style="--sd: 1; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ activeCase.role }}</p>
               <h3 data-swap="" style="--sd: 2; font-size: clamp(26px, 3.2vw, 42px); line-height: 1.15; letter-spacing: -.03em; font-weight: 600; margin: 0; color: #ffffff;">{{ activeCase.event }}</h3>
@@ -1245,8 +1245,8 @@
             <a href="#/stories" onClick="{{ st.go }}" style="display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 24px; border-radius: 20px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); color: #ffffff; text-align: start; transition: transform .35s cubic-bezier(.23,1,.32,1), border-color .3s ease, background .3s ease;" style-hover="transform: translateY(-4px); border-color: #f15d2a; background: rgba(255,255,255,.07);">
               <span style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
                 <sc-if value="{{ st.logo }}">
-                  <span style="display: inline-flex; align-items: center; justify-content: center; background: #ffffff; border-radius: 12px; padding: 8px 14px; height: 50px; min-width: 108px;">
-                    <img src="{{ st.logo }}" alt="{{ st.client }}" style="max-height: 32px; max-width: 120px; width: auto; height: auto; object-fit: contain; display: block;" loading="lazy" />
+                  <span style="display: inline-flex; align-items: center; justify-content: center; background: #ffffff; border-radius: 12px; padding: 8px 14px; min-height: 52px; min-width: 108px;">
+                    <img src="{{ st.logo }}" alt="{{ st.client }}" style="width: {{ st.pw }}px; height: {{ st.ph }}px; max-width: 100%; object-fit: contain; display: block;" loading="lazy" />
                   </span>
                 </sc-if>
                 <span style="width: 36px; height: 36px; border-radius: 99px; border: 1px solid rgba(255,255,255,.22); display: inline-flex; align-items: center; justify-content: center; color: #f15d2a; font-size: 16px; flex-shrink: 0;">{{ arrow }}</span>
@@ -1265,8 +1265,8 @@
         <div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 40px 72px; align-items: start;">
           <div style="position: sticky; top: 108px; background: #f8f9fb; border: 1px solid rgba(40,40,41,.08); border-radius: 22px; padding: clamp(28px, 3.2vw, 42px); display: flex; flex-direction: column; gap: 18px;">
             <sc-if value="{{ st.logo }}">
-              <div style="display: inline-flex; align-items: center; align-self: flex-start; background: #ffffff; border: 1px solid rgba(40,40,41,.08); border-radius: 14px; padding: 10px 18px; min-height: 58px; margin-bottom: 6px;">
-                <img src="{{ st.logo }}" alt="{{ st.client }}" style="max-height: 46px; max-width: 180px; width: auto; height: auto; object-fit: contain; display: block;" loading="lazy" />
+              <div style="display: inline-flex; align-items: center; align-self: flex-start; background: #ffffff; border: 1px solid rgba(40,40,41,.08); border-radius: 14px; padding: 10px 18px; min-height: 62px; margin-bottom: 6px;">
+                <img src="{{ st.logo }}" alt="{{ st.client }}" style="width: {{ st.lw }}px; height: {{ st.lh }}px; max-width: 100%; object-fit: contain; display: block;" loading="lazy" />
               </div>
             </sc-if>
             <p style="margin: 0; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; line-height: 1.6; color: rgba(40,40,41,.68);">{{ st.client }}</p>
@@ -2630,7 +2630,39 @@ const HS_CASES = [
 ];
 const HS0 = { slide: 0, prev: -1, dir: 1, paused: false, on: false };
 // Client logos as SVG: add the slot id here once its file is in assets/logos/<id>.svg
-const LOGO_SVG = {"logo-alrajhi-bank":2.81,"logo-mada":3.0,"logo-saudi-banks":2.61,"logo-saudi-payments":1.56,"logo-social-development-bank":1.36,"logo-health-holding":2.87,"logo-ministry-of-culture":2.79,"logo-literature-publishing-translation-commission":7,"logo-heritage-commission":1.82,"logo-architecture-design-commission":2.75,"logo-museums-commission":1.78,"logo-al-qadsiah-club":0.86,"logo-diriyah-club":0.76,"logo-elm":1.91,"logo-cyberani":3.15,"logo-ministry-of-health":1.09,"logo-mobily":0.63,"logo-saudi-esports-federation":2.56,"logo-saudi-sports-for-all-federation":1.0,"logo-thiqah":1.0,"logo-film-commission":5.01,"logo-diriyah-season":1.86,"logo-vision-2030":1.5,"logo-traditional-arts":2.07,"logo-theater-arts":7.08,"logo-saudi-games":0.55,"logo-health-transformation":2.9,"logo-housing-program":2.84,"logo-nildp":3.62,"logo-national-transformation":2.62,"logo-quality-of-life":2.63,"logo-awqaf":1.99,"logo-local-content":3.09,"logo-ministry-of-finance":2.63,"logo-ministry-of-hajj":2.79,"logo-ministry-of-investment":3.08,"logo-ministry-of-tourism":2.77,"logo-ministry-of-transport":2.08,"logo-mawani":1.99,"logo-zatca":1.57,"logo-gea":1.81,"logo-riyadh-season":0.71,"logo-jeddah-season":1.64,"logo-diriyah-season":1.96,"logo-national-events-center":1.11,"logo-enjoy-saudi":0.92,"logo-qiddiya":1.06,"logo-diriyah-company":1.0,"logo-new-murabba":1.33,"logo-sami":1.41,"logo-site":3.65,"logo-ehsan":0.87,"logo-donations-platform":1.33,"logo-kfshrc":1.88,"logo-zahra-association":2.64};
+const LOGO_SVG = {"logo-al-qadsiah-club":0.85,"logo-alrajhi-bank":2.81,"logo-architecture-design-commission":3.11,"logo-awqaf":2.09,"logo-cyberani":3.26,"logo-diriyah-club":0.75,"logo-diriyah-company":1.0,"logo-diriyah-season":1.96,"logo-donations-platform":1.33,"logo-ehsan":0.87,"logo-elm":2.52,"logo-enjoy-saudi":0.92,"logo-film-commission":6.59,"logo-gea":1.81,"logo-health-holding":2.87,"logo-health-transformation":2.9,"logo-heritage-commission":1.82,"logo-housing-program":2.84,"logo-jeddah-season":1.64,"logo-kfshrc":1.88,"logo-literature-publishing-translation-commission":11.53,"logo-local-content":3.45,"logo-mada":2.94,"logo-mawani":2.11,"logo-ministry-of-culture":2.79,"logo-ministry-of-finance":2.92,"logo-ministry-of-hajj":3.19,"logo-ministry-of-health":1.09,"logo-ministry-of-investment":3.44,"logo-ministry-of-tourism":3.03,"logo-ministry-of-transport":2.23,"logo-mobily":0.63,"logo-museums-commission":8.22,"logo-national-events-center":1.11,"logo-national-transformation":2.62,"logo-new-murabba":1.33,"logo-nildp":3.62,"logo-qiddiya":1.06,"logo-quality-of-life":2.63,"logo-riyadh-season":0.71,"logo-sami":1.41,"logo-saudi-banks":2.57,"logo-saudi-esports-federation":2.81,"logo-saudi-games":0.53,"logo-saudi-payments":1.55,"logo-saudi-sports-for-all-federation":3.2,"logo-site":3.65,"logo-social-development-bank":1.36,"logo-theater-arts":9.81,"logo-thiqah":1.31,"logo-traditional-arts":2.19,"logo-vision-2030":1.5,"logo-zahra-association":2.64,"logo-zatca":1.62};
+const LOGO_WT = {"logo-literature-publishing-translation-commission":1.45,"logo-theater-arts":1.4,"logo-museums-commission":1.32,"logo-film-commission":1.28,"logo-saudi-games":0.72,"logo-mobily":0.76,"logo-riyadh-season":0.8,"logo-diriyah-club":0.82,"logo-al-qadsiah-club":0.88,"logo-ehsan":0.88,"logo-enjoy-saudi":0.9};
+const PARTNER_META = {
+  "assets/partners/creative-summit.webp": { ar: 2.57, wt: 1.05 },
+  "assets/partners/hajj-media-hub.webp": { ar: 2.45, wt: 1.08 },
+  "assets/partners/riyadh-marathon.webp": { ar: 0.92, wt: 1.25 },
+  "assets/partners/wrth.webp": { ar: 2.19, wt: 1.06 },
+  "assets/partners/livewell.webp": { ar: 1.47, wt: 1.25 },
+  "assets/partners/banan.webp": { ar: 1.12, wt: 1.25 },
+  "assets/partners/translation-forum.webp": { ar: 1.32, wt: 1.35 },
+  "assets/partners/tedx-ksu.webp": { ar: 4.56, wt: 0.85 }
+};
+const STORY_META = {
+  "assets/stories/ministry-of-culture.webp": { ar: 5.87, wt: 1.25 },
+  "assets/stories/diriyah-company.webp": { ar: 1.0, wt: 0.85 },
+  "assets/stories/ministry-of-health.webp": { ar: 1.09, wt: 0.95 },
+  "assets/stories/riyadh-season.webp": { ar: 0.77, wt: 0.8 },
+  "assets/stories/qadsiah.webp": { ar: 1.53, wt: 1.0 },
+  "assets/stories/sport-for-all.webp": { ar: 3.16, wt: 1.1 },
+  "assets/stories/traditional-arts.webp": { ar: 2.19, wt: 1.05 },
+  "assets/stories/thiqah.webp": { ar: 1.35, wt: 1.05 }
+};
+const fitLogo = (ar, area, minH, maxH, maxW, weight = 1) => {
+  const r = Math.max(0.3, ar || 2);
+  let h = Math.sqrt((area * weight) / r);
+  h = Math.max(minH, Math.min(maxH, h));
+  let w = h * r;
+  if (w > maxW) {
+    w = maxW;
+    h = Math.max(14, w / r);
+  }
+  return { w: Math.round(w), h: Math.round(h) };
+};
 const CLIENT_LOGOMAP = {
   "al rajhi bank": "logo-alrajhi-bank",
   "alrajhi bank": "logo-alrajhi-bank",
@@ -4238,8 +4270,9 @@ class Component extends DCLogic {
             const stStats = ar ? STORY_STATS_AR : STORY_STATS; const k = stStats[i] || { to: st.services.length, label: ar ? "الخدمات المقدمة" : "services delivered" };
             const body = (this.state.lang === "ar" ? (x) => ((window.TACT_AR || {})[x] ?? x) : (x) => x)(st.body), q = body.search(/[?؟] /), d = body.search(/[.؛] /);
             const cut = q > 0 && q < 260 ? q + 1 : (d > 0 ? d + 1 : body.length);
-            const dark = i % 2 === 1, logo = STORY_LOGOS[i] || "";
-            return { ...st, logo, num: pad(i + 1), total: pad(STORIES.length), to: k.to, from: k.from || 0, suf: k.suf || "", statLabel: k.label, statShort: k.to + (k.suf || ""),
+            const dark = i % 2 === 1, logo = STORY_LOGOS[i] || "", sm = STORY_META[logo] || { ar: 2, wt: 1 };
+            const sp = fitLogo(sm.ar, 1950, 22, 38, 155, sm.wt), sl = fitLogo(sm.ar, 4300, 30, 54, 215, sm.wt);
+            return { ...st, logo, pw: sp.w, ph: sp.h, lw: sl.w, lh: sl.h, num: pad(i + 1), total: pad(STORIES.length), to: k.to, from: k.from || 0, suf: k.suf || "", statLabel: k.label, statShort: k.to + (k.suf || ""),
               lead: body.slice(0, cut), rest: body.slice(cut + 1),
               leadTokens: tokTact(body.slice(0, cut)), restTokens: tokTact(body.slice(cut + 1)),
               svc: st.services.map((t, j) => ({ t, n: pad(j + 1) })),
@@ -4391,9 +4424,9 @@ class Component extends DCLogic {
           rows: secPage.map((x, i) => {
             const on = this.state.rowHov === i, has = x.clients.length > 0;
             const base = x.clients.map((n) => {
-              const id = clientLogoId(n), r = LOGO_SVG[id] || 2.0;
-              let hh = Math.sqrt(2800 / r); hh = Math.max(24, Math.min(36, hh)); let ww = hh * r; if (ww > 150) { ww = 150; hh = ww / r; }
-              return { name: n, w: Math.round(ww), h: Math.round(hh), bg: logoItem(n, id).svgBg + " center / contain no-repeat", txt: "", f: "none" };
+              const id = clientLogoId(n), r = LOGO_SVG[id] || 2.0, wt = LOGO_WT[id] || 1;
+              const sz = fitLogo(r, 3200, 22, 42, r > 4 ? 245 : 165, wt);
+              return { name: n, w: sz.w, h: sz.h, bg: logoItem(n, id).svgBg + " center / contain no-repeat", txt: "", f: "none" };
             });
             let loop = base; while (has && loop.length < 8) loop = loop.concat(base);
             return { name: x.name, body: x.body, bodyInk: "rgba(40,40,41,.72)", hasTrack: has, noTrack: !has && wide, inlineBody: !wide, overlayBody: wide,
@@ -4430,24 +4463,17 @@ class Component extends DCLogic {
         const many = s.clients.length > 6;
         const cliLogos = s.clients.map((c) => {
           const item = logoItem(c, clientLogoId(c));
-          const r = LOGO_SVG[item.id] || 2.0;
-          const area = many ? 5600 : 7800;
-          let hh = Math.sqrt(area / r);
-          hh = Math.max(many ? 36 : 42, Math.min(many ? 58 : 70, hh));
-          let ww = hh * r;
-          const maxW = many ? 185 : 225;
-          if (ww > maxW) { ww = maxW; hh = Math.max(30, ww / r); }
-          let mh = Math.round(hh * 0.78);
-          let mw = Math.round(ww * 0.78);
-          if (mw > 145) { mw = 145; mh = Math.max(24, Math.round(mw / r)); }
+          const r = LOGO_SVG[item.id] || 2.0, wt = LOGO_WT[item.id] || 1;
+          const dSz = fitLogo(r, many ? 5600 : 7600, many ? 24 : 28, many ? 56 : 66, r > 4 ? (many ? 255 : 290) : (many ? 185 : 225), wt);
+          const mSz = fitLogo(r, many ? 3400 : 4400, many ? 18 : 22, many ? 44 : 52, r > 4 ? 215 : 150, wt);
           return {
             name: c,
             hasLogo: item.hasSvg,
             svgBg: item.svgBg,
-            w: Math.round(ww),
-            h: Math.round(hh),
-            mw,
-            mh
+            w: dSz.w,
+            h: dSz.h,
+            mw: mSz.w,
+            mh: mSz.h
           };
         });
         return {
@@ -4532,15 +4558,23 @@ class Component extends DCLogic {
           wkPrevGlyph: ar ? "→" : "←", wkNextGlyph: ar ? "←" : "→"
         };
       })(),
-      caseTabs: CASES.map((c, i) => ({
-        label: c.tab, logo: c.logo, go: () => this.setState({ caseIdx: i }),
-        pressed: i === caseIdx ? "true" : "false",
-        bgDark: i === caseIdx ? "rgba(241,93,42,.16)" : "transparent",
-        borderBottomDark: i === caseIdx ? "#f15d2a" : "transparent",
-        opDark: i === caseIdx ? "1" : ".65"
-      })),
+      caseTabs: CASES.map((c, i) => {
+        const pm = PARTNER_META[c.logo] || { ar: 2, wt: 1 };
+        const sz = fitLogo(pm.ar, 2600, 22, 56, 122, pm.wt);
+        return {
+          label: c.tab, logo: c.logo, lw: sz.w, lh: sz.h, go: () => this.setState({ caseIdx: i }),
+          pressed: i === caseIdx ? "true" : "false",
+          bgDark: i === caseIdx ? "rgba(241,93,42,.16)" : "transparent",
+          borderBottomDark: i === caseIdx ? "#f15d2a" : "transparent",
+          opDark: i === caseIdx ? "1" : ".65"
+        };
+      }),
       svcPhMove: this.svcPhMove, svcPhLeave: this.svcPhLeave, casePhMove: this.casePhMove, casePhLeave: this.casePhLeave,
-      activeCase: { ...CASES[caseIdx], bodyTokens: tokTact(CASES[caseIdx].body), imgBg: "background-image: url(" + CASES[caseIdx].img + "); background-size: cover; background-position: center;", metrics: CASES[caseIdx].metrics.map((m) => ({ value: this.cnt(m.value, "cases"), label: m.label })) },
+      activeCase: (() => {
+        const c = CASES[caseIdx], pm = PARTNER_META[c.logo] || { ar: 2, wt: 1 };
+        const sz = fitLogo(pm.ar, 5200, 28, 84, 200, pm.wt);
+        return { ...c, lw: sz.w, lh: sz.h, bodyTokens: tokTact(c.body), imgBg: "background-image: url(" + c.img + "); background-size: cover; background-position: center;", metrics: c.metrics.map((m) => ({ value: this.cnt(m.value, "cases"), label: m.label })) };
+      })(),
       heroReach: "+" + Number(this.cnt("14000000000").replace(/[^\d]/g, "") || 0).toLocaleString("en-US"),
       awardRows: (ar ? AWARDS_AR.map((a, i) => ({
         ...a,
