@@ -589,7 +589,7 @@
         <!-- Desktop Expanding Columns Accordion (Reference Layout: Dark Columns + Large Pure Logos) -->
         <div class="sectors-accordion-desktop" style="display: flex; gap: 0; width: 100%; min-height: 580px; align-items: stretch; border-radius: 22px; overflow: hidden; background: #282829; border: 1px solid rgba(40,40,41,.14); box-shadow: 0 28px 60px -30px rgba(40,40,41,.28);">
           <sc-for list="{{ homeSectors }}" as="sec">
-            <div onMouseEnter="{{ sec.onEnter }}" onClick="{{ sec.onClick }}" class="sector-accordion-col" style="position: relative; flex: {{ sec.flex }}; min-width: {{ sec.minW }}; background: {{ sec.bg }}; color: {{ sec.fg }}; overflow: hidden; cursor: pointer;" style-hover="background: {{ sec.hovBg }};">
+            <div onClick="{{ sec.onClick }}" class="sector-accordion-col" style="position: relative; flex: {{ sec.flex }}; min-width: {{ sec.minW }}; background: {{ sec.bg }}; color: {{ sec.fg }}; overflow: hidden; cursor: pointer;" style-hover="background: {{ sec.hovBg }};">
 
               <!-- Folded State Content -->
               <sc-if value="{{ sec.folded }}">
