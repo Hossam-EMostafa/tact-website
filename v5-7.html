@@ -112,32 +112,100 @@
   .nav-panel a:nth-child(6) { animation-delay: .15s; }
   .nav-caret { transition: transform .3s cubic-bezier(.2,.75,.2,1); }
   .nav-item:hover .nav-caret { transform: rotate(180deg); }
-  @keyframes tact-unmask { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
-  @keyframes tact-lift { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
   @keyframes tact-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @keyframes tact-slow-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
-  .ld-portrait { position: relative; overflow: hidden; animation: tact-unmask 1.1s cubic-bezier(.6,0,.2,1) both; }
-  .ld-portrait > i { position: absolute; inset: 0; background-size: cover; background-position: center 18%; background-repeat: no-repeat; animation: tact-slow-zoom 1.6s cubic-bezier(.5,0,.2,1) both; transition: transform .7s cubic-bezier(.2,.75,.2,1), filter .6s; }
-  .ld-quote > span { display: block; overflow: hidden; }
-  .ld-quote > span > span { display: block; animation: tact-lift .9s cubic-bezier(.2,.75,.2,1) both; }
-  .ld-quote > span:nth-child(1) > span { animation-delay: .2s; }
-  .ld-quote > span:nth-child(2) > span { animation-delay: .32s; }
-  .ld-quote > span:nth-child(3) > span { animation-delay: .44s; }
-  .ld-card { animation: tact-lift .8s cubic-bezier(.2,.75,.2,1) both; }
-  .ld-card:nth-child(1) { animation-delay: .05s; }
-  .ld-card:nth-child(2) { animation-delay: .14s; }
-  .ld-card:nth-child(3) { animation-delay: .23s; }
-  .ld-card:nth-child(4) { animation-delay: .32s; }
-  .ld-card:nth-child(5) { animation-delay: .41s; }
-  .ld-card:nth-child(6) { animation-delay: .50s; }
+  .leadership-page {
+    background: #f6f4f0;
+    color: #282829;
+    padding: clamp(118px, 12vw, 164px) clamp(20px, 4vw, 56px) clamp(64px, 8vw, 104px);
+  }
+  .leadership-inner { max-width: 1320px; margin-inline: auto; }
+  .leadership-title { margin: 0 0 clamp(26px, 4.2vw, 58px); font-size: clamp(36px, 5.8vw, 80px); line-height: 1.1; font-weight: 600; }
+  .leadership-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 26px); }
+  .ld-profile { display: flex; flex-direction: column; min-width: 0; }
+  .ld-portrait {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 4.5;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #e8e3dd;
+  }
+  .ld-portrait img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
+  }
+  .ld-monogram {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #e9dfd3;
+    color: #47392f;
+    font-size: clamp(32px, 6vw, 74px);
+    font-weight: 600;
+  }
+  .ld-profile-info { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 7px; padding-block: 16px; }
+  .ld-profile-name { margin: 0; font-size: clamp(16px, 1.7vw, 26px); line-height: 1.23; font-weight: 600; overflow-wrap: anywhere; }
+  .ld-profile-role { margin: 0; color: #5b5854; font-size: clamp(12px, 1.1vw, 15px); line-height: 1.55; }
+  .ld-profile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    margin-top: auto;
+    color: #383532;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .ld-profile-link svg { width: 16px; height: 16px; flex: none; }
+  .ld-profile-link:hover { color: #ad3618; }
+  .ld-profile-link:focus-visible, .leadership-stories-link:focus-visible { outline: 2px solid #d7421e; outline-offset: 3px; }
+  .ld-profile--principal {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    border-radius: 10px;
+    overflow: hidden;
+    color: #fff;
+    background: #282829;
+  }
+  .ld-profile--principal .ld-portrait { aspect-ratio: 1 / 1.08; border-radius: 0; }
+  .ld-profile--principal .ld-profile-info { align-self: center; padding: clamp(14px, 2.6vw, 38px); gap: clamp(7px, 1vw, 14px); }
+  .ld-profile--principal .ld-profile-name { font-size: clamp(20px, 2.6vw, 38px); }
+  .ld-profile--principal .ld-profile-role { order: -1; color: #ff9b7c; font-weight: 600; }
+  .ld-profile--principal .ld-profile-link { color: #f3ede6; margin-top: clamp(1px, 1vw, 12px); }
+  .ld-profile--principal .ld-profile-link:hover { color: #ff9b7c; }
+  .leadership-stories {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 24px;
+    margin-top: clamp(30px, 5vw, 66px);
+    padding-top: clamp(18px, 3vw, 30px);
+    border-top: 1px solid #d5cdc4;
+  }
+  .leadership-stories h2 { margin: 0; font-size: clamp(19px, 2.3vw, 31px); line-height: 1.3; font-weight: 600; }
+  .leadership-stories-link { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: #a83d20; font-size: 14px; font-weight: 600; }
+  .leadership-stories-link:hover { color: #282829; }
+  @media (max-width: 960px) {
+    .leadership-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ld-profile--principal { grid-column: auto; grid-template-columns: minmax(0, 1fr); }
+    .ld-profile--principal .ld-portrait { aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 640px) {
+    .ld-profile--principal { grid-column: span 2; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ld-profile--principal .ld-portrait { aspect-ratio: 5 / 6; }
+    .ld-profile-info { padding-block: 12px; }
+  }
   .stat-row .stat-accent { width: 28px; height: 2px; background: #f15d2a; opacity: .7; transition: width .35s ease, opacity .35s ease; }
   .stat-row:hover .stat-accent { width: 56px; opacity: 1; }
   .stat-row:hover .stat-n { color: #f15d2a !important; }
-  .ld-card .ld-bar { transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.2,.75,.2,1); }
-  .ld-card:hover .ld-bar { transform: scaleX(1); }
-  .ld-card:hover .ld-portrait > i { transform: scale(1.05); }
-  .ld-card .ld-name { transition: transform .4s cubic-bezier(.2,.75,.2,1); }
-  .ld-card:hover .ld-name { transform: translateX(8px); }
   @keyframes tact-cue { 0%, 100% { transform: scaleY(.2); opacity: .4; } 50% { transform: scaleY(1); opacity: 1; } }
   @keyframes tact-tx { 0% { opacity: 0; clip-path: inset(0 0 0 0); transform: none; }
     6% { opacity: 1; clip-path: inset(0 0 62% 0); transform: translateX(-1.5px); }
@@ -174,7 +242,7 @@
   [dir="rtl"] [style*="border-left: 1px solid rgba(40,40,41,.14)"] { border-left-width: 0 !important; border-right: 1px solid rgba(40,40,41,.14) !important; }
   [dir="rtl"] [style*="border-right: 1px solid rgba(40,40,41,.12)"] { border-right-width: 0 !important; border-left: 1px solid rgba(40,40,41,.12) !important; }
   [dir="rtl"] [style*="background-position: left center"] { background-position: right center !important; }
-  [dir="rtl"] .sec-rule, [dir="rtl"] .ld-bar { transform-origin: right !important; }
+  [dir="rtl"] .sec-rule { transform-origin: right !important; }
   @keyframes slat-enter { from { translate: 0 18px; opacity: 0; clip-path: inset(0 3px); } to { translate: 0 0; opacity: 1; clip-path: inset(0 0); } }
   .svc-ph .slat { position: absolute; top: 0; bottom: 0; overflow: hidden; clip-path: inset(0 0); translate: 0 calc(var(--lift, 0) * -16px); scale: 1 calc(1 + var(--lift, 0) * .05); transition: translate .5s var(--ease-out), scale .5s var(--ease-out), filter .5s var(--ease-out), clip-path .45s var(--ease-out); animation: slat-enter .9s var(--ease-out) backwards; animation-delay: var(--dl, 0s); }
   .svc-ph .slat-in { position: absolute; top: 0; bottom: 0; background-size: cover; background-position: center; }
@@ -235,7 +303,6 @@
   [dir="rtl"] [style*="left: 20px; bottom: 18px"] { left: auto !important; right: 20px !important; }
   [dir="rtl"] [style*="top: 0; left: 0"] { left: auto !important; right: 0 !important; }
   [dir="rtl"] .job-row:hover .job-title { transform: translateX(-10px); }
-  [dir="rtl"] .ld-card:hover .ld-name { transform: translateX(-8px); }
   [dir="rtl"] .tact-bars { left: auto !important; right: calc(100% + 10px); }
   :root { --ease-out: cubic-bezier(.23,1,.32,1); --ease-in-out: cubic-bezier(.77,0,.175,1); --ease-drawer: cubic-bezier(.32,.72,0,1); }
   @keyframes tact-in { from { opacity: 0; transform: translate3d(0,26px,0); } to { opacity: 1; transform: none; } }
@@ -290,8 +357,6 @@
   .wk-tile:hover .wk-go { transform: rotate(45deg); background: #f15d2a; }
   @keyframes wk-in { from { opacity: 0; } to { opacity: 1; } }
   @keyframes wk-up { from { opacity: 0; transform: translate3d(0, 28px, 0) scale(.98); } to { opacity: 1; transform: none; } }
-  .iso-card .iso-bar { transform-origin: 0 50%; transition: transform .5s var(--ease-out); }
-  .iso-card .iso-mark { transition: transform .5s var(--ease-out); }
   [data-parallax] img { scale: 1.06; translate: calc(var(--px, 0) * -12px) calc(var(--py, 0) * -10px); transition: translate 1s var(--ease-out); }
   [data-parallax] .magnet { translate: calc(var(--px, 0) * 16px) calc(var(--py, 0) * 12px); transition: translate .6s var(--ease-out); }
   button:active, a[href]:active { scale: .97; }
@@ -318,11 +383,143 @@
   [dir="rtl"] .btn-x:hover .arw > i + i { transform: none; }
   [dir="rtl"] .svc-row:hover .svc-t { transform: translateX(-6px); }
   [dir="rtl"] .val-card:hover .val-n { transform: translateX(-8px); }
-  [dir="rtl"] .iso-card .iso-bar { transform-origin: 100% 50%; }
   [dir="rtl"] .award-row .award-m { transform-origin: 0 50%; }
   [dir="rtl"] .h-line > span { transform-origin: 100% 100%; }
   [dir="rtl"] .tact-progress { transform-origin: 100% 50%; }
   [dir="rtl"] .nav-item:hover .nav-panel a { animation-name: tact-fade; }
+  .stories-index { background: #282829; color: #fff; padding: clamp(124px, 12vw, 150px) 0 clamp(56px, 7vw, 92px); }
+  .stories-index-intro { max-width: 1320px; margin-inline: auto; padding-inline: 28px; }
+  .stories-logo-nav { margin-top: clamp(24px, 4vw, 58px); position: relative; }
+  .stories-cross { display: grid; gap: 10px; isolation: isolate; padding-inline: 28px; }
+  .stories-ribbon { border-block: 1px solid #77736f; background: #222223; }
+  .stories-ribbon--front { border-color: #e9633e; background: #252526; z-index: 1; }
+  .stories-ribbon-track { display: flex; }
+  .stories-ribbon-group { display: grid; grid-template-columns: repeat(4, minmax(0, 190px)); justify-content: center; width: 100%; flex: none; }
+  .stories-ribbon-repeat { display: none; }
+  .story-logo-link {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: clamp(72px, 8vw, 108px);
+    padding: 10px clamp(9px, 2vw, 26px);
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+  }
+  .story-logo-link img {
+    display: block;
+    max-width: min(100%, 190px);
+    max-height: clamp(37px, 5.6vw, 76px);
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    opacity: .82;
+  }
+  .story-logo-link:hover img, .story-logo-link:focus-visible img { opacity: 1; }
+  .story-logo-link:focus-visible { outline: 2px solid #ff9b7c; outline-offset: -4px; }
+  [data-st] { scroll-margin-top: 80px; }
+  [data-st]:focus { outline: none; }
+  @media (max-width: 580px) {
+    .stories-cross { padding-inline: 20px; }
+    .stories-ribbon-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .stories-cross:not(:has(.story-logo-link:focus-visible)) {
+      display: block;
+      position: relative;
+      --stories-tilt: 5.5deg;
+      height: clamp(140px, 19vw, 285px);
+      padding: 0;
+      overflow: clip;
+      & .stories-ribbon {
+        position: absolute;
+        direction: ltr;
+        inset-inline-start: -28px;
+        inset-inline-end: -28px;
+        top: 50%;
+        overflow: hidden;
+        transform: translateY(-50%) rotate(calc(-1 * var(--stories-tilt)));
+      }
+      & .stories-ribbon--front { transform: translateY(-50%) rotate(var(--stories-tilt)); }
+      & .stories-ribbon-track { width: max-content; animation: tact-mq-r 36s linear infinite -8s; }
+      & .stories-ribbon--front .stories-ribbon-track { animation: tact-mq-l 36s linear infinite; }
+      & .stories-ribbon-group {
+        display: flex;
+        justify-content: space-around;
+        width: max-content;
+        /* Three groups fill each half so the loop stays filled at any width. */
+        min-width: calc((100vw + 56px) / 3);
+      }
+      & .story-logo-link { flex: none; padding-inline: clamp(22px, 3.5vw, 58px); }
+      @media (max-width: 580px) {
+        --stories-tilt: 14deg;
+        height: clamp(148px, calc(26vw + 62px), 215px);
+        & .story-logo-link { min-height: 58px; padding-block: 7px; }
+      }
+    }
+  }
+  @media (hover: hover) {
+    .stories-cross:hover .stories-ribbon-track { animation-play-state: paused !important; }
+  }
+
+  .about-values { background: #282829; color: #fff; padding: clamp(60px, 8vw, 104px) 28px; }
+  .about-values-inner { max-width: 1160px; margin-inline: auto; }
+  .about-values-heading { margin: 0 0 clamp(24px, 4vw, 44px); font-size: clamp(32px, 4.2vw, 58px); line-height: 1.08; font-weight: 600; }
+  .about-values-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(255,255,255,.18); }
+  .about-value {
+    display: grid;
+    grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+    align-items: start;
+    gap: 28px;
+    padding-block: clamp(18px, 2vw, 25px);
+    border-bottom: 1px solid rgba(255,255,255,.18);
+  }
+  .about-value-title { display: flex; align-items: center; gap: 12px; margin: 0; font-size: clamp(18px, 2vw, 24px); line-height: 1.35; font-weight: 600; }
+  .about-value-icon { width: 36px; height: 36px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 8px; background: rgba(241,93,42,.13); color: #f15d2a; }
+  .about-value-icon svg { width: 20px; height: 20px; }
+  .about-value-body { align-self: center; margin: 0; font-size: clamp(15px, 1.45vw, 18px); line-height: 1.75; color: rgba(255,255,255,.82); }
+  @media (max-width: 640px) {
+    .about-values { padding-inline: 24px; }
+    .about-value { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  }
+
+  .footer-accreditations {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,.16);
+  }
+  .footer-accreditations-label { margin: 0; color: #fff; font-size: 13px; font-weight: 600; }
+  .footer-iso-badges { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(4px, 1.2vw, 16px); }
+  .footer-iso-badge {
+    display: grid;
+    place-items: center;
+    --badge-size: clamp(46px, 6vw, 60px);
+    width: var(--badge-size);
+    height: var(--badge-size);
+    border-radius: 6px;
+  }
+  .footer-iso-badge img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: url(#footer-iso-ink);
+  }
+  .footer-iso-badge .iso-seal { clip-path: circle(50%); }
+  .footer-iso-badge .iso-wordmark { clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%, 0 20%, 14% 20%); }
+  .footer-iso-badge:focus-visible { outline: 2px solid #f15d2a; outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) {
+    .footer-iso-badge:hover img { filter: url(#footer-iso-ink) brightness(1.18); }
+  }
+  @media (max-width: 480px) {
+    .footer-accreditations { flex-direction: column; align-items: flex-start; }
+  }
   .cal-ico { perspective: 140px; }
   .cal-ico .cal-leaf { transform-origin: 50% 0; transition: transform .6s cubic-bezier(.3,.7,.2,1), opacity .6s ease; backface-visibility: hidden; }
   .cal-btn .cal-lbl { transition: transform .45s var(--ease-out); }
@@ -345,6 +542,7 @@
 <script src="./tact-ar-legal-v5-7.js"></script>
 <script src="./image-slot-v5-7.js"></script>
 <script src="tact-logo-anim-v5-7.js"></script>
+<script src="./tact-ar-wordmark-v5-7.js"></script>
 </helmet>
 
 
@@ -506,7 +704,7 @@
             <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,40,41,.12) 0%, rgba(40,40,41,.4) 45%, rgba(40,40,41,.88) 100%); pointer-events: none;"></div>
             <div data-swap="" style="--sd: 2; position: relative; z-index: 2; padding: clamp(20px, 2.4vw, 30px); display: flex; flex-wrap: wrap; gap: 8px;">
               <sc-for list="{{ activeService.items }}" as="it" hint-placeholder-count="3">
-                <span style="background: rgba(255,255,255,.15); backdrop--webkit-backdrop-border: 1px solid rgba(255,255,255,.24); border-radius: 99px; padding: 7px 14px; font-size: 13px; font-weight: 500; color: #ffffff; letter-spacing: -.01em; display: inline-flex; align-items: center; gap: 6px;">
+                <span style="background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.24); border-radius: 99px; padding: 7px 14px; font-size: 13px; font-weight: 500; color: #ffffff; letter-spacing: -.01em; display: inline-flex; align-items: center; gap: 6px;">
                   <span style="width: 6px; height: 6px; border-radius: 50%; background: #f15d2a; display: inline-block;"></span>
                   <span>{{ it }}</span>
                 </span>
@@ -755,36 +953,6 @@
       </div>
     </section>
 
-    <section style="max-width: 1320px; margin: 0 auto; padding: 60px 28px 110px;">
-      <div style="border: 1px solid rgba(40,40,41,.18); background: #fff;">
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 32px; align-items: end; padding: 34px 30px 28px; border-bottom: 1px solid rgba(40,40,41,.14);">
-          <div>
-            <sc-if value="{{ t.accredHead }}">
-              <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0 0 16px;">{{ t.accredKicker }}</p>
-              <h2 data-reveal="" style="font-size: clamp(26px, 3.2vw, 42px); line-height: 1.06; letter-spacing: -.035em; font-weight: 600; margin: 0; max-width: 22ch;">{{ t.accredHead }}</h2>
-            </sc-if>
-            <sc-if value="{{ !t.accredHead }}">
-              <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ t.accredKicker }}</p>
-            </sc-if>
-          </div>
-          <sc-if value="{{ t.accredIntro }}">
-            <p style="margin: 0; font-size: 15px; line-height: 1.7; color: rgba(40,40,41,.7); max-width: 44ch;">{{ t.accredIntro }}</p>
-          </sc-if>
-        </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 252px), 1fr));">
-          <sc-for list="{{ isoRows }}" as="iso" hint-placeholder-count="5">
-            <div class="iso-card" data-reveal="" style="padding: 28px 24px 32px; border-inline-end: 1px solid rgba(40,40,41,.12); transition: background .3s, transform .3s;" style-hover="background: rgba(241,93,42,.08); transform: translateY(-4px);">
-              <div class="iso-bar" style="width: 30px; height: 3px; background: #f15d2a; margin-bottom: 20px;"></div>
-              <a href="{{ iso.pdf }}" target="_blank" rel="noopener" aria-label="{{ iso.code }} certificate" style="display: block; margin-bottom: 20px; aspect-ratio: 1 / 1.414; overflow: hidden; border-radius: 6px; border: 1px solid rgba(40,40,41,.14); background: #fff; box-shadow: 0 14px 30px -18px rgba(40,40,41,.45); transition: transform .35s cubic-bezier(.23,1,.32,1), box-shadow .35s;" style-hover="transform: translateY(-4px) rotate(-1deg); box-shadow: 0 22px 40px -18px rgba(40,40,41,.55);"><img src="{{ iso.thumb }}" alt="{{ iso.code }} certificate" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block;"></a>
-              <div style="font-size: 15px; font-weight: 600; letter-spacing: -.01em;">{{ iso.code }}</div>
-              <div style="margin-top: 10px; font-size: clamp(10px, 1.05vw, 11.5px); line-height: 1.5; letter-spacing: -.012em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(40,40,41,.65);">{{ iso.name }}</div>
-              <a href="{{ iso.pdf }}" target="_blank" rel="noopener" style="margin-top: 16px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(40,40,41,.24); border-radius: 99px; padding: 8px 14px; font-size: 12px; font-weight: 600; color: #282829; transition: border-color .25s, color .25s, background .25s, gap .25s;" style-hover="border-color: #f15d2a; color: #f15d2a; background: rgba(241,93,42,.06); gap: 12px;">{{ t.viewCert }} <span class="arw-d" style="font-size: 13px; line-height: 1;">↗</span></a>
-            </div>
-          </sc-for>
-        </div>
-      </div>
-    </section>
-
   </main>
   </sc-if>
 
@@ -793,7 +961,7 @@
   <main>
     <section data-sv-hero="" data-screen-label="Services hero" style="position: relative; overflow: hidden; background: #282829; color: #ffffff; padding: 150px 0 0;">
       <div style="position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255,255,255,.045) 0 1px, transparent 1px 14px);"></div>
-      <div style="position: relative; max-width: 1320px; margin: 0 auto; padding: 0 28px; display: flex; flex-direction: column; gap: clamp(36px, 5vh, 56px);">
+      <div style="position: relative; max-width: 1320px; margin: 0 auto; padding: 0 28px;">
         <div style="display: flex; flex-direction: column; gap: 24px;">
           <div style="display: flex; align-items: center; gap: 14px;">
             <span style="width: 52px; height: 3px; background: #f15d2a; display: block;"></span>
@@ -805,16 +973,8 @@
             </p>
           </div>
         </div>
-        <nav aria-label="{{ tx.k2 }}" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px;">
-          <sc-for list="{{ svNav }}" as="n" hint-placeholder-count="5">
-            <a href="#/services" onClick="{{ n.go }}" style="position: relative; min-height: 150px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 18px; padding: 36px 24px; border-radius: 18px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.03); color: #ffffff; transition: background .35s ease, border-color .35s ease, transform .45s cubic-bezier(.23,1,.32,1);" style-hover="background: #f15d2a; border-color: #f15d2a; color: #fff; transform: translateY(-6px);">
-              <span aria-hidden="true" style="position: absolute; top: 18px; inset-inline-end: 20px; font-size: 16px;">↓</span>
-              <span style="font-size: clamp(18px, 1.5vw, 21px); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; text-wrap: balance;">{{ n.title }}</span>
-            </a>
-          </sc-for>
-        </nav>
       </div>
-      <div aria-hidden="true" data-ar-mq="" style="position: relative; margin-top: clamp(64px, 10vh, 110px); padding-bottom: 28px; display: flex; flex-direction: column; gap: 4px; overflow: hidden; white-space: nowrap; font-size: clamp(56px, 9vw, 150px); font-weight: 600; letter-spacing: -.05em; line-height: 1.06;">
+      <div aria-hidden="true" data-ar-mq="" style="position: relative; margin-top: clamp(28px, 5vh, 58px); padding-bottom: 28px; display: flex; flex-direction: column; gap: 4px; overflow: hidden; white-space: nowrap; font-size: clamp(56px, 9vw, 150px); font-weight: 600; letter-spacing: -.05em; line-height: 1.06;">
         <div data-mq="1" style="will-change: transform;">{{ svMarquee }}</div>
         <div data-mq="-1" style="will-change: transform; color: #f15d2a;">{{ svMarquee }}</div>
       </div>
@@ -1021,9 +1181,9 @@
           </div>
           <sc-if value="{{ r.hasTrack }}" hint-placeholder-val="{{ true }}">
           <div style="position: relative; overflow: hidden; height: {{ r.trackH }};">
-            <div data-orb="" style="position: absolute; top: 0; bottom: 0; left: 0; direction: ltr; display: flex; align-items: center; gap: 36px; padding-right: 36px; width: max-content; animation: {{ r.anim }}; animation-play-state: {{ r.play }}; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);">
+            <div data-orb="" style="position: absolute; top: 0; bottom: 0; left: 0; direction: ltr; display: flex; align-items: center; gap: {{ r.gap }}; padding-right: {{ r.gap }}; width: max-content; animation: {{ r.anim }}; animation-play-state: {{ r.play }}; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);">
               <sc-for list="{{ r.loop }}" as="c" hint-placeholder-count="6">
-                <div style="flex: 0 0 auto; background: transparent; border: none; box-shadow: none; height: 54px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">
+                <div style="flex: 0 0 auto; background: transparent; border: none; box-shadow: none; height: {{ r.itemH }}; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">
                   <div role="img" aria-label="{{ c.name }}" style="width: {{ c.w }}px; height: {{ c.h }}px; background: {{ c.bg }}; filter: {{ c.f }}; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; white-space: nowrap; color: #282829;">{{ c.txt }}</div>
                 </div>
               </sc-for>
@@ -1039,15 +1199,11 @@
   <!-- ============================ WORK ============================ -->
   <sc-if value="{{ isWork }}" hint-placeholder-val="{{ false }}">
   <main>
-    <section data-screen-label="Work hero" style="position: relative; overflow: hidden; background: #282829; color: #ffffff; padding: 150px 28px 72px;">
+    <section data-screen-label="Work hero" style="position: relative; overflow: hidden; background: #282829; color: #ffffff; padding: clamp(104px, 14vh, 128px) 28px clamp(24px, 3.5vh, 36px);">
       <div style="position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255,255,255,.045) 0 1px, transparent 1px 14px);"></div>
-      <div style="position: relative; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px;">
-        <div style="display: flex; align-items: center; gap: 14px;">
-          <span style="width: 52px; height: 3px; background: #f15d2a; display: block;"></span>
-          <p style="margin: 0; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #f15d2a;">{{ tx.k26 }}</p>
-        </div>
-        <h1 style="margin: 0; font-size: clamp(38px, 5.6vw, 88px); line-height: 1.06; letter-spacing: -.045em; font-weight: 600; max-width: 15ch; text-wrap: balance;">{{ tx.k27 }}</h1>
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid rgba(255,255,255,.18); padding-top: 22px;">
+      <div style="position: relative; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(14px, 2.2vh, 22px);">
+        <h1 style="margin: 0; font-size: clamp(36px, min(5vw, 8.5vh), 76px); line-height: 1.06; letter-spacing: -.045em; font-weight: 600; max-width: 15ch; text-wrap: balance;">{{ tx.k27 }}</h1>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid rgba(255,255,255,.18); padding-top: 18px;">
           <div role="group" aria-label="{{ tx.k83 }}" style="display: flex; flex-wrap: wrap; gap: 8px;">
             <sc-for list="{{ wkFilters }}" as="f" hint-placeholder-count="3">
               <button type="button" onClick="{{ f.go }}" aria-pressed="{{ f.on }}" style="min-height: 40px; padding: 0 16px; border-radius: 99px; border: 1px solid {{ f.bd }}; background: {{ f.bg }}; color: {{ f.fg }}; font: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: background .25s ease, color .25s ease, border-color .25s ease;">{{ f.label }}<span style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; opacity: .7;">{{ f.count }}</span></button>
@@ -1066,8 +1222,8 @@
         </div>
       </div>
     </section>
-    <section data-screen-label="Work gallery" style="background: #282829; padding: 0 28px 110px;">
-      <div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(300px, 34vw, 500px); gap: 14px;">
+    <section data-screen-label="Work gallery" data-reveal-early="" style="background: #282829; padding: 0 28px 110px;">
+      <div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(280px, min(34vw, calc(100svh - 430px)), 500px); gap: 14px;">
         <sc-for list="{{ wkTiles }}" as="c" hint-placeholder-count="6">
           <button type="button" class="wk-tile" onClick="{{ c.open }}" aria-label="Open {{ c.name }}" style="grid-column: span {{ c.span }}; position: relative; overflow: hidden; border: 0; padding: 0; border-radius: 22px; background: #1d1d1e; color: #ffffff; font: inherit; text-align: start; cursor: pointer;">
             <span class="wk-img" style="position: absolute; inset: 0; display: block; background-image: url({{ c.img }}); background-size: cover; background-position: center;"></span>
@@ -1087,14 +1243,13 @@
       </sc-if>
     </section>
     <sc-if value="{{ wkIsOpen }}" hint-placeholder-val="{{ false }}">
-    <div role="dialog" aria-modal="true" aria-label="{{ wkCur.name }}" style="position: fixed; inset: 0; z-index: 200; background: rgba(20,20,21,.86); backdrop--webkit-backdrop-display: flex; align-items: center; justify-content: center; padding: clamp(12px, 3vw, 36px); animation: wk-in .35s ease both;" onClick="{{ wkBackdrop }}">
+    <div role="dialog" aria-modal="true" aria-label="{{ wkCur.name }}" style="position: fixed; inset: 0; z-index: 200; background: rgba(20,20,21,.86); display: flex; align-items: center; justify-content: center; padding: clamp(12px, 3vw, 36px); animation: wk-in .35s ease both;" onClick="{{ wkBackdrop }}">
       <div data-wk-panel="" style="position: relative; width: min(1240px, 100%); max-height: 100%; overflow: auto; border-radius: 26px; background: #ffffff; color: #282829; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); animation: wk-up .55s cubic-bezier(.23,1,.32,1) both;">
         <div style="position: relative; min-height: 320px; background-image: url({{ wkCur.img }}); background-size: cover; background-position: center;">
           <span style="position: absolute; inset-inline-start: 18px; bottom: 18px; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .12em; color: #ffffff; background: rgba(40,40,41,.7); padding: 6px 10px; border-radius: 99px;">{{ wkCur.shotLabel }}</span>
         </div>
         <div style="padding: clamp(24px, 3.4vw, 48px); display: flex; flex-direction: column; gap: 20px; min-width: 0;">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;">
-            <span style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; color: #f15d2a;">{{ wkCur.num }} / {{ wkTotal }}</span>
+          <div style="display: flex; justify-content: flex-end; align-items: center; gap: 12px;">
             <button type="button" aria-label="{{ tx.k84 }}" onClick="{{ wkClose }}" style="width: 44px; height: 44px; border-radius: 99px; border: 1px solid rgba(40,40,41,.2); background: transparent; color: #282829; font: inherit; font-size: 18px; cursor: pointer; transition: background .25s ease, color .25s ease, border-color .25s ease;" style-hover="background: #282829; color: #ffffff; border-color: #282829;">✕</button>
           </div>
           <div data-wk-sw="" style="display: flex; flex-direction: column; gap: 18px;">
@@ -1146,30 +1301,22 @@
         </sc-for>
       </div>
     </section>
-    <section data-ab-vals="" style="position: relative; background: #282829; color: #ffffff; padding: clamp(72px, 10vh, 110px) 28px;">
-      <div style="max-width: 1320px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 32px;">
-        <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;">
-          <h2 style="margin: 0; font-size: clamp(32px, 4.2vw, 58px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600;">{{ tx.k41 }}</h2>
-        </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px;">
+    <section class="about-values" data-ab-vals="" aria-labelledby="about-values-heading">
+      <div class="about-values-inner">
+        <h2 class="about-values-heading" id="about-values-heading">{{ tx.k41 }}</h2>
+        <ul class="about-values-list" role="list">
           <sc-for list="{{ abVals }}" as="v" hint-placeholder-count="5">
-            <button type="button" onClick="{{ v.go }}" aria-pressed="{{ v.exp }}" style="border-radius: 16px; border: 1px solid {{ v.bd }}; background: {{ v.bg }}; color: {{ v.fg }}; text-align: start; padding: 18px 20px; display: flex; align-items: center; gap: 12px; cursor: pointer; font: inherit; transition: background .25s ease, border-color .25s ease, transform .25s ease;" style-hover="border-color: #f15d2a; transform: translateY(-2px);">
-              <span style="width: 34px; height: 34px; flex: 0 0 auto; border-radius: 10px; background: {{ v.iconBg }}; color: {{ v.iconFg }}; display: flex; align-items: center; justify-content: center;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px;"><path d="{{ v.iconD }}"></path><sc-if value="{{ v.iconD2 }}"><path d="{{ v.iconD2 }}"></path></sc-if></svg>
-              </span>
-              <span style="font-size: 16px; font-weight: 600; letter-spacing: -.015em;">{{ v.title }}</span>
-            </button>
+            <li class="about-value">
+              <h3 class="about-value-title">
+                <span class="about-value-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ v.iconD }}"></path><sc-if value="{{ v.iconD2 }}"><path d="{{ v.iconD2 }}"></path></sc-if></svg>
+                </span>
+                <span>{{ v.title }}</span>
+              </h3>
+              <p class="about-value-body">{{ v.body }}</p>
+            </li>
           </sc-for>
-        </div>
-        <div data-swap-group="abval" style="border-radius: 22px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; gap: 16px;">
-          <div data-swap="" style="--sd: 0; display: flex; align-items: center; gap: 14px;">
-            <span style="width: 44px; height: 44px; border-radius: 12px; background: #f15d2a; color: #ffffff; display: flex; align-items: center; justify-content: center;">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="width: 22px; height: 22px;"><path d="{{ abValCur.iconD }}"></path><sc-if value="{{ abValCur.iconD2 }}"><path d="{{ abValCur.iconD2 }}"></path></sc-if></svg>
-            </span>
-            <h3 style="margin: 0; font-size: clamp(26px, 3vw, 40px); line-height: 1.15; letter-spacing: -.03em; font-weight: 600; color: #ffffff;">{{ abValCur.title }}</h3>
-          </div>
-          <p data-swap="" style="--sd: 1; margin: 0; max-width: 62ch; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.75; color: rgba(255,255,255,.82);">{{ abValCur.body }}</p>
-        </div>
+        </ul>
       </div>
     </section>
     <section id="about-history" data-a="" data-screen-label="History timeline" style="position: relative; overflow: hidden; background: #ffffff; color: #282829; padding: 100px 0 90px;">
@@ -1228,9 +1375,8 @@
   <!-- ============================ SUCCESS STORIES ============================ -->
   <sc-if value="{{ isStories }}" hint-placeholder-val="{{ false }}">
   <main>
-    <section data-screen-label="Stories index" style="position: relative; overflow: hidden; background: #282829; color: #ffffff; padding: 150px 28px 100px;">
-      <div style="position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255,255,255,.045) 0 1px, transparent 1px 14px);"></div>
-      <div style="position: relative; max-width: 1320px; margin: 0 auto;">
+    <section class="stories-index" data-screen-label="Stories index">
+      <div class="stories-index-intro">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 28px 72px; align-items: end;">
           <div>
             <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0 0 24px;">{{ tx.k42 }}</p>
@@ -1240,34 +1386,36 @@
             <sc-for list="{{ storiesIntroTokens }}" as="tk" hint-placeholder-count="6"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: 1.05em; width: auto; vertical-align: -.2em; margin-inline: .18em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for>
           </p>
         </div>
-        <nav aria-label="{{ tx.k85 }}" style="margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 16px;">
-          <sc-for list="{{ stories }}" as="st" hint-placeholder-count="8">
-            <a href="#/stories" onClick="{{ st.go }}" style="display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 24px; border-radius: 20px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); color: #ffffff; text-align: start; transition: transform .35s cubic-bezier(.23,1,.32,1), border-color .3s ease, background .3s ease;" style-hover="transform: translateY(-4px); border-color: #f15d2a; background: rgba(255,255,255,.07);">
-              <span style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-                <sc-if value="{{ st.logo }}">
-                  <span style="display: inline-flex; align-items: center; justify-content: center; background: #ffffff; border-radius: 12px; padding: 8px 14px; min-height: 52px; min-width: 108px;">
-                    <img src="{{ st.logo }}" alt="{{ st.client }}" style="width: {{ st.pw }}px; height: {{ st.ph }}px; max-width: 100%; object-fit: contain; display: block;" loading="lazy" />
-                  </span>
-                </sc-if>
-                <span style="width: 36px; height: 36px; border-radius: 99px; border: 1px solid rgba(255,255,255,.22); display: inline-flex; align-items: center; justify-content: center; color: #f15d2a; font-size: 16px; flex-shrink: 0;">{{ arrow }}</span>
-              </span>
-              <span style="display: flex; flex-direction: column; gap: 8px; min-width: 0;">
-                <span style="font-size: clamp(20px, 2vw, 24px); font-weight: 600; letter-spacing: normal; line-height: 1.3; color: #ffffff;">{{ st.client }}</span>
-                <span style="font-size: 14px; line-height: 1.65; color: rgba(255,255,255,.72);">{{ st.title }}</span>
-              </span>
-            </a>
-          </sc-for>
-        </nav>
       </div>
+      <nav class="stories-logo-nav" aria-label="{{ tx.k85 }}">
+        <div class="stories-cross" id="stories-logo-ribbons">
+          <sc-for list="{{ storyRibbons }}" as="ribbon" hint-placeholder-count="2">
+            <div class="stories-ribbon {{ ribbon.className }}">
+              <div class="stories-ribbon-track" dir="ltr">
+                <sc-for list="{{ ribbon.groups }}" as="group" hint-placeholder-count="6">
+                  <div class="stories-ribbon-group {{ group.className }}" aria-hidden="{{ group.hidden }}">
+                    <sc-for list="{{ group.items }}" as="st" hint-placeholder-count="4">
+                      <button class="story-logo-link" type="button" tabindex="{{ group.tab }}" onClick="{{ st.go }}" aria-label="{{ st.client }}" title="{{ st.client }}">
+                        <sc-if value="{{ st.logo }}">
+                          <img src="{{ st.logo }}" alt="" width="{{ st.pw }}" height="{{ st.ph }}">
+                        </sc-if>
+                        <sc-if value="{{ !st.logo }}"><span>{{ st.client }}</span></sc-if>
+                      </button>
+                    </sc-for>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </nav>
     </section>
     <sc-for list="{{ stories }}" as="st" hint-placeholder-count="2">
-      <section data-st="" data-screen-label="Story {{ st.client }}" style="position: relative; background: #ffffff; color: #282829; padding: clamp(72px, 11vh, 120px) 28px; border-bottom: 1px solid rgba(40,40,41,.1);">
+      <section data-st="" tabindex="-1" aria-label="{{ st.client }}" data-screen-label="Story {{ st.client }}" style="position: relative; background: #ffffff; color: #282829; padding: clamp(72px, 11vh, 120px) 28px; border-bottom: 1px solid rgba(40,40,41,.1);">
         <div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 40px 72px; align-items: start;">
           <div style="position: sticky; top: 108px; background: #f8f9fb; border: 1px solid rgba(40,40,41,.08); border-radius: 22px; padding: clamp(28px, 3.2vw, 42px); display: flex; flex-direction: column; gap: 18px;">
             <sc-if value="{{ st.logo }}">
-              <div style="display: inline-flex; align-items: center; align-self: flex-start; background: #ffffff; border: 1px solid rgba(40,40,41,.08); border-radius: 14px; padding: 10px 18px; min-height: 62px; margin-bottom: 6px;">
-                <img src="{{ st.logo }}" alt="{{ st.client }}" style="width: {{ st.lw }}px; height: {{ st.lh }}px; max-width: 100%; object-fit: contain; display: block;" loading="lazy" />
-              </div>
+              <img src="{{ st.logo }}" alt="" width="{{ st.lw }}" height="{{ st.lh }}" style="max-width: 100%; height: auto; object-fit: contain; display: block; align-self: flex-start;" loading="lazy">
             </sc-if>
             <p style="margin: 0; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; line-height: 1.6; color: rgba(40,40,41,.68);">{{ st.client }}</p>
             <div>
@@ -1315,7 +1463,7 @@
         </div>
       </div>
     </section>
-    <div style="position: fixed; left: 50%; bottom: 22px; z-index: 40; transform: translate(-50%, {{ storyBarY }}); opacity: {{ storyBarOp }}; pointer-events: {{ storyBarPe }}; display: flex; align-items: center; gap: 6px; background: rgba(40,40,41,.94); backdrop--webkit-backdrop-color: #ffffff; border-radius: 99px; padding: 6px; box-shadow: 0 18px 40px -16px rgba(40,40,41,.55); transition: transform .5s cubic-bezier(.23,1,.32,1), opacity .4s ease; max-width: calc(100vw - 32px);">
+    <div style="position: fixed; left: 50%; bottom: 22px; z-index: 40; transform: translate(-50%, {{ storyBarY }}); opacity: {{ storyBarOp }}; pointer-events: {{ storyBarPe }}; display: flex; align-items: center; gap: 6px; background: rgba(40,40,41,.94); color: #ffffff; border-radius: 99px; padding: 6px; box-shadow: 0 18px 40px -16px rgba(40,40,41,.55); transition: transform .5s cubic-bezier(.23,1,.32,1), opacity .4s ease; max-width: calc(100vw - 32px);">
       <button type="button" aria-label="{{ tx.k86 }}" onClick="{{ storyPrev }}" style="flex: 0 0 auto; width: 44px; height: 44px; border-radius: 99px; border: 0; background: rgba(255,255,255,.08); color: #ffffff; font: inherit; font-size: 16px; cursor: pointer; transition: background .25s ease;" style-hover="background: #f15d2a;">{{ storyPrevGlyph }}</button>
       <div style="display: flex; flex-direction: column; gap: 7px; padding: 0 14px; min-width: 0;">
         <div style="display: flex; gap: 10px; align-items: baseline; min-width: 0;"><span style="font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46vw;">{{ storyCur.client }}</span></div>
@@ -1328,74 +1476,34 @@
 
   <!-- ============================ LEADERSHIP ============================ -->
   <sc-if value="{{ isLeadership }}" hint-placeholder-val="{{ false }}">
-  <main>
-    <section style="position: relative; overflow: hidden; background: #282829; color: #ffffff; padding: 140px 28px 80px;">
-      <div style="position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255,255,255,.045) 0 1px, transparent 1px 14px);"></div>
-      <div style="position: relative; max-width: 1320px; margin: 0 auto;">
-        <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #4cc0af; margin: 0 0 20px;">{{ tx.k46 }}</p>
-        <h1 data-reveal="" style="font-size: clamp(36px, 5.5vw, 80px); line-height: 1.06; letter-spacing: -.045em; font-weight: 600; margin: 0 0 20px; max-width: 15ch;"><sc-for list="{{ k47Tokens }}" as="tk" hint-placeholder-count="3"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: .82em; width: auto; vertical-align: -.14em; margin-inline: .14em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for></h1>
-        <p style="margin: 0; font-size: 16.5px; line-height: 1.7; color: rgba(255,255,255,.75); max-width: 58ch;">{{ tx.k48 }}</p>
-      </div>
-    </section>
-
-    <section style="max-width: 1320px; margin: 0 auto; padding: 72px 28px 110px; display: flex; flex-direction: column; gap: 42px;">
-      <!-- Asymmetric Founder Spotlight -->
-      <article class="ld-card" style="background: #ffffff; border: 1px solid rgba(40,40,41,.1); border-radius: 26px; overflow: hidden; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); box-shadow: 0 14px 40px rgba(40,40,41,.05);">
-        <div class="ld-portrait" style="position: relative; min-height: clamp(320px, 38vw, 440px); width: 100%; overflow: hidden; background: #f4f5f7;">
-          <i style="background-image: {{ founderLeader.imgUrl }};"></i>
-          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(40,40,41,.18) 100%); pointer-events: none;"></div>
-        </div>
-        <div style="padding: clamp(28px, 4.5vw, 56px); display: flex; flex-direction: column; justify-content: center; gap: 16px;">
-          <span style="width: fit-content; padding: 6px 14px; border-radius: 99px; background: rgba(241,93,42,.12); color: #f15d2a; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;">{{ founderLeader.role }}</span>
-          <h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.15; letter-spacing: -.03em; font-weight: 600; color: #282829;">{{ founderLeader.nameShown }}</h2>
-          <p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: rgba(40,40,41,.7); max-width: 46ch;">{{ tx.k48 }}</p>
-          <div style="margin-top: 8px;">
-            <a href="{{ founderLeader.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="{{ founderLeader.nameShown }} LinkedIn" style="display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; border-radius: 99px; border: 1px solid rgba(40,40,41,.18); color: #282829; font-size: 13.5px; font-weight: 600; text-decoration: none; transition: border-color .25s ease, background .25s ease, color .25s ease;" style-hover="border-color: #0a66c2; background: #0a66c2; color: #ffffff;">
-              <svg viewBox="0 0 24 24" fill="currentColor" style="width: 16px; height: 16px;" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
-              <span>LinkedIn</span>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Executive Directors Grid -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 26px;">
-        <sc-for list="{{ execLeaders }}" as="l" hint-placeholder-count="5">
-          <article class="ld-card" style="position: relative; background: #ffffff; border: 1px solid rgba(40,40,41,.1); border-radius: 22px; overflow: hidden; box-shadow: 0 8px 28px rgba(40,40,41,.04); display: flex; flex-direction: column; transition: transform .35s cubic-bezier(.2,.75,.2,1), box-shadow .35s ease, border-color .35s ease;" style-hover="transform: translateY(-6px); box-shadow: 0 22px 44px rgba(40,40,41,.1); border-color: #f15d2a;">
-            <div class="ld-portrait" style="position: relative; aspect-ratio: 4 / 4.6; width: 100%; overflow: hidden; background: #f4f5f7; display: flex; align-items: center; justify-content: center;">
-              <i style="background-image: {{ l.imgUrl }};"></i>
-              <div style="display: {{ l.iconDisplay }}; align-items: center; justify-content: center; width: 100%; height: 100%; background: #1f1f21;">
-                <span style="width: 112px; height: 112px; border-radius: 50%; border: 2px solid #f15d2a; background: rgba(241,93,42,.12); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 700; letter-spacing: .04em;">{{ l.monogram }}</span>
-              </div>
-              <div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 62%, rgba(40,40,41,.2) 100%); pointer-events: none;"></div>
+  <main class="leadership-page">
+    <div class="leadership-inner">
+      <h1 class="leadership-title"><sc-for list="{{ k47Tokens }}" as="tk" hint-placeholder-count="3"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: .82em; width: auto; vertical-align: -.14em; margin-inline: .14em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for></h1>
+      <div class="leadership-grid">
+        <sc-for list="{{ leaderProfiles }}" as="l" hint-placeholder-count="6">
+          <article class="ld-profile {{ l.layout }}">
+            <div class="ld-portrait">
+              <sc-if value="{{ l.img }}"><img src="{{ l.img }}" alt="" loading="{{ l.loading }}" decoding="async"></sc-if>
+              <sc-if value="{{ !l.img }}"><span class="ld-monogram" aria-hidden="true">{{ l.monogram }}</span></sc-if>
             </div>
-            <div style="padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1;">
-              <span class="ld-bar" style="width: 34px; height: 3px; background: #f15d2a; display: block; margin-bottom: 4px;"></span>
-              <h3 class="ld-name" style="font-size: 21px; line-height: 1.25; letter-spacing: -.025em; font-weight: 600; margin: 0; color: #282829;">{{ l.nameShown }}</h3>
-              <p style="margin: 0 0 12px; font-size: 14px; line-height: 1.55; color: rgba(40,40,41,.68);">{{ l.role }}</p>
-              <div style="margin-top: auto;">
-                <a href="{{ l.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="{{ l.nameShown }} LinkedIn" style="display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 99px; border: 1px solid rgba(40,40,41,.15); color: #282829; font-size: 12.5px; font-weight: 600; text-decoration: none; transition: border-color .25s ease, background .25s ease, color .25s ease;" style-hover="border-color: #0a66c2; background: #0a66c2; color: #ffffff;">
-                  <svg viewBox="0 0 24 24" fill="currentColor" style="width: 14px; height: 14px;" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
-                  <span>LinkedIn</span>
-                </a>
-              </div>
+            <div class="ld-profile-info">
+              <h2 class="ld-profile-name">{{ l.name }}</h2>
+              <p class="ld-profile-role">{{ l.role }}</p>
+              <a class="ld-profile-link" href="{{ l.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="{{ l.name }} LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
+                <span>LinkedIn</span>
+              </a>
             </div>
           </article>
         </sc-for>
       </div>
-
-      <!-- Bottom CTA to Success Stories -->
-      <div style="margin-top: 16px; border-radius: 22px; background: #282829; color: #ffffff; padding: clamp(28px, 4vw, 44px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;">
-        <div style="display: flex; flex-direction: column; gap: 8px;">
-          <p style="margin: 0; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #f15d2a;">{{ tx.k42 }}</p>
-          <h3 style="margin: 0; font-size: clamp(22px, 2.5vw, 32px); line-height: 1.2; font-weight: 600;">{{ tx.k43 }}</h3>
-        </div>
-        <a href="#/stories" onClick="{{ goStories }}" style="display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: 99px; background: #f15d2a; color: #ffffff; font-size: 14.5px; font-weight: 600; text-decoration: none; transition: background .25s ease, transform .25s ease;" style-hover="background: #ffffff; color: #282829; transform: translateY(-2px);">
-          <span>{{ exploreStoriesLabel }}</span>
-          <span>{{ arrow }}</span>
+      <div class="leadership-stories">
+        <h2>{{ tx.k43 }}</h2>
+        <a class="leadership-stories-link" href="#/stories" onClick="{{ goStories }}">
+          <span>{{ exploreStoriesLabel }}</span><span aria-hidden="true">{{ arrow }}</span>
         </a>
       </div>
-    </section>
+    </div>
   </main>
   </sc-if>
 
@@ -1675,6 +1783,16 @@
         <iframe title="{{ t.viewMaps }}" src="https://www.google.com/maps?q=Tact+Digital+Communications+Riyadh&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(1) contrast(1.05); pointer-events: none;"></iframe>
         <span style="position: absolute; inset-inline-start: 24px; top: 50%; transform: translateY(-50%); background: #f15d2a; color: #fff; font-size: 13px; font-weight: 600; padding: 10px 16px; border-radius: 99px;">{{ t.studio }} · {{ t.riyadh }}, {{ t.ksa }}</span>
       </a>
+      <div class="footer-accreditations" role="group" aria-labelledby="footer-accreditations-label">
+        <p class="footer-accreditations-label" id="footer-accreditations-label">{{ t.accredited }}</p>
+        <div class="footer-iso-badges">
+          <sc-for list="{{ isoBadges }}" as="iso" hint-placeholder-count="5">
+            <a class="footer-iso-badge" href="{{ iso.pdf }}" target="_blank" rel="noopener" title="{{ iso.code }}">
+              <img class="{{ iso.shape }}" src="assets/iso/{{ iso.file }}" alt="{{ iso.code }}" width="60" height="60" loading="lazy">
+            </a>
+          </sc-for>
+        </div>
+      </div>
       <div style="padding: 0 0 26px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 24px; font-size: 12.5px;">
         <div style="display: flex; flex-direction: column; gap: 7px;">
           <p style="margin: 0; font-size: 12.5px; color: rgba(255,255,255,.7);"><sc-for list="{{ copyrightTokens }}" as="tk" hint-placeholder-count="3"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: 1.05em; width: auto; vertical-align: -.2em; margin-inline: .16em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for></p>
@@ -1695,6 +1813,18 @@
         </div>
       </div>
     </div>
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute;">
+      <defs>
+        <!-- Use source luminance as the opacity of a single light ink color. -->
+        <filter id="footer-iso-ink" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="0 0 0 0 .94
+                                              0 0 0 0 .93
+                                              0 0 0 0 .91
+                                              -.56 -.55 -.49 0 1.5"></feColorMatrix>
+          <feComposite in2="SourceAlpha" operator="in"></feComposite>
+        </filter>
+      </defs>
+    </svg>
   </footer>
 </div>
 </x-dc>
@@ -1879,9 +2009,9 @@ const HIRING = [
 ];
 
 const SECTORS_EN = [
-  { name: "Public Sector", body: "We provide communication strategies that strengthen the presence of government entities, and highlight their national initiatives and projects with clarity and credibility.", clients: ["Ministry of Culture", "Ministry of Health", "Health Holding", "Ministry of Finance", "Ministry of Investment", "Ministry of Tourism", "Ministry of Hajj and Umrah", "Ministry of Transport and Logistic Services", "Local Content and Government Procurement Authority", "General Authority for Awqaf", "Saudi Ports Authority - Mawani", "Zakat, Tax and Customs Authority"] },
-  { name: "Culture", body: "We help cultural institutions build their public presence, bring their initiatives into view, and keep audiences engaged over time.", clients: ["Ministry of Culture", "Literature, Publishing & Translation Commission", "Heritage Commission", "The Royal Institute of Traditional Arts", "Theater and Performing Arts Commission", "Architecture & Design Commission", "Film Commission", "Museums Commission"] },
-  { name: "Sports", body: "We help sports organizations grow their digital presence and give fans more ways to connect with the clubs and sports they follow.", clients: ["Saudi Sports for All Federation", "Saudi Esports Federation", "Saudi Games", "Al-Qadsiah Club", "Diriyah Club"] },
+  { name: "Public Sector", body: "We provide communication strategies that strengthen the presence of government entities, and highlight their national initiatives and projects with clarity and credibility.", clients: ["Ministry of Health", "Health Holding", "Ministry of Finance", "Ministry of Investment", "Ministry of Tourism", "Ministry of Hajj and Umrah", "Ministry of Transport and Logistic Services", "Local Content and Government Procurement Authority", "General Authority for Awqaf", "Saudi Ports Authority (Mawani)", "Zakat, Tax and Customs Authority", "Saudi Data and AI Authority (SDAIA)", "Saudi Post (SPL)", "SABIC", "Tourism Development Fund", "Tuwaiq Academy", "Riyadh Parking", "Federation of Saudi Chambers", "King Salman Global Academy for Arabic Language"] },
+  { name: "Culture", body: "We help cultural institutions build their public presence, bring their initiatives into view, and keep audiences engaged over time.", clients: ["Ministry of Culture", "The Royal Institute of Traditional Arts", "Theater and Performing Arts Commission", "Literature, Publishing & Translation Commission", "Heritage Commission", "Architecture & Design Commission", "Film Commission", "Museums Commission", "Cultural Talents Tournament", "Founding Day 2024", "Ramadan Season", "The Year of Saudi Coffee 2022", "The Year of Arabic Poetry 2023", "The Year of the Camel 2024"] },
+  { name: "Sports", body: "We help sports organizations grow their digital presence and give fans more ways to connect with the clubs and sports they follow.", clients: ["Saudi Sports for All Federation", "Saudi Esports Federation", "Saudi Games", "Al-Qadsiah Club", "Diriyah Club", "Al-Ahli Club", "Al-Shabab Club"] },
   { name: "Vision Realization Programs", body: "We align with Saudi Vision 2030 programs through focused campaigns that communicate national transformation with impact.", clients: ["Health Sector Transformation Program", "Housing Program", "National Industrial Development and Logistics Program", "National Transformation Program", "Quality of Life Program"] },
   { name: "Entertainment", body: "We manage digital communications for events and seasons, adapting as programs unfold to bring the experience to wider audiences and keep them engaged.", clients: ["General Entertainment Authority", "Riyadh Season", "Jeddah Season", "Diriyah Season", "National Events Center", "Enjoy Saudi", "Qiddiya"] },
   { name: "PIF Companies", body: "We support flagship Public Investment Fund projects with global-standard marketing and digital communication solutions.", clients: ["Diriyah Company", "New Murabba", "Qiddiya Investment Company", "Saudi Arabian Military Industries (SAMI)", "SITE"] },
@@ -1891,10 +2021,10 @@ const SECTORS_EN = [
 ];
 
 const SECTOR_PAGE_AR = [
-  { name: "القطاع الحكومي العام", body: "نصنع استراتيجيات اتصالية تعزز حضور الجهات الحكومية، وتبرز مبادراتها ومشاريعها الوطنية بوضوح وموثوقية.", clients: ["وزارة الثقافة", "وزارة الصحة", "الصحة القابضة", "وزارة المالية", "وزارة الاستثمار", "وزارة السياحة", "وزارة الحج والعمرة", "وزارة النقل والخدمات اللوجستية", "هيئة المحتوى المحلي والمشتريات الحكومية", "الهيئة العامة للأوقاف", "الهيئة العامة للموانئ", "هيئة الزكاة والضريبة والجمارك"], wins: [] },
-  { name: "القطاع الثقافي", body: "نصنع استراتيجيات إتصالية تعزز حضور الجهات الثقافية، وتبرز مبادراتها، وتوصل رسائلها إلى الجمهور بأثر مستدام.", clients: ["وزارة الثقافة", "المعهد الملكي للفنون التقليدية", "هيئة المسرح والفنون الأدائية", "هيئة الأدب والنشر والترجمة", "هيئة التراث", "هيئة فنون العمارة والتصميم", "هيئة الأفلام", "هيئة المتاحف"], wins: [] },
+  { name: "القطاع الحكومي العام", body: "نصنع استراتيجيات اتصالية تعزز حضور الجهات الحكومية، وتبرز مبادراتها ومشاريعها الوطنية بوضوح وموثوقية.", clients: ["وزارة الصحة", "الصحة القابضة", "وزارة المالية", "وزارة الاستثمار", "وزارة السياحة", "وزارة الحج والعمرة", "وزارة النقل والخدمات اللوجستية", "هيئة المحتوى المحلي والمشتريات الحكومية", "الهيئة العامة للأوقاف", "الهيئة العامة للموانئ", "هيئة الزكاة والضريبة والجمارك", "الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)", "البريد السعودي (سبل)", "سابك", "صندوق التنمية السياحي", "أكاديمية طويق", "مواقف الرياض", "اتحاد الغرف السعودية", "مجمع الملك سلمان العالمي للغة العربية"], wins: [] },
+  { name: "القطاع الثقافي", body: "نصنع استراتيجيات إتصالية تعزز حضور الجهات الثقافية، وتبرز مبادراتها، وتوصل رسائلها إلى الجمهور بأثر مستدام.", clients: ["وزارة الثقافة", "المعهد الملكي للفنون التقليدية", "هيئة المسرح والفنون الأدائية", "هيئة الأدب والنشر والترجمة", "هيئة التراث", "هيئة فنون العمارة والتصميم", "هيئة الأفلام", "هيئة المتاحف", "مسابقة المهارات الثقافية", "يوم التأسيس 2024", "موسم رمضان", "عام القهوة السعودية 2022", "عام الشعر العربي 2023", "عام الإبل 2024"], wins: [] },
   { name: "القطاع التقني", body: "نعزز ظهور الجهات التقنية من إيصال خدماتها بوضوح، وتعزيز تجربة المستفيد عبر تواصل رقمي فعّال.", clients: ["ثقة", "سبراني", "علم", "موبايلي"], wins: [] },
-  { name: "القطاع الرياضي", body: "نبني تجارب رقمية تعزز ارتباط الجماهير، وترتقي بحضور الجهات الرياضية عبر محتوى وتواصل فعّال.", clients: ["الاتحاد السعودي للرياضة للجميع", "الاتحاد السعودي للرياضات الإلكترونية", "دورة الألعاب السعودية", "نادي القادسية", "نادي الدرعية"], wins: [] },
+  { name: "القطاع الرياضي", body: "نبني تجارب رقمية تعزز ارتباط الجماهير، وترتقي بحضور الجهات الرياضية عبر محتوى وتواصل فعّال.", clients: ["الاتحاد السعودي للرياضة للجميع", "الاتحاد السعودي للرياضات الإلكترونية", "دورة الألعاب السعودية", "نادي القادسية", "نادي الدرعية", "النادي الأهلي", "نادي الشباب"], wins: [] },
   { name: "برامج الرؤية", body: "نواكب برامج تحقيق رؤية السعودية 2030 بحملات نوعية تعكس التحول الوطني وتبرز الإنجازات للأجيال القادمة.", clients: ["برنامج تحول القطاع الصحي", "برنامج الإسكان", "برنامج تطوير الصناعة الوطنية والخدمات اللوجستية", "برنامج التحول الوطني", "برنامج جودة الحياة"], wins: [] },
   { name: "قطاع الترفيه", body: "ندير التواصل الرقمي للفعاليات والمواسم بمرونة عالية، لنحوّل التجارب الترفيهية إلى حضور وتفاعل واسع.", clients: ["الهيئة العامة للترفيه", "موسم الرياض", "موسم جدة", "موسم الدرعية", "المركز الوطني للفعاليات", "عيشها", "القدية"], wins: [] },
   { name: "شركات صندوق الاستثمارات العامة", body: "ندعم المشاريع والشركات الكبرى التابعة لصندوق الاستثمارات العامة بحلول تسويق واتصال رقمي عالمية المعايير.", clients: ["شركة الدرعية", "شركة المربع الجديد", "شركة القدية للاستثمار", "الشركة السعودية للصناعات العسكرية (SAMI)", "شركة سايت (SITE)"], wins: [] },
@@ -1903,10 +2033,10 @@ const SECTOR_PAGE_AR = [
 ];
 
 const SECTOR_PAGE = [
-  { name: "Public Sector", body: "We build communication strategies that strengthen the presence of government entities, and highlight their national initiatives and projects with clarity and credibility.", clients: ["Ministry of Culture", "Ministry of Health", "Health Holding", "Ministry of Finance", "Ministry of Investment", "Ministry of Tourism", "Ministry of Hajj and Umrah", "Ministry of Transport and Logistic Services", "Local Content and Government Procurement Authority", "General Authority for Awqaf", "Saudi Ports Authority - Mawani", "Zakat, Tax and Customs Authority"], wins: [] },
-  { name: "Culture", body: "We help cultural institutions build their public presence, bring their initiatives into view, and keep audiences engaged over time.", clients: ["Ministry of Culture", "The Royal Institute of Traditional Arts", "Theater and Performing Arts Commission", "Literature, Publishing & Translation Commission", "Heritage Commission", "Architecture & Design Commission", "Film Commission", "Museums Commission"], wins: [] },
+  { name: "Public Sector", body: "We build communication strategies that strengthen the presence of government entities, and highlight their national initiatives and projects with clarity and credibility.", clients: ["Ministry of Health", "Health Holding", "Ministry of Finance", "Ministry of Investment", "Ministry of Tourism", "Ministry of Hajj and Umrah", "Ministry of Transport and Logistic Services", "Local Content and Government Procurement Authority", "General Authority for Awqaf", "Saudi Ports Authority (Mawani)", "Zakat, Tax and Customs Authority", "Saudi Data and AI Authority (SDAIA)", "Saudi Post (SPL)", "SABIC", "Tourism Development Fund", "Tuwaiq Academy", "Riyadh Parking", "Federation of Saudi Chambers", "King Salman Global Academy for Arabic Language"], wins: [] },
+  { name: "Culture", body: "We help cultural institutions build their public presence, bring their initiatives into view, and keep audiences engaged over time.", clients: ["Ministry of Culture", "The Royal Institute of Traditional Arts", "Theater and Performing Arts Commission", "Literature, Publishing & Translation Commission", "Heritage Commission", "Architecture & Design Commission", "Film Commission", "Museums Commission", "Cultural Talents Tournament", "Founding Day 2024", "Ramadan Season", "The Year of Saudi Coffee 2022", "The Year of Arabic Poetry 2023", "The Year of the Camel 2024"], wins: [] },
   { name: "Technology", body: "We help technology providers grow their digital presence, make their services easier to understand, and give users a clearer path to what they need.", clients: ["Thiqah", "Cyberani", "Elm", "Mobily"], wins: [] },
-  { name: "Sports", body: "We help sports organizations grow their digital presence and give fans more ways to connect with the clubs and sports they follow.", clients: ["Saudi Sports for All Federation", "Saudi Esports Federation", "Saudi Games", "Al-Qadsiah Club", "Diriyah Club"], wins: [] },
+  { name: "Sports", body: "We help sports organizations grow their digital presence and give fans more ways to connect with the clubs and sports they follow.", clients: ["Saudi Sports for All Federation", "Saudi Esports Federation", "Saudi Games", "Al-Qadsiah Club", "Diriyah Club", "Al-Ahli Club", "Al-Shabab Club"], wins: [] },
   { name: "Saudi Vision 2030 Programs", body: "We partner with Saudi Vision 2030 programs through tailored communication campaigns that reflect national transformation and celebrate major milestones.", clients: ["Health Sector Transformation Program", "Housing Program", "National Industrial Development & Logistics Program", "National Transformation Program", "Quality of Life Program"], wins: [] },
   { name: "Entertainment", body: "We manage digital communications for events and seasons, adapting as programs unfold to bring the experience to wider audiences and keep them engaged.", clients: ["General Entertainment Authority", "Riyadh Season", "Jeddah Season", "Diriyah Season", "National Events Center", "Enjoy Saudi", "Qiddiya"], wins: [] },
   { name: "Public Investment Fund (PIF) Portfolio Companies", body: "We support major projects and companies owned by the Public Investment Fund with integrated digital communication and marketing solutions.", clients: ["Diriyah Company", "New Murabba", "Qiddiya Investment Company", "Saudi Arabian Military Industries (SAMI)", "SITE"], wins: [] },
@@ -2161,28 +2291,28 @@ const STORIES = [
 
 const STORIES_EN = STORIES;
 const STORIES_AR = [
-  { client: "وزارة الثقافة", title: "وزارة الثقافة: حكاية إرثنا الوطني",
+  { client: "وزارة الثقافة", title: "حكاية إرثنا الوطني",
     body: "كيف تروي قصة ثقافة أمة بأكملها، بتفرعاتها وفنونها، عبر منصات رقمية متعددة؟ كان التحدي الأبرز مع وزارة الثقافة وهيئاتها المتنوعة يتمثل في تزامن المهام وضخامتها؛ ففي أحد الأسابيع على سبيل المثال، واجهنا تحدي تنفيذ 8 مشاريع كبرى متزامنة! للوفاء بهذا المتطلب مع المحافظة على جودة المخرجات، أطلقنا حملة توظيف سريعة ومدروسة استقطبنا خلالها 60 محترفاً، وقمنا بتأهيلهم فوراً. لم نكتفِ بإدارة 13 حساباً للوزارة وهيئاتها، بل ساهمنا في بناء مراكز إعلامية متكاملة (مثل معرض بنان)، لنترجم جهود الوزارة في تعزيز الهوية الوطنية والحفاظ على التراث الثقافي إلى حضور رقمي مبهر يخطف أنظار العالم.",
     services: ["إدارة المجتمعات الرقمية", "الاستراتيجيات الرقمية", "إطلاق وإدارة الحملات الكبرى والمتزامنة", "التصاميم الإبداعية", "الحملات المدفوعة", "المحتوى الإبداعي", "التغطيات الإعلامية"] },
-  { client: "شركة الدرعية", title: "شركة الدرعية",
+  { client: "شركة الدرعية", title: "حضور رقمي يروي قصة الدرعية",
     body: "بدأنا العمل مع شركة الدرعية في عام 2024 بهدف تعزيز حضورها الرقمي عبر جميع منصات التواصل الاجتماعي، من خلال إدارة شاملة للحسابات وتنفيذ حملات إعلانية مدفوعة وحملات مع المؤثرين. ركّزنا على تقديم محتوى مبتكر وتصاميم جذابة، مع مراقبة دقيقة لتفاعل الجمهور، إضافةً إلى إعداد تقارير أداء شاملة ساهمت في تحسين الاستراتيجيات بشكل مستمر. كما نلتزم في جميع جهودنا بالمساهمة في تعزيز الهوية الثقافية السعودية بما يتماشى مع رؤية الشركة ورسالتها.",
     services: ["إدارة الحسابات", "المحتوى الإبداعي", "التصاميم الإبداعية", "التغطيات الإعلامية", "الحملات المدفوعة", "التسويق بالمؤثرين"] },
-  { client: "وزارة الصحة", title: "وزارة الصحة: نبضٌ رقمي لا يتوقف",
+  { client: "وزارة الصحة", title: "نبضٌ رقمي لا يتوقف",
     body: "كيف تدير التواصل الفعّال لقطاع يمس حياة الملايين يومياً؟ التحدي مع وزارة الصحة لم يكن مجرد إدارة حسابات، بل بناء وتجهيز مركز إعلامي متكامل داخل مقر الوزارة في وقت قياسي. استقطبنا 60 كفاءة احترافية، وقمنا بتأهيلهم وإدارة سير عملهم بسلاسة تامة لضمان استمرارية العمل بكفاءة لا مثيل لها، مما أثمر عن رفع الهوية الرقمية للوزارة وتعزيز صورتها الذهنية بشكل غير مسبوق.",
     services: ["إدارة المجتمعات الرقمية", "المحتوى الإبداعي", "التصاميم الإبداعية", "التغطيات الإعلامية", "الحملات المدفوعة", "التسويق بالمؤثرين"] },
-  { client: "موسم الرياض", title: "الهيئة العامة للترفيه (موسم الرياض): ندير الخيال على مدار الساعة",
+  { client: "موسم الرياض", title: "ندير الخيال على مدار الساعة",
     body: "منذ عام 2019، تشرفنا بأن نكون الشريك الموثوق لرحلة نجاح \"موسم الرياض\". التحدي كان هائلاً: إنتاج معدل 70 منشوراً يومياً بجودة إبداعية فائقة لتغطية أضخم حدث ترفيهي في المنطقة. الحل كان بتخصيص فريق من 15 خبيراً يعملون من قلب الحدث على مدار الساعة (24/7)، لضمان تفاعل جماهيري لحظي، وتنفيذ حملات إعلانية ضخمة عززت من نجاح الموسم عالمياً.",
     services: ["إدارة المجتمعات الرقمية", "المحتوى الإبداعي", "التصاميم الإبداعية", "التغطيات الإعلامية", "الحملات المدفوعة", "التسويق بالمؤثرين"] },
-  { client: "نادي القادسية", title: "نادي القادسية: عودة الفرسان إلى الصدارة الرقمية",
+  { client: "نادي القادسية", title: "عودة الفرسان إلى الصدارة الرقمية",
     body: "كيف تعيد إحياء الشغف الجماهيري لنادٍ عريق بعد غياب؟ بدأنا مع نادي القادسية في 2023 بحساب رئيسي واحد، وواجهنا تحدي قلة القاعدة الجماهيرية وصعوبة الوصول إليها. ابتكرنا استراتيجية توسعية شملت إنشاء أكثر من 20 حساباً متخصصاً بمختلف اللغات لتغطية كافة أقسام النادي. النتيجة؟ انتعاشة تاريخية لشعبية النادي محلياً وعالمياً، وبناء مجتمع رياضي ينبض بالحياة.",
     services: ["إدارة المجتمعات الرقمية", "المحتوى الإبداعي", "التصاميم الإبداعية", "التغطيات الإعلامية", "الحملات المدفوعة", "التسويق بالمؤثرين"] },
-  { client: "الاتحاد السعودي للرياضة للجميع", title: "الاتحاد السعودي للرياضة للجميع: نحرّك المجتمع معاً",
+  { client: "الاتحاد السعودي للرياضة للجميع", title: "نحرّك المجتمع معًا",
     body: "نشر ثقافة الرياضة وتنظيم فعاليات ضخمة في مناطق مختلفة (مثل ماراثون الرياض وماراثون جدة) هو مهمة تتطلب استجابة رقمية سريعة وفعالة. قمنا بتطوير استراتيجية حيوية ركزت على رفع الوعي، وتخصيص فريق بكفاءة عالية لإدارة حسابات الاتحاد، مما ضاعف من وصول الرسائل الاتصالية وزاد من أعداد المشاركين في الفعاليات المجتمعية بشكل ملحوظ.",
     services: ["إدارة المجتمع الرقمي", "المحتوى الإبداعي", "التصاميم الإبداعية", "التغطيات الميدانية", "الحملات المدفوعة", "التغطيات الإعلامية"] },
-  { client: "المعهد الملكي للفنون التقليدية (وِرث)", title: "المعهد الملكي للفنون التقليدية (وِرث): رقمنة التراث بهوية أصيلة",
+  { client: "المعهد الملكي للفنون التقليدية (وِرث)", title: "رقمنة التراث بهوية أصيلة",
     body: "تنوع الفعاليات وتعددها في فترات زمنية قصيرة كان التحدي الأبرز، إلى جانب ضرورة إنتاج محتوى عالي الجودة يعكس الهوية الثقافية العميقة للمعهد. قمنا بتوسيع الفريق الإعلامي لضمان سرعة الإنجاز، وطبقنا آليات عمل مرنة نسّقت بين فرق المحتوى والإدارة التشغيلية، لننجح في إبراز الهوية الخاصة بـ \"وِرث\" وتعزيز حضور المعهد كمرجع وطني للفنون التقليدية.",
     services: ["إدارة المجتمع الرقمي", "المحتوى الإبداعي", "التصاميم الإبداعية", "التغطيات الإعلامية", "الترجمة النوعية", "التسويق بالمؤثرين"] },
-  { client: "شركة ثقة", title: "شركة \"ثقة\": لغة واحدة، وهويات متعددة و 9 سنوات من الشراكة",
+  { client: "شركة ثقة", title: "لغة واحدة، وهويات متعددة و9 سنوات من الشراكة",
     body: "على مدى 9 سنوات؛ أدرنا أكثر من 12 منتجاً رقمياً (مثل: منصة اعتماد، واثق، ناجز.. وغيرها) ولكل منها هويتها وجمهورها ونبرتها الخاصة؟ التحدي كان في تنوع الحسابات، والحل تمثل في إدارة الحضور الرقمي لشركة \"ثقة\" ومنتجاتها عبر فهم دقيق لطبيعة كل علامة، وبناء نماذج واضحة تضمن دقة الهوية وتناسق الظهور، لنقدم محتوى ثنائي اللغة يعزز من موثوقية هذه المنصات المهمة والمرتبطة بحياة الناس.",
     services: ["إدارة المجتمعات الرقمية", "الاستراتيجيات الرقمية", "المحتوى الإبداعي", "التصاميم الإبداعية", "خدمات الترجمة", "خدمات الهوية", "الرصد والتقارير"] }
 ];
@@ -2224,7 +2354,7 @@ const LEADERS_EN = [
   { role: "Founder", name: "Rayan Altuaymi", img: "assets/leaders-web/rayan-al-tuaimi.webp", linkedin: "https://www.linkedin.com/in/altuaymir/", monogram: "RA" },
   { role: "Chief Executive Officer", name: "Mansour Alotaibi", img: "assets/leaders-web/mansour-al-otaibi.webp", linkedin: "https://www.linkedin.com/in/mansour-alotaibi-349b92128/", monogram: "MA" },
   { role: "Director of Project Management", name: "Awdhah Al Rabiah", img: "assets/leaders-web/awdah-al-rabiah.webp", linkedin: "https://www.linkedin.com/in/awdhah-alrabiah-99a799172/", monogram: "AA" },
-  { role: "Director of Campaigns and Promotions", name: "Saleh Al Hanaki", img: "", isIcon: true, linkedin: "https://www.linkedin.com/in/saleh-al-hanaki-525416123/", monogram: "SA" },
+  { role: "Director of Campaigns and Promotions", name: "Saleh Al Hanaki", img: "", linkedin: "https://www.linkedin.com/in/saleh-al-hanaki-525416123/", monogram: "SA" },
   { role: "Director of Business Development and Marketing", name: "Abdullah Al Humaidi", img: "assets/leaders-web/abdullah-al-humaidi.webp", linkedin: "https://www.linkedin.com/in/abdullahalhamidi12/", monogram: "AH" },
   { role: "Director of Operations", name: "Heba Yassin", img: "assets/leaders/hiba-yassin.webp", linkedin: "https://www.linkedin.com/in/hiba-yassien-a8b701167/", monogram: "HY" }
 ];
@@ -2233,7 +2363,7 @@ const LEADERS_AR = [
   { role: "المؤسس", name: "ريان الطعيمي", img: "assets/leaders-web/rayan-al-tuaimi.webp", linkedin: "https://www.linkedin.com/in/altuaymir/", monogram: "ر ط" },
   { role: "الرئيس التنفيذي", name: "منصور العتيبي", img: "assets/leaders-web/mansour-al-otaibi.webp", linkedin: "https://www.linkedin.com/in/mansour-alotaibi-349b92128/", monogram: "م ع" },
   { role: "مدير إدارة المشاريع", name: "أوضاح الربيعة", img: "assets/leaders-web/awdah-al-rabiah.webp", linkedin: "https://www.linkedin.com/in/awdhah-alrabiah-99a799172/", monogram: "أ ر" },
-  { role: "مدير إدارة الترويج والحملات", name: "صالح الحناكي", img: "", isIcon: true, linkedin: "https://www.linkedin.com/in/saleh-al-hanaki-525416123/", monogram: "ص ح" },
+  { role: "مدير إدارة الترويج والحملات", name: "صالح الحناكي", img: "", linkedin: "https://www.linkedin.com/in/saleh-al-hanaki-525416123/", monogram: "ص ح" },
   { role: "مدير إدارة تطوير الأعمال والتسويق", name: "عبدالله الحميدي", img: "assets/leaders-web/abdullah-al-humaidi.webp", linkedin: "https://www.linkedin.com/in/abdullahalhamidi12/", monogram: "ع ح" },
   { role: "مدير إدارة العمليات", name: "هبه ياسين", img: "assets/leaders/hiba-yassin.webp", linkedin: "https://www.linkedin.com/in/hiba-yassien-a8b701167/", monogram: "هـ ي" }
 ];
@@ -2248,7 +2378,7 @@ const VALUES_EN = [
 ];
 
 
-const LABELS_AR = { calendar: "تقويم تاكت", company: "الشركة", home: "الرئيسية", services: "خدماتنا", sectors: "القطاعات", work: "شراكاتنا", career: "التوظيف", contact: "تواصل معنا", about: "عن تاكت", history: "مسيرتنا", leadership: "القيادة", stories: "قصص نجاح" };
+const LABELS_AR = { calendar: "تقويم tact", company: "الشركة", home: "الرئيسية", services: "خدماتنا", sectors: "القطاعات", work: "شراكاتنا", career: "التوظيف", contact: "تواصل معنا", about: "عن tact", history: "مسيرتنا", leadership: "القيادة", stories: "قصص نجاح" };
 
 const SERVICES_AR = [
   {
@@ -2399,9 +2529,9 @@ const SERVICES_AR = [
 ];
 
 const SECTORS_AR = [
-  { name: "القطاع الحكومي العام", body: "نقدّم استراتيجيات اتصال تعزز حضور الجهات الحكومية، وتبرز مبادراتها ومشاريعها الوطنية بوضوح وموثوقية.", clients: ["وزارة الثقافة", "وزارة الصحة", "الصحة القابضة", "وزارة المالية", "وزارة الاستثمار", "وزارة السياحة", "وزارة الحج والعمرة", "وزارة النقل والخدمات اللوجستية", "هيئة المحتوى المحلي والمشتريات الحكومية", "الهيئة العامة للأوقاف", "الهيئة العامة للموانئ", "هيئة الزكاة والضريبة والجمارك"] },
-  { name: "القطاع الثقافي", body: "نصنع استراتيجيات إتصالية تعزز حضور الجهات الثقافية، وتبرز مبادراتها، وتوصل رسائلها إلى الجمهور بأثر مستدام.", clients: ["وزارة الثقافة", "المعهد الملكي للفنون التقليدية", "هيئة المسرح والفنون الأدائية", "هيئة الأدب والنشر والترجمة", "هيئة التراث", "هيئة فنون العمارة والتصميم", "هيئة الأفلام", "هيئة المتاحف"] },
-  { name: "القطاع الرياضي", body: "نبني تجارب رقمية تعزز ارتباط الجماهير، وترتقي بحضور الجهات الرياضية عبر محتوى وتواصل فعّال.", clients: ["الاتحاد السعودي للرياضة للجميع", "الاتحاد السعودي للرياضات الإلكترونية", "دورة الألعاب السعودية", "نادي القادسية", "نادي الدرعية"] },
+  { name: "القطاع الحكومي العام", body: "نقدّم استراتيجيات اتصال تعزز حضور الجهات الحكومية، وتبرز مبادراتها ومشاريعها الوطنية بوضوح وموثوقية.", clients: ["وزارة الصحة", "الصحة القابضة", "وزارة المالية", "وزارة الاستثمار", "وزارة السياحة", "وزارة الحج والعمرة", "وزارة النقل والخدمات اللوجستية", "هيئة المحتوى المحلي والمشتريات الحكومية", "الهيئة العامة للأوقاف", "الهيئة العامة للموانئ", "هيئة الزكاة والضريبة والجمارك", "الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)", "البريد السعودي (سبل)", "سابك", "صندوق التنمية السياحي", "أكاديمية طويق", "مواقف الرياض", "اتحاد الغرف السعودية", "مجمع الملك سلمان العالمي للغة العربية"] },
+  { name: "القطاع الثقافي", body: "نصنع استراتيجيات إتصالية تعزز حضور الجهات الثقافية، وتبرز مبادراتها، وتوصل رسائلها إلى الجمهور بأثر مستدام.", clients: ["وزارة الثقافة", "المعهد الملكي للفنون التقليدية", "هيئة المسرح والفنون الأدائية", "هيئة الأدب والنشر والترجمة", "هيئة التراث", "هيئة فنون العمارة والتصميم", "هيئة الأفلام", "هيئة المتاحف", "مسابقة المهارات الثقافية", "يوم التأسيس 2024", "موسم رمضان", "عام القهوة السعودية 2022", "عام الشعر العربي 2023", "عام الإبل 2024"] },
+  { name: "القطاع الرياضي", body: "نبني تجارب رقمية تعزز ارتباط الجماهير، وترتقي بحضور الجهات الرياضية عبر محتوى وتواصل فعّال.", clients: ["الاتحاد السعودي للرياضة للجميع", "الاتحاد السعودي للرياضات الإلكترونية", "دورة الألعاب السعودية", "نادي القادسية", "نادي الدرعية", "النادي الأهلي", "نادي الشباب"] },
   { name: "برامج الرؤية", body: "نواكب برامج تحقيق رؤية السعودية 2030 بحملات نوعية تعكس التحول الوطني وتبرز الإنجازات للأجيال القادمة.", clients: ["برنامج تحول القطاع الصحي", "برنامج الإسكان", "برنامج تطوير الصناعة الوطنية والخدمات اللوجستية", "برنامج التحول الوطني", "برنامج جودة الحياة"] },
   { name: "قطاع الترفيه", body: "ندير التواصل الرقمي للفعاليات والمواسم بمرونة عالية، لنحوّل التجارب الترفيهية إلى حضور وتفاعل واسع.", clients: ["الهيئة العامة للترفيه", "موسم الرياض", "موسم جدة", "موسم الدرعية", "المركز الوطني للفعاليات", "عيشها", "القدية"] },
   { name: "شركات صندوق الاستثمارات العامة", body: "ندعم المشاريع والشركات الكبرى التابعة لصندوق الاستثمارات العامة بحلول تسويق واتصال رقمي عالمية المعايير.", clients: ["شركة الدرعية", "شركة المربع الجديد", "شركة القدية للاستثمار", "الشركة السعودية للصناعات العسكرية (SAMI)", "شركة سايت (SITE)"] },
@@ -2437,37 +2567,37 @@ const CASES_AR = [
     img: "assets/stories/impact-makers-2026.webp", shotLabel: "" },
   { tab: "ملتقى إعلام الحج", logo: "assets/partners/hajj-media-hub.webp", role: "شريك التواصل الرقمي", event: "ملتقى إعلام الحج 2026",
     year: "2026، ملتقى إعلام الحج", name: "ملتقى إعلام الحج 2026",
-    body: "في ملتقى إعلام الحج مثلت شراكة تاكت شريك التواصل الرقمي بمجتمع وبيئة إعلامية متكاملة، تدعم الإعلاميين في إنجاز تغطياتهم لموسم الحج عبر تقنيات تفاعلية، ومناطق إعلامية داعمة، تضم مقرًا لمركز العمليات الإعلامي الموحّد للحج، ومنصة الإيجاز الصحفي، بالإضافة إلى معرض إبداعي يبرز التحوّل في الخدمات المقدمة لضيوف الرحمن.",
+    body: "في ملتقى إعلام الحج مثلت شراكة tact شريك التواصل الرقمي بمجتمع وبيئة إعلامية متكاملة، تدعم الإعلاميين في إنجاز تغطياتهم لموسم الحج عبر تقنيات تفاعلية، ومناطق إعلامية داعمة، تضم مقرًا لمركز العمليات الإعلامي الموحّد للحج، ومنصة الإيجاز الصحفي، بالإضافة إلى معرض إبداعي يبرز التحوّل في الخدمات المقدمة لضيوف الرحمن.",
     metrics: [{ value: "2.2M", label: "الظهور" }, { value: "631K", label: "المشاهدات" }, { value: "6.2K", label: "التفاعلات" }, { value: "77", label: "قطعة محتوى إبداعي" }],
     services: ["التغطيات الإعلامية", "إدارة مشروع", "كتابة محتوى", "الإنتاج"],
     img: "assets/web/hajj-new.webp", shotLabel: "" },
   { tab: "ماراثون الرياض", logo: "assets/partners/riyadh-marathon.webp", role: "الشريك الداعم", event: "ماراثون الرياض 2026",
     year: "2026، ماراثون الرياض", name: "ماراثون الرياض 2026",
-    body: 'بصفتنا الشريك الداعم لماراثون الرياض 2026، تولت "تاكت" مسؤولية إدارة التواصل الرقمي للحدث، حيث ابتكرنا محتوى تفاعلياً يحفز المشاركين والمتابعين ،واكبنا الحدث منذ لحظات البداية ، مروراً بأجواء السباق ومساراته، وصولاً إلى تتويج الرعاة، لنقدم تغطية لحظية وشاملة تعكس ضخامة هذا الحدث الرياضي الأبرز في العاصمة.',
+    body: 'بصفتنا الشريك الداعم لماراثون الرياض 2026، تولت tact مسؤولية إدارة التواصل الرقمي للحدث، حيث ابتكرنا محتوى تفاعلياً يحفز المشاركين والمتابعين ،واكبنا الحدث منذ لحظات البداية ، مروراً بأجواء السباق ومساراته، وصولاً إلى تتويج الرعاة، لنقدم تغطية لحظية وشاملة تعكس ضخامة هذا الحدث الرياضي الأبرز في العاصمة.',
     metrics: [{ value: "265,646", label: "الظهور" }, { value: "36,463+", label: "المشاهدات" }, { value: "8,228", label: "التفاعلات" }, { value: "116", label: "المنشورات" }],
     services: ["إدارة مشروع", "كتابة محتوى", "تقارير أسبوعية وشهرية وختامية", "تصاميم وعروض تقديمية", "مونتاج فيديوهات", "التفاعل مع المؤثرين"],
     img: "assets/web/riyadh-marathon-new.webp", shotLabel: "" },
   { tab: "المعهد الملكي للفنون التقليدية - ورث", logo: "assets/partners/wrth.webp", role: "الراعي", event: "ليالي وِرث الرمضانية 2026",
     year: "2026، المعهد الملكي للفنون التقليدية - ورث", name: "المعهد الملكي للفنون التقليدية - ورث 2026",
-    body: "جاءت شراكة تاكت بوصفها راعيًا لليالي وِرث الرمضانية ممثلة فعالية ثقافية ينظمها المعهد الملكي للفنون التقليدية للاحتفاء بالإرث السعودي. وتتضمن الفعالية أنشطة متنوعة مثل: الحرف اليدوية، المسارات الإبداعية، والتجارب الحية التي تُقام لإحياء الأجواء الرمضانية.",
+    body: "جاءت شراكة tact بوصفها راعيًا لليالي وِرث الرمضانية ممثلة فعالية ثقافية ينظمها المعهد الملكي للفنون التقليدية للاحتفاء بالإرث السعودي. وتتضمن الفعالية أنشطة متنوعة مثل: الحرف اليدوية، المسارات الإبداعية، والتجارب الحية التي تُقام لإحياء الأجواء الرمضانية.",
     metrics: [{ value: "5.2M", label: "الظهور" }, { value: "1.2M", label: "المشاهدات" }, { value: "43K", label: "التفاعلات" }, { value: "155", label: "قطعة محتوى إبداعي" }],
     services: ["إدارة المشروع", "كتابة المحتوى", "التصاميم", "تقرير يومي وختامي", "رصد يومي خلال الايفنت"],
     img: "assets/web/wirth-nights-new.webp", shotLabel: "" },
   { tab: "عش بصحة", logo: "assets/partners/livewell.webp", role: "الشريك التسويقي", event: "مساحة عش بصحة، ملتقى الصحة العالمي 2025",
     year: "2025، ملتقى الصحة العالمي", name: "مساحة عش بصحة في ملتقى الصحة 2025",
-    body: 'بصفتنا الشريك التسويقي لمساحة "عش بصحة" في ملتقى الصحة العالمي 2025، تولت "تاكت" مهمة إبراز هذا الجناح التوعوي الاستثنائي. من خلال إنتاج محتوى رقمي تفاعلي، ركزنا على الأنشطة والفعاليات التي تعزز تبني أنماط الحياة الصحية. هدفنا تحفيز زوار الملتقى على التفاعل مع التجارب المقدمة داخل المساحة طوال أيام انعقاد الملتقى، وترك بصمة توعوية تسهم في إحداث تغيير إيجابي ملموس في المجتمع.',
+    body: 'بصفتنا الشريك التسويقي لمساحة "عش بصحة" في ملتقى الصحة العالمي 2025، تولت tact مهمة إبراز هذا الجناح التوعوي الاستثنائي. من خلال إنتاج محتوى رقمي تفاعلي، ركزنا على الأنشطة والفعاليات التي تعزز تبني أنماط الحياة الصحية. هدفنا تحفيز زوار الملتقى على التفاعل مع التجارب المقدمة داخل المساحة طوال أيام انعقاد الملتقى، وترك بصمة توعوية تسهم في إحداث تغيير إيجابي ملموس في المجتمع.',
     metrics: [{ value: "27K", label: "الظهور" }, { value: "4.5K", label: "المشاهدات" }, { value: "270", label: "التفاعلات" }, { value: "19", label: "المنشورات" }],
     services: ["إدارة مشروع", "كتابة محتوى", "تقارير ختامية", "التصاميم"],
     img: "assets/web/live-well-new.webp", shotLabel: "" },
   { tab: "معرض بنان", logo: "assets/partners/banan.webp", role: "الشريك الرسمي للتواصل الرقمي", event: "معرض بنان، الأسبوع السعودي الدولي للحرف اليدوية 2025",
     year: "2025، أسبوع الحرف اليدوية الدولي السعودي (بنان)", name: 'معرض "بنان" الأسبوع السعودي الدولي للحرف اليدوية 2025',
-    body: 'بصفتنا الشريك الرسمي للتواصل الرقمي لمعرض "بنان"، تولت "تاكت" مهمة إبراز جوهر الأسبوع السعودي الدولي للحرف اليدوية 2025. قدمنا تغطية يومية مكثفة سلطت الضوء على الحرفيين المبدعين ومنتجاتهم الفريدة، مع إنتاج محتوى إبداعي يربط بين أصالة الهوية الثقافية السعودية وتطلعات الجمهور المهتم بالفنون التقليدية، مما أسهم في استقطاب شريحة واسعة من المهتمين، وتوثيق هذا المحفل الثقافي بأسلوب بصري وفني مميز.',
+    body: 'بصفتنا الشريك الرسمي للتواصل الرقمي لمعرض "بنان"، تولت tact مهمة إبراز جوهر الأسبوع السعودي الدولي للحرف اليدوية 2025. قدمنا تغطية يومية مكثفة سلطت الضوء على الحرفيين المبدعين ومنتجاتهم الفريدة، مع إنتاج محتوى إبداعي يربط بين أصالة الهوية الثقافية السعودية وتطلعات الجمهور المهتم بالفنون التقليدية، مما أسهم في استقطاب شريحة واسعة من المهتمين، وتوثيق هذا المحفل الثقافي بأسلوب بصري وفني مميز.',
     metrics: [{ value: "387K", label: "الظهور" }, { value: "17.7K", label: "المشاهدات" }, { value: "13K", label: "التفاعلات" }, { value: "125", label: "المنشورات" }],
     services: ["إدارة مشروع", "كتابة محتوى", "تقارير ختامية", "التصاميم", "التصوير", "مونتاج فيديوهات"],
     img: "assets/web/banan-booth.webp", shotLabel: "" },
   { tab: "ملتقى الترجمة", logo: "assets/partners/translation-forum.webp", role: "شريك التواصل الرقمي", event: "ملتقى الترجمة الدولي 2025",
     year: "2025، ملتقى الترجمة الدولي", name: "ملتقى الترجمة الدولي 2025",
-    body: 'بصفتنا شريك التواصل الرقمي لملتقى الترجمة الدولي 2025، تولت "تاكت" إدارة الحضور الرقمي للحدث، حيث قمنا بإنتاج محتوىً متخصص يبرز جلسات الملتقى ورؤى ضيوفه من المترجمين والمختصين. سلطنا الضوء بفاعلية على الدور المحوري للترجمة في نقل المعرفة وتقريب الثقافات، مع تقديم تغطية مكثفة واكبت تفاصيل الملتقى طوال أيامه، لتعكس القيمة المعرفية لهذا الحدث العالمي وتصل بها إلى الجمهور الرقمي.',
+    body: 'بصفتنا شريك التواصل الرقمي لملتقى الترجمة الدولي 2025، تولت tact إدارة الحضور الرقمي للحدث، حيث قمنا بإنتاج محتوىً متخصص يبرز جلسات الملتقى ورؤى ضيوفه من المترجمين والمختصين. سلطنا الضوء بفاعلية على الدور المحوري للترجمة في نقل المعرفة وتقريب الثقافات، مع تقديم تغطية مكثفة واكبت تفاصيل الملتقى طوال أيامه، لتعكس القيمة المعرفية لهذا الحدث العالمي وتصل بها إلى الجمهور الرقمي.',
     metrics: [{ value: "27K", label: "الظهور" }, { value: "4.5K", label: "المشاهدات" }, { value: "270", label: "التفاعلات" }, { value: "19", label: "المنشورات" }],
     services: ["إدارة مشروع", "كتابة محتوى", "تقارير ختامية", "التصاميم"],
     img: "assets/web/translation-forum-new.webp", shotLabel: "" },
@@ -2486,7 +2616,6 @@ const AWARDS_AR = [
   { title: "أفضل حملة تسويق بالمؤثرين", body: "عن \"حملة المؤثرين لماراثون الرياض 2025\" (حملة إكسبو)، بمشاركة أكثر من 41 مؤثرًا واستقطاب أكثر من 40,000 مشارك.", metricLabel: "المشاركون", metric: "40K+", img: "assets/awards/award-4.webp" }
 ];
 
-const ISO_NAMES_AR = ["أنظمة إدارة المشاريع", "أنظمة إدارة المخاطر", "أنظمة إدارة الجودة", "الصحة والسلامة المهنية", "أنظمة الإدارة البيئية"];
 
 const CAL_PIECES = [
   { k: "ring", c: "#56b9ab", d: "M17.48 2.15C25.93 2.15 32.8 9.02 32.8 17.47C32.8 25.92 25.93 32.79 17.48 32.79C9.03 32.79 2.16 25.92 2.16 17.47C2.16 9.02 9.03 2.15 17.48 2.15ZM17.48 0C7.83 0 0 7.82 0 17.48C0 27.14 7.82 34.96 17.48 34.96C27.14 34.96 34.96 27.14 34.96 17.48C34.96 7.82 27.14 0 17.48 0Z" },
@@ -2534,7 +2663,7 @@ const T_EN = {
   calAppLead: "Download the PDF to print at your desk, or get the app for the dates on your phone.",
   calDownloadOn: "Download on the", calGetItOn: "Get it on",
   calPrintVer: "Print version", calPdf: "PDF ↓",
-  company: "Company", pages: "Pages", studio: "Studio", accredited: "Accredited", localTime: "Local time",
+  company: "Company", pages: "Pages", studio: "Studio", accredited: "Accreditations", localTime: "Local time",
   riyadh: "Riyadh", ksa: "Kingdom of Saudi Arabia", viewMaps: "View on Google Maps", contactUs: "Contact us",
   copyright: "© 2026 tact Digital Communications. All rights reserved.", crvat: "CR [number]  ·  VAT [number]", top: "Top",
   menu: "Menu", close: "Close", contact: "Contact", startProject: "Start a project",
@@ -2548,16 +2677,15 @@ const T_EN = {
   sectorsKicker: "Sectors", sectorsHead: "Sectors we work in", sectorsIntro: "Culture, health, sport, entertainment and technology, each with its own audience, tone and pace.",
   partnersKicker: "Partnerships", learnMoreWork: "Learn more", partnersHead: "Partnerships with lasting impact", partnersIntro: "At Tact, we believe the real value of a partnership lies in what we can create together and how it continues to resonate long after the work is done.", servicesDelivered: "Services delivered",
   awardsKicker: "Awards and Certifications", awardsHead: "We’ve led major campaigns alongside our clients and delivered some of our best work together.", awardsIntro: "Every project starts with a conversation about what success looks like for the client. From there, we bring together the right people and expertise to take on the challenge.",
-  accredKicker: "Accreditations", accredHead: "", accredIntro: "", viewCert: "View certificate",
   valuesKicker: "Values", valuesHead: "Clear values with lasting impact", valuesIntro: "",
   ctaHead: "tact, we make an impact", ctaBody: "Send us a brief and we will come back with a plan, a team and a timeline."
 };
 
 const T_AR = {
-  calKicker: "تقويم تاكت 2026", calHead: "خطّط.. رتّب.. راجع",
-  calLead: "تقويم تاكت 2026 وصل بأهم الأحداث والتواريخ اللي تنظّم أعمالكم وترتّب أيامكم، بالتاريخين الميلادي والهجري 1447 و1448.",
+  calKicker: "تقويم tact 2026", calHead: "خطّط.. رتّب.. راجع",
+  calLead: "تقويم tact 2026 وصل بأهم الأحداث والتواريخ اللي تنظّم أعمالكم وترتّب أيامكم، بالتاريخين الميلادي والهجري 1447 و1448.",
   calDownload: "حمّل التقويم", calApp: "حمّل التطبيق", calTap: "أعد عرض مقدمة التطبيق",
-  calDeskAlt: "تقويم تاكت المكتبي 2026", calIllusAlt: "رسومات من تقويم تاكت 2026",
+  calDeskAlt: "تقويم tact المكتبي 2026", calIllusAlt: "رسومات من تقويم tact 2026",
   calToday: "اليوم", calHijri: "الهجري", calDownloadFull: "تحميل التقويم (PDF)",
   calYearKicker: "على مدار العام", calYearHead: "اثنا عشر شهراً، بتقويمين",
   calPrev: "الشهر السابق", calNext: "الشهر التالي", calNoOccasions: "لا توجد مناسبات وطنية",
@@ -2571,21 +2699,20 @@ const T_AR = {
   calPrintVer: "نسخة الطباعة", calPdf: "PDF ↓",
   company: "الشركة", pages: "الصفحات", studio: "الاستوديو", accredited: "الاعتمادات", localTime: "التوقيت المحلي",
   riyadh: "الرياض", ksa: "المملكة العربية السعودية", viewMaps: "الموقع على خرائط جوجل", contactUs: "تواصل معنا",
-  copyright: "© 2026 تاكت للاتصال الرقمي. جميع الحقوق محفوظة.", crvat: "س.ت [رقم]  ·  الرقم الضريبي [رقم]", top: "أعلى",
+  copyright: "© 2026 tact للاتصال الرقمي. جميع الحقوق محفوظة.", crvat: "س.ت [رقم]  ·  الرقم الضريبي [رقم]", top: "أعلى",
   menu: "القائمة", close: "إغلاق", contact: "تواصل", startProject: "ابدأ مشروعاً",
   heroKicker: "الرياض، المملكة العربية السعودية، منذ 2014", h1a: "نبني", h1b: "قيمة حقيقية", h1c: "من خلال التواصل", h1d: "الرقمي",
   heroLead: "",
   footerDesc: "شركة سعودية رائدة في الاتصال الرقمي، الاستراتيجية والمحتوى والحملات والقياس تحت سقف واحد، ينجزها فريق يبقى مع الحساب.",
-  seeWork: "شاهد أعمالنا", watchPromo: "شاهد الفيلم التعريفي", heroPhotoCap: "عشر سنوات من تاكت، تفعيل، الرياض", annualReach: "الوصول الرقمي السنوي",
+  seeWork: "شاهد أعمالنا", watchPromo: "شاهد الفيلم التعريفي", heroPhotoCap: "عشر سنوات من tact، تفعيل، الرياض", annualReach: "الوصول الرقمي السنوي",
   servicesKicker: "خدماتنا", whatWeDo: "الخدمات", servicesIntro: "",
-  strip1: "فريق عمل تاكت", strip2: "فعاليات تاكت", strip3: "تجارب تاكت التفاعلية",
-  numbersKicker: "تاكت بالأرقام", numbersHead: "", numbersNote: "",
+  strip1: "فريق عمل tact", strip2: "فعاليات tact", strip3: "تجارب tact التفاعلية",
+  numbersKicker: "tact بالأرقام", numbersHead: "", numbersNote: "",
   sectorsKicker: "القطاعات", sectorsHead: "القطاعات التي نعمل فيها", sectorsIntro: "الثقافة والصحة والرياضة والترفيه والتقنية، لكل قطاع جمهوره ونبرته وإيقاعه.",
-  partnersKicker: "الشراكات", learnMoreWork: "أعرف أكثر", partnersHead: "شراكات تصنع أثر", partnersIntro: "في تاكت، نؤمن أن الشراكة الناجحة ما تكون مجرد حضور، بل فرصة نصنع من خلالها أثرًا يمتد أبعد من الحدث.", servicesDelivered: "الخدمات المقدمة",
+  partnersKicker: "الشراكات", learnMoreWork: "أعرف أكثر", partnersHead: "شراكات تصنع أثر", partnersIntro: "في tact، نؤمن أن الشراكة الناجحة ما تكون مجرد حضور، بل فرصة نصنع من خلالها أثرًا يمتد أبعد من الحدث.", servicesDelivered: "الخدمات المقدمة",
   awardsKicker: "الجوائز، حفل جوائز الإعلام الرقمي 2025", awardsHead: "أربع جوائز لأعمال صُنعت في المملكة", awardsIntro: "خلال مسيرتنا الممتدة؛ وبالشراكة مع عملائنا، قدنا كبرى الحملات، وحققنا أفضل النتائج، بالاعتماد على منهجية تضع العميل أوّلًا، وتسخّر الخبرات والكفاءات لتحقيق المنجزات التي نفخر دومًا بتحقيقها، مع فريقنا الذي يبحث عن النجاح في كل تحدّي.",
-  accredKicker: "الاعتمادات", accredHead: "", accredIntro: "", viewCert: "عرض الشهادة",
   valuesKicker: "قيمنا", valuesHead: "قيم نؤمن بها، وأثر نصنعه", valuesIntro: "",
-  ctaHead: "تاكت، نصنع الأثر", ctaBody: "أرسل لنا موجزك ونعود إليك بخطة وفريق وجدول زمني."
+  ctaHead: "tact، نصنع الأثر", ctaBody: "أرسل لنا موجزك ونعود إليك بخطة وفريق وجدول زمني."
 };
 
 const INTRO_PIECES = [
@@ -2626,12 +2753,12 @@ const HS_CASES = [
   { img: "giveaway", label: "Royal Institute of Traditional Arts - Wirth", labelAr: "المعهد الملكي للفنون التقليدية - ورث", kicker: "2026, Royal Institute of Traditional Arts - Wirth", kickerAr: "2026، المعهد الملكي للفنون التقليدية - ورث", lines: ["Traditional Arts", "Wirth"], linesAr: ["المعهد الملكي للفنون", "التقليدية - ورث"], m: { to: 5.2, dec: 1, pre: "", suf: "M", l: "Impressions", lAr: "ظهور" }, sub: [["1.2M", "Views", "مشاهدة"], ["43K", "Engagements", "تفاعل"], ["155", "Creative pieces", "عمل إبداعي"]] },
   { img: "crowd", label: "Cultural Skills", labelAr: "المهارات الثقافية", kicker: "Ministry of Culture, Best digital marketing campaign, Digital Media Awards 2025", kickerAr: "وزارة الثقافة، أفضل حملة تسويق رقمي، حفل جوائز الإعلام الرقمي 2025", lines: ["Cultural Skills", "competition"], linesAr: ["مسابقة", "المهارات الثقافية"], m: { to: 556, dec: 0, pre: "", suf: "M", l: "Impressions", lAr: "ظهور" }, sub: [["15.8M", "Engagements", "تفاعل"]] },
   { img: "booth-wide", label: "Riyadh Season", labelAr: "موسم الرياض", kicker: "General Entertainment Authority, since 2019", kickerAr: "الهيئة العامة للترفيه، منذ 2019", lines: ["Riyadh Season,", "around the clock"], linesAr: ["موسم الرياض،", "على مدار الساعة"], m: { to: 70, dec: 0, pre: "", suf: "", l: "Posts a day, on average", lAr: "منشوراً يومياً في المتوسط" }, sub: [["15", "Specialists on site, 24/7", "متخصصاً في الموقع على مدار الساعة"]] },
-  { img: "ten-lit", label: "Ten years of tact", labelAr: "عشر سنوات من تاكت", kicker: "Ten years of tact, activation, Riyadh", kickerAr: "عشر سنوات من تاكت، تفعيل، الرياض", lines: ["Ten years", "of tact"], linesAr: ["عشر سنوات", "من تاكت"], m: { to: 14, dec: 0, pre: "+", suf: "B", l: "Annual digital reach", lAr: "وصول رقمي سنوي" }, sub: [] }
+  { img: "ten-lit", label: "Ten years of tact", labelAr: "عشر سنوات من tact", kicker: "Ten years of tact, activation, Riyadh", kickerAr: "عشر سنوات من tact، تفعيل، الرياض", lines: ["Ten years", "of tact"], linesAr: ["عشر سنوات", "من tact"], m: { to: 14, dec: 0, pre: "+", suf: "B", l: "Annual digital reach", lAr: "وصول رقمي سنوي" }, sub: [] }
 ];
 const HS0 = { slide: 0, prev: -1, dir: 1, paused: false, on: false };
 // Client logos as SVG: add the slot id here once its file is in assets/logos/<id>.svg
-const LOGO_SVG = {"logo-al-qadsiah-club":0.85,"logo-alrajhi-bank":2.81,"logo-architecture-design-commission":3.11,"logo-awqaf":2.09,"logo-cyberani":3.26,"logo-diriyah-club":0.75,"logo-diriyah-company":1.0,"logo-diriyah-season":1.96,"logo-donations-platform":1.33,"logo-ehsan":0.87,"logo-elm":2.52,"logo-enjoy-saudi":0.92,"logo-film-commission":6.59,"logo-gea":1.81,"logo-health-holding":2.87,"logo-health-transformation":2.9,"logo-heritage-commission":1.82,"logo-housing-program":2.84,"logo-jeddah-season":1.64,"logo-kfshrc":1.88,"logo-literature-publishing-translation-commission":11.53,"logo-local-content":3.45,"logo-mada":2.94,"logo-mawani":2.11,"logo-ministry-of-culture":2.79,"logo-ministry-of-finance":2.92,"logo-ministry-of-hajj":3.19,"logo-ministry-of-health":1.09,"logo-ministry-of-investment":3.44,"logo-ministry-of-tourism":3.03,"logo-ministry-of-transport":2.23,"logo-mobily":0.63,"logo-museums-commission":8.22,"logo-national-events-center":1.11,"logo-national-transformation":2.62,"logo-new-murabba":1.33,"logo-nildp":3.62,"logo-qiddiya":1.06,"logo-quality-of-life":2.63,"logo-riyadh-season":0.71,"logo-sami":1.41,"logo-saudi-banks":2.57,"logo-saudi-esports-federation":2.81,"logo-saudi-games":0.53,"logo-saudi-payments":1.55,"logo-saudi-sports-for-all-federation":3.2,"logo-site":3.65,"logo-social-development-bank":1.36,"logo-theater-arts":9.81,"logo-thiqah":1.31,"logo-traditional-arts":2.19,"logo-vision-2030":1.5,"logo-zahra-association":2.64,"logo-zatca":1.62};
-const LOGO_WT = {"logo-literature-publishing-translation-commission":1.45,"logo-theater-arts":1.4,"logo-museums-commission":1.32,"logo-film-commission":1.28,"logo-saudi-games":0.72,"logo-mobily":0.76,"logo-riyadh-season":0.8,"logo-diriyah-club":0.82,"logo-al-qadsiah-club":0.88,"logo-ehsan":0.88,"logo-enjoy-saudi":0.9};
+const LOGO_SVG = {"logo-al-qadsiah-club":0.47,"logo-alrajhi-bank":2.81,"logo-architecture-design-commission":7.67,"logo-awqaf":2.04,"logo-cyberani":3.26,"logo-diriyah-club":0.75,"logo-diriyah-company":1.0,"logo-diriyah-season":1.96,"logo-donations-platform":1.33,"logo-ehsan":0.87,"logo-elm":2.52,"logo-enjoy-saudi":0.92,"logo-film-commission":5.27,"logo-gea":1.81,"logo-health-holding":1.16,"logo-health-transformation":2.9,"logo-heritage-commission":5.82,"logo-housing-program":2.84,"logo-jeddah-season":1.64,"logo-kfshrc":1.88,"logo-literature-publishing-translation-commission":8.7,"logo-local-content":3.26,"logo-mada":2.94,"logo-mawani":2.05,"logo-ministry-of-culture":1.56,"logo-ministry-of-finance":2.8,"logo-ministry-of-hajj":3.03,"logo-ministry-of-health":1.09,"logo-ministry-of-investment":3.25,"logo-ministry-of-tourism":2.89,"logo-ministry-of-transport":2.17,"logo-mobily":0.63,"logo-museums-commission":6.09,"logo-national-events-center":1.11,"logo-national-transformation":2.62,"logo-new-murabba":1.33,"logo-nildp":3.62,"logo-qiddiya":1.06,"logo-quality-of-life":2.63,"logo-riyadh-season":0.71,"logo-sami":2.43,"logo-saudi-banks":2.57,"logo-saudi-esports-federation":2.68,"logo-saudi-games":0.54,"logo-saudi-payments":1.55,"logo-saudi-sports-for-all-federation":3.0,"logo-site":3.65,"logo-social-development-bank":1.36,"logo-theater-arts":8.05,"logo-thiqah":1.31,"logo-traditional-arts":2.13,"logo-vision-2030":1.5,"logo-zahra-association":2.64,"logo-zatca":1.6,"logo-al-ahli-club":0.88,"logo-al-shabab-club":1.0,"logo-cultural-talents-tournament":0.77,"logo-federation-of-saudi-chambers":3.91,"logo-founding-day-2024":3.11,"logo-king-salman-arabic-academy":3.42,"logo-ramadan-season":1.12,"logo-riyadh-parking":3.75,"logo-sabic":1.91,"logo-sdaia":2.72,"logo-spl":1.71,"logo-tourism-development-fund":3.12,"logo-tuwaiq-academy":1.5,"logo-year-of-arabic-poetry":1.71,"logo-year-of-saudi-coffee":2.82,"logo-year-of-the-camel":1.1};
+const LOGO_WT = {"logo-literature-publishing-translation-commission":1.05,"logo-theater-arts":1.01,"logo-museums-commission":0.99,"logo-film-commission":0.87,"logo-saudi-games":0.93,"logo-mobily":0.76,"logo-riyadh-season":0.8,"logo-diriyah-club":0.79,"logo-al-qadsiah-club":0.94,"logo-ehsan":0.88,"logo-enjoy-saudi":0.9,"logo-al-ahli-club":0.78,"logo-al-shabab-club":0.78,"logo-architecture-design-commission":0.96,"logo-awqaf":0.87,"logo-cultural-talents-tournament":0.86,"logo-federation-of-saudi-chambers":1.26,"logo-founding-day-2024":1.14,"logo-health-holding":1.12,"logo-heritage-commission":1.01,"logo-king-salman-arabic-academy":1.2,"logo-local-content":1.1,"logo-mawani":0.99,"logo-ministry-of-culture":0.81,"logo-ministry-of-finance":1.17,"logo-ministry-of-hajj":1.25,"logo-ministry-of-health":1.12,"logo-ministry-of-investment":1.1,"logo-ministry-of-tourism":1.12,"logo-ministry-of-transport":1.29,"logo-ramadan-season":0.85,"logo-riyadh-parking":0.94,"logo-sabic":1.06,"logo-saudi-esports-federation":0.93,"logo-saudi-sports-for-all-federation":1.12,"logo-sdaia":0.95,"logo-spl":0.83,"logo-tourism-development-fund":1.1,"logo-traditional-arts":1.03,"logo-tuwaiq-academy":1.14,"logo-year-of-arabic-poetry":0.95,"logo-year-of-saudi-coffee":0.88,"logo-year-of-the-camel":1.2,"logo-zatca":1.2};
 const PARTNER_META = {
   "assets/partners/creative-summit.webp": { ar: 2.57, wt: 1.05 },
   "assets/partners/hajj-media-hub.webp": { ar: 2.45, wt: 1.08 },
@@ -2854,7 +2981,87 @@ const CLIENT_LOGOMAP = {
   "zahra association": "logo-zahra-association",
   "zahra breast cancer association": "logo-zahra-association",
   "جمعية زهرة": "logo-zahra-association",
-  "جمعية زهرة لسرطان الثدي": "logo-zahra-association"
+  "جمعية زهرة لسرطان الثدي": "logo-zahra-association",
+  "ministry of health": "logo-ministry-of-health",
+  "وزارة الصحة": "logo-ministry-of-health",
+  "health holding": "logo-health-holding",
+  "الصحة القابضة": "logo-health-holding",
+  "ministry of finance": "logo-ministry-of-finance",
+  "وزارة المالية": "logo-ministry-of-finance",
+  "ministry of investment": "logo-ministry-of-investment",
+  "وزارة الاستثمار": "logo-ministry-of-investment",
+  "ministry of tourism": "logo-ministry-of-tourism",
+  "وزارة السياحة": "logo-ministry-of-tourism",
+  "ministry of hajj and umrah": "logo-ministry-of-hajj",
+  "وزارة الحج والعمرة": "logo-ministry-of-hajj",
+  "ministry of transport and logistic services": "logo-ministry-of-transport",
+  "وزارة النقل والخدمات اللوجستية": "logo-ministry-of-transport",
+  "local content and government procurement authority": "logo-local-content",
+  "هيئة المحتوى المحلي والمشتريات الحكومية": "logo-local-content",
+  "general authority for awqaf": "logo-awqaf",
+  "الهيئة العامة للأوقاف": "logo-awqaf",
+  "saudi ports authority (mawani)": "logo-mawani",
+  "الهيئة العامة للموانئ": "logo-mawani",
+  "zakat, tax and customs authority": "logo-zatca",
+  "هيئة الزكاة والضريبة والجمارك": "logo-zatca",
+  "saudi data and ai authority (sdaia)": "logo-sdaia",
+  "الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)": "logo-sdaia",
+  "saudi post (spl)": "logo-spl",
+  "البريد السعودي (سبل)": "logo-spl",
+  "sabic": "logo-sabic",
+  "سابك": "logo-sabic",
+  "tourism development fund": "logo-tourism-development-fund",
+  "صندوق التنمية السياحي": "logo-tourism-development-fund",
+  "tuwaiq academy": "logo-tuwaiq-academy",
+  "أكاديمية طويق": "logo-tuwaiq-academy",
+  "riyadh parking": "logo-riyadh-parking",
+  "مواقف الرياض": "logo-riyadh-parking",
+  "federation of saudi chambers": "logo-federation-of-saudi-chambers",
+  "اتحاد الغرف السعودية": "logo-federation-of-saudi-chambers",
+  "king salman global academy for arabic language": "logo-king-salman-arabic-academy",
+  "مجمع الملك سلمان العالمي للغة العربية": "logo-king-salman-arabic-academy",
+  "ministry of culture": "logo-ministry-of-culture",
+  "وزارة الثقافة": "logo-ministry-of-culture",
+  "the royal institute of traditional arts": "logo-traditional-arts",
+  "المعهد الملكي للفنون التقليدية": "logo-traditional-arts",
+  "theater and performing arts commission": "logo-theater-arts",
+  "هيئة المسرح والفنون الأدائية": "logo-theater-arts",
+  "literature, publishing & translation commission": "logo-literature-publishing-translation-commission",
+  "هيئة الأدب والنشر والترجمة": "logo-literature-publishing-translation-commission",
+  "heritage commission": "logo-heritage-commission",
+  "هيئة التراث": "logo-heritage-commission",
+  "architecture & design commission": "logo-architecture-design-commission",
+  "هيئة فنون العمارة والتصميم": "logo-architecture-design-commission",
+  "film commission": "logo-film-commission",
+  "هيئة الأفلام": "logo-film-commission",
+  "museums commission": "logo-museums-commission",
+  "هيئة المتاحف": "logo-museums-commission",
+  "cultural talents tournament": "logo-cultural-talents-tournament",
+  "مسابقة المهارات الثقافية": "logo-cultural-talents-tournament",
+  "founding day 2024": "logo-founding-day-2024",
+  "يوم التأسيس 2024": "logo-founding-day-2024",
+  "ramadan season": "logo-ramadan-season",
+  "موسم رمضان": "logo-ramadan-season",
+  "the year of saudi coffee 2022": "logo-year-of-saudi-coffee",
+  "عام القهوة السعودية 2022": "logo-year-of-saudi-coffee",
+  "the year of arabic poetry 2023": "logo-year-of-arabic-poetry",
+  "عام الشعر العربي 2023": "logo-year-of-arabic-poetry",
+  "the year of the camel 2024": "logo-year-of-the-camel",
+  "عام الإبل 2024": "logo-year-of-the-camel",
+  "saudi sports for all federation": "logo-saudi-sports-for-all-federation",
+  "الاتحاد السعودي للرياضة للجميع": "logo-saudi-sports-for-all-federation",
+  "saudi esports federation": "logo-saudi-esports-federation",
+  "الاتحاد السعودي للرياضات الإلكترونية": "logo-saudi-esports-federation",
+  "saudi games": "logo-saudi-games",
+  "دورة الألعاب السعودية": "logo-saudi-games",
+  "al-qadsiah club": "logo-al-qadsiah-club",
+  "نادي القادسية": "logo-al-qadsiah-club",
+  "diriyah club": "logo-diriyah-club",
+  "نادي الدرعية": "logo-diriyah-club",
+  "al-ahli club": "logo-al-ahli-club",
+  "النادي الأهلي": "logo-al-ahli-club",
+  "al-shabab club": "logo-al-shabab-club",
+  "نادي الشباب": "logo-al-shabab-club"
 };
 const clientLogoId = (name) => {
   if (!name) return "";
@@ -2869,6 +3076,46 @@ const clientLogoId = (name) => {
   return "logo-" + key.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 };
 const LOGO_WEBP = {
+  "logo-al-ahli-club": true,
+  "logo-al-qadsiah-club": true,
+  "logo-al-shabab-club": true,
+  "logo-architecture-design-commission": true,
+  "logo-awqaf": true,
+  "logo-cultural-talents-tournament": true,
+  "logo-diriyah-club": true,
+  "logo-federation-of-saudi-chambers": true,
+  "logo-film-commission": true,
+  "logo-founding-day-2024": true,
+  "logo-health-holding": true,
+  "logo-heritage-commission": true,
+  "logo-king-salman-arabic-academy": true,
+  "logo-literature-publishing-translation-commission": true,
+  "logo-local-content": true,
+  "logo-mawani": true,
+  "logo-ministry-of-culture": true,
+  "logo-ministry-of-finance": true,
+  "logo-ministry-of-hajj": true,
+  "logo-ministry-of-health": true,
+  "logo-ministry-of-investment": true,
+  "logo-ministry-of-tourism": true,
+  "logo-ministry-of-transport": true,
+  "logo-museums-commission": true,
+  "logo-ramadan-season": true,
+  "logo-riyadh-parking": true,
+  "logo-sabic": true,
+  "logo-saudi-esports-federation": true,
+  "logo-saudi-games": true,
+  "logo-saudi-sports-for-all-federation": true,
+  "logo-sdaia": true,
+  "logo-spl": true,
+  "logo-theater-arts": true,
+  "logo-tourism-development-fund": true,
+  "logo-traditional-arts": true,
+  "logo-tuwaiq-academy": true,
+  "logo-year-of-arabic-poetry": true,
+  "logo-year-of-saudi-coffee": true,
+  "logo-year-of-the-camel": true,
+  "logo-zatca": true,
   "logo-cyberani": true,
   "logo-elm": true,
   "logo-heritage-commission": true,
@@ -2911,7 +3158,9 @@ const LOGO_WEBP = {
   "logo-kfshrc": true,
   "logo-zahra-association": true
 };
-const COLORED_LOGOS = { "logo-diriyah-club": true, "logo-film-commission": true, "logo-health-holding": true, "logo-vision-2030": true, "logo-diriyah-season": true };
+const COLORED_LOGOS = { "logo-vision-2030": true, "logo-diriyah-season": true };
+// Badge logos whose plain silhouette would be a solid shape: white-on-dark spots use these cut-out versions
+const LOGO_MONO = { "logo-al-ahli-club": true, "logo-al-shabab-club": true, "logo-awqaf": true, "logo-year-of-the-camel": true };
 const isColorLogo = (id) => !!(LOGO_WEBP[id] || COLORED_LOGOS[id]);
 const logoItem = (name, id) => {
   const actualId = (id && id !== "logo-" && id !== "logo") ? id : clientLogoId(name);
@@ -3425,14 +3674,6 @@ class Component extends DCLogic {
     this._hdRaf = requestAnimationFrame(tick);
   }
 
-  goSv(i, e) {
-    if (e && e.preventDefault) e.preventDefault();
-    const sec = document.querySelector('[data-sv="' + i + '"]');
-    if (!sec) return;
-    const vh = window.innerHeight, r = sec.getBoundingClientRect(), extra = r.height > vh + 40 ? (r.height - vh) * .55 : -64;
-    window.scrollTo({ top: window.scrollY + r.top + extra, behavior: "smooth" });
-  }
-
   scrollSx() {
     const el = document.querySelector("[data-sx]");
     if (!el) return;
@@ -3483,11 +3724,10 @@ class Component extends DCLogic {
   goStory(i, e) {
     if (e && e.preventDefault) e.preventDefault();
     const sec = document.querySelectorAll("[data-st]")[i];
-    if (sec) window.scrollTo({ top: window.scrollY + sec.getBoundingClientRect().top - 64, behavior: "smooth" });
-  }
-
-  goAbVal(i) {
-    this.setState({ abIdx: i }, () => this.replay("abval"));
+    if (!sec) return;
+    if (e) sec.focus({ preventScroll: true });
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    sec.scrollIntoView({ block: "start", behavior: reduced ? "instant" : "smooth" });
   }
 
   syncA() {
@@ -3596,6 +3836,8 @@ class Component extends DCLogic {
       const vis = (sec) => {
         const r = sec.getBoundingClientRect(), vh = window.innerHeight;
         const seen = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+        // Tall content sections (e.g. the work gallery) reveal as soon as their top is on screen, not after a scroll
+        if (r.height > 0 && sec.hasAttribute("data-reveal-early") && r.top < vh * 0.9 && r.bottom > 0) return true;
         return r.height > 0 && seen >= Math.min(r.height, vh) * 0.55;
       };
       sections.forEach((sec) => { if (!vis(sec)) this.revealTargets(sec).forEach((el) => el.classList.add("is-pending")); });
@@ -3801,7 +4043,7 @@ class Component extends DCLogic {
         today: "اليوم",
         hijri: "الهجري",
         heroTitle: "خطّط.. رتّب.. راجع.",
-        heroLead: "تقويم تاكت 2026 يجمع أهم الأحداث والتواريخ التي تنظّم أعمالكم وترتّب أيامكم، على مدار العامين الميلادي والهجري 1447 و1448.",
+        heroLead: "تقويم tact 2026 يجمع أهم الأحداث والتواريخ التي تنظّم أعمالكم وترتّب أيامكم، على مدار العامين الميلادي والهجري 1447 و1448.",
         downloadPdf: "تحميل التقويم (PDF)",
         getApp: "حمّل التطبيق",
         yearKicker: "على مدار العام",
@@ -4150,7 +4392,7 @@ class Component extends DCLogic {
           img: TL_IMG[i % TL_IMG.length],
           order: i % 2 ? -1 : 0,
           isLogo,
-          photoBg: isLogo ? "#ffffff" : "#282829",
+          photoBg: isLogo ? "#f0ede8" : "#282829",
           photoBorder: isLogo ? "1px solid rgba(40,40,41,.08)" : "none",
           photoShadow: isLogo ? "0 20px 40px -20px rgba(40,40,41,.12)" : "none",
           imgFit: isLogo ? "contain" : "cover",
@@ -4162,7 +4404,6 @@ class Component extends DCLogic {
       aboutHeroPrefix: ar ? "عن" : "About",
       tactWordPaths: LOGO_PATHS.slice(0, 4),
       ...(() => {
-        const nar = w < 1040, ai = this.state.abIdx || 0;
         const arParas = [
           "تأسست tact عام 2014 برؤية سبّاقة وواعدة تستند على مسار استراتيجي واضح، وأهداف مدروسة تستشرف المستقبل التواصلي، حيث تميزت في تنفيذ الخدمات الاتصالية التي تتمثل في التخطيط وبناء الاستراتيجيات وتقديم الاستشارات لكافة مشاريع التواصل في كبرى الجهات الحكومية والشركات الخاصة والمؤسسات غير الربحية على أكمل وجه.",
           "بأيدي فريق عمل محترف يتكوّن من 250 موظفًا مؤهلًا ومتميزًا، واقتناص احتياجات سوق العمل الاتصالي في المملكة وتلبيتها بكل كفاءة في تنفيذ وإدارة المشاريع التسويقية والاتصالية بأنواعها من خلال العمل وفق أفضل الممارسات والأدوات الحديثة واستقطاب المزيد من الكفاءات وأصحاب الخبرة.",
@@ -4203,24 +4444,11 @@ class Component extends DCLogic {
           return { tokens };
         };
         const abParagraphs = (ar ? arParas : enParas).map(buildPara);
-        const abValsArr = (ar ? VALUES_AR : AB_VALUES).map((v, i) => {
-          const on = i === ai, ic = VALUE_ICONS[i % VALUE_ICONS.length];
-          return {
-            ...v, iconD: ic.d, iconD2: ic.d2,
-            bg: on ? "#f15d2a" : "rgba(255,255,255,.04)",
-            bd: on ? "#f15d2a" : "rgba(255,255,255,.14)",
-            fg: "#ffffff",
-            iconBg: on ? "rgba(255,255,255,.2)" : "rgba(241,93,42,.16)",
-            iconFg: on ? "#ffffff" : "#f15d2a",
-            exp: on ? "true" : "false",
-            go: () => this.goAbVal(i)
-          };
+        const abVals = (ar ? VALUES_AR : AB_VALUES).map((value, i) => {
+          const icon = VALUE_ICONS[i % VALUE_ICONS.length];
+          return { ...value, iconD: icon.d, iconD2: icon.d2 };
         });
-        return {
-          abParagraphs,
-          abVals: abValsArr,
-          abValCur: abValsArr[ai] || abValsArr[0]
-        };
+        return { abParagraphs, abVals };
       })(),
       whyItems: WHY,
       whyPanels: WHY.map((w, i) => { const dark = i % 2 === 1; return { ...w, bg: dark ? "#282829" : "#ffffff", fg: dark ? "#ffffff" : "#282829", sub: dark ? "rgba(255,255,255,.72)" : "rgba(40,40,41,.72)", stroke: dark ? "rgba(255,255,255,.35)" : "rgba(40,40,41,.25)", go: (e) => this.goWhy(i, e) }; }),
@@ -4265,20 +4493,33 @@ class Component extends DCLogic {
       isLeadership: page === "leadership", isStories: page === "stories",
       ...(() => {
         const si = this.state.storyIdx || 0, on = !!this.state.storyBar, pad = (n) => String(n).padStart(2, "0");
+        const stories = STORIES.map((st, i) => {
+          const stStats = ar ? STORY_STATS_AR : STORY_STATS; const k = stStats[i] || { to: st.services.length, label: ar ? "الخدمات المقدمة" : "services delivered" };
+          const body = (this.state.lang === "ar" ? (x) => ((window.TACT_AR || {})[x] ?? x) : (x) => x)(st.body), q = body.search(/[?؟] /), d = body.search(/[.؛] /);
+          const cut = q > 0 && q < 260 ? q + 1 : (d > 0 ? d + 1 : body.length);
+          const dark = i % 2 === 1, logo = STORY_LOGOS[i] || "", sm = STORY_META[logo] || { ar: 2, wt: 1 };
+          const sp = fitLogo(sm.ar, 5700, 42, 76, 210, sm.wt), sl = fitLogo(sm.ar, 11000, 44, 92, 300, sm.wt);
+          return { ...st, logo, pw: sp.w, ph: sp.h, lw: sl.w, lh: sl.h, num: pad(i + 1), total: pad(STORIES.length), to: k.to, from: k.from || 0, suf: k.suf || "", statLabel: k.label, statShort: k.to + (k.suf || ""),
+            lead: body.slice(0, cut), rest: body.slice(cut + 1),
+            leadTokens: tokTact(body.slice(0, cut)), restTokens: tokTact(body.slice(cut + 1)),
+            svc: st.services.map((t, j) => ({ t, n: pad(j + 1) })),
+            bg: dark ? "#282829" : "#ffffff", fg: dark ? "#ffffff" : "#282829", sub: dark ? "rgba(255,255,255,.72)" : "rgba(40,40,41,.74)", line: dark ? "rgba(255,255,255,.16)" : "rgba(40,40,41,.14)",
+            go: (e) => this.goStory(i, e) };
+        });
+        const ribbon = (items, className) => ({
+          className,
+          groups: [
+            { items, className: "", hidden: "false", tab: 0 },
+            ...Array.from({ length: 5 }, () => ({ items, className: "stories-ribbon-repeat", hidden: "true", tab: -1 }))
+          ]
+        });
+        const midpoint = Math.ceil(stories.length / 2);
         return {
-          stories: STORIES.map((st, i) => {
-            const stStats = ar ? STORY_STATS_AR : STORY_STATS; const k = stStats[i] || { to: st.services.length, label: ar ? "الخدمات المقدمة" : "services delivered" };
-            const body = (this.state.lang === "ar" ? (x) => ((window.TACT_AR || {})[x] ?? x) : (x) => x)(st.body), q = body.search(/[?؟] /), d = body.search(/[.؛] /);
-            const cut = q > 0 && q < 260 ? q + 1 : (d > 0 ? d + 1 : body.length);
-            const dark = i % 2 === 1, logo = STORY_LOGOS[i] || "", sm = STORY_META[logo] || { ar: 2, wt: 1 };
-            const sp = fitLogo(sm.ar, 1950, 22, 38, 155, sm.wt), sl = fitLogo(sm.ar, 4300, 30, 54, 215, sm.wt);
-            return { ...st, logo, pw: sp.w, ph: sp.h, lw: sl.w, lh: sl.h, num: pad(i + 1), total: pad(STORIES.length), to: k.to, from: k.from || 0, suf: k.suf || "", statLabel: k.label, statShort: k.to + (k.suf || ""),
-              lead: body.slice(0, cut), rest: body.slice(cut + 1),
-              leadTokens: tokTact(body.slice(0, cut)), restTokens: tokTact(body.slice(cut + 1)),
-              svc: st.services.map((t, j) => ({ t, n: pad(j + 1) })),
-              bg: dark ? "#282829" : "#ffffff", fg: dark ? "#ffffff" : "#282829", sub: dark ? "rgba(255,255,255,.72)" : "rgba(40,40,41,.74)", line: dark ? "rgba(255,255,255,.16)" : "rgba(40,40,41,.14)",
-              go: (e) => this.goStory(i, e) };
-          }),
+          stories,
+          storyRibbons: [
+            ribbon(stories.slice(0, midpoint), "stories-ribbon--front"),
+            ribbon(stories.slice(midpoint), "")
+          ],
           storyCur: { num: pad(si + 1), client: STORIES[si].client },
           storyDots: STORIES.map((_, i) => ({ w: i === si ? "18px" : "6px", bg: i === si ? "#f15d2a" : "rgba(255,255,255,.3)" })),
           storyBarOp: on ? "1" : "0", storyBarY: on ? "0px" : "24px", storyBarPe: on ? "auto" : "none",
@@ -4286,35 +4527,17 @@ class Component extends DCLogic {
           storyPrevGlyph: ar ? "→" : "←", storyNextGlyph: ar ? "←" : "→"
         };
       })(),
-      allLeaders: LEADERS.map((l, i) => ({
-        ...l,
-        num: String(i + 1).padStart(2, "0"),
-        nameShown: l.name || "Name to be added",
-        nameOp: l.name ? "1" : ".62",
-        showRole: !!l.role,
-        imgUrl: l.img ? "url(" + l.img + ")" : "none",
-        iconDisplay: l.isIcon ? "flex" : "none",
-        slotLabel: l.img || l.isIcon ? "none" : "block"
+      leaderProfiles: LEADERS.map((leader, i) => ({
+        ...leader,
+        layout: i < 2 ? "ld-profile--principal" : "",
+        loading: i < 2 ? "eager" : "lazy"
       })),
-      founderLeader: (() => {
-        const l = LEADERS[0];
-        return { ...l, nameShown: l.name, imgUrl: l.img ? "url(" + l.img + ")" : "none" };
-      })(),
-      execLeaders: LEADERS.slice(1).map((l) => ({
-        ...l,
-        nameShown: l.name,
-        imgUrl: l.img ? "url(" + l.img + ")" : "none",
-        iconDisplay: l.isIcon ? "flex" : "none"
-      })),
-      founder: (() => { const l = LEADERS[0]; return { ...l, imgUrl: l.img ? "url(" + l.img + ")" : "none", slotLabel: l.img ? "none" : "block" }; })(),
-      ceo: (() => { const l = LEADERS[1]; return { ...l, nameShown: l.name || "Name to be added", nameOp: l.name ? "1" : ".62", imgUrl: l.img ? "url(" + l.img + ")" : "none", slotLabel: l.img ? "none" : "block" }; })(),
-      leaders: LEADERS.slice(2).map((l, i) => ({ ...l, num: String(i + 1).padStart(2, "0"), nameShown: l.name || "Name to be added", nameOp: l.name ? "1" : ".62", imgUrl: l.img ? "url(" + l.img + ")" : "none", iconDisplay: l.isIcon ? "flex" : "none", slotLabel: l.img || l.isIcon ? "none" : "block" })),
       goHome: this.go("home"), goContact: this.go("contact"), goCalendar: this.go("calendar"), goServices: this.go("services"),
       magLabel: ar ? "نصنع الأثر" : "We make an impact", magCta: ar ? "ابدأ مشروعك" : "Start a project",
       magWords: (ar ? "نصنع الأثر" : "We make an impact").split(" ").map((w, wi) => ({ chars: (ar ? [w] : w.split("")).map((ch) => ({ ch, ink: wi >= (ar ? 1 : 2) ? "#f15d2a" : "#ffffff" })) })),
       magMove: (e) => { if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return; e.currentTarget.querySelectorAll("[data-mag]").forEach((s) => { const r = s.getBoundingClientRect(), dx = r.left + r.width / 2 - e.clientX, dy = r.top + r.height / 2 - e.clientY, d = Math.hypot(dx, dy), f = Math.max(0, 1 - d / 220); s.style.transform = f ? "translate(" + (dx / (d || 1) * f * 34).toFixed(1) + "px," + (dy / (d || 1) * f * 34).toFixed(1) + "px) rotate(" + (dx / (d || 1) * f * 8).toFixed(1) + "deg)" : ""; }); },
       magLeave: (e) => e.currentTarget.querySelectorAll("[data-mag]").forEach((s) => { s.style.transform = ""; }),
-      calLabel: ar ? "تقويم تاكت" : "tact Calendar",
+      calLabel: ar ? "تقويم tact" : "tact Calendar",
       ...(() => { const n = new Date(), d = n.getFullYear() === 2026 ? n : new Date(2026, 0, 1), nx = new Date(d.getTime() + 864e5); return { calDay: String(d.getDate()).padStart(2, "0"), calNext: String(nx.getDate()).padStart(2, "0") }; })(),
       calBd: page === "calendar" ? "#f15d2a" : "rgba(255,255,255,.22)",
       calBg: page === "calendar" ? "#f15d2a" : "rgba(255,255,255,.04)",
@@ -4362,7 +4585,6 @@ class Component extends DCLogic {
         SERVICES.forEach((sv, i) => { o["sv" + i] = sv; });
         return { ...o,
           svH: nar ? "auto" : "180vh", svPos: nar ? "relative" : "sticky", svInnerH: nar ? "0" : "100vh",
-          svNav: SERVICES.map((sv, i) => ({ num: sv.num, title: sv.title, go: (e) => this.goSv(i, e) })),
           svMarquee: Array(3).fill(SERVICES.map((sv) => sv.title).join(" · ")).join(" · ") + " ·",
           svDays: ar ? ["الأحد", "الاثنين", "الثلاثاء", "الاربعاء", "الخميس", "الجمعة", "السبت"] : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
           svCal: (() => { let sd = 7; const rn = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }; const ord = Array.from({ length: 35 }, (_, k) => k); for (let k = 34; k > 0; k--) { const j = Math.floor(rn() * (k + 1)); [ord[k], ord[j]] = [ord[j], ord[k]]; } return Array.from({ length: 35 }, (_, k) => { const x = rn(), t = x < .36 ? "p" : x < .6 ? "s" : ""; return { t, o: String(ord[k]), label: t === "p" ? (ar ? "منشور" : "Post") : t === "s" ? (ar ? "قصة" : "Story") : "" }; }); })(),
@@ -4425,12 +4647,12 @@ class Component extends DCLogic {
             const on = this.state.rowHov === i, has = x.clients.length > 0;
             const base = x.clients.map((n) => {
               const id = clientLogoId(n), r = LOGO_SVG[id] || 2.0, wt = LOGO_WT[id] || 1;
-              const sz = fitLogo(r, 3200, 22, 42, r > 4 ? 245 : 165, wt);
+              const sz = wide ? fitLogo(r, 6200, r > 4 ? 46 : 34, 74, r > 4 ? 420 : 240, wt) : fitLogo(r, 3800, r > 4 ? 34 : 28, 56, r > 4 ? 300 : 170, wt);
               return { name: n, w: sz.w, h: sz.h, bg: logoItem(n, id).svgBg + " center / contain no-repeat", txt: "", f: "none" };
             });
             let loop = base; while (has && loop.length < 8) loop = loop.concat(base);
             return { name: x.name, body: x.body, bodyInk: "rgba(40,40,41,.72)", hasTrack: has, noTrack: !has && wide, inlineBody: !wide, overlayBody: wide,
-              cols: wide ? "minmax(0, 420px) minmax(0, 1fr)" : "minmax(0, 1fr)", trackH: wide ? "92px" : "80px",
+              cols: wide ? "minmax(0, 420px) minmax(0, 1fr)" : "minmax(0, 1fr)", trackH: wide ? "112px" : "88px", itemH: wide ? "80px" : "62px", gap: wide ? "52px" : "40px",
               loop: loop.concat(loop), anim: (i % 2 ? "tact-mq-r " : "tact-mq-l ") + (28 + loop.length * 2) + "s linear infinite",
               play: "running", trackOp: 1, bodyOp: 1, bodyTf: "none",
               bgc: on ? "rgba(241,93,42,.05)" : "transparent", ink: on ? "#f15d2a" : "#282829",
@@ -4460,16 +4682,16 @@ class Component extends DCLogic {
       homeSectorActive: this.state.homeSector || 0,
       homeSectors: SECTORS.map((s, i) => {
         const active = i === (this.state.homeSector || 0);
-        const many = s.clients.length > 6;
+        const many = s.clients.length > 6, crowd = s.clients.length > 12;
         const cliLogos = s.clients.map((c) => {
           const item = logoItem(c, clientLogoId(c));
           const r = LOGO_SVG[item.id] || 2.0, wt = LOGO_WT[item.id] || 1;
-          const dSz = fitLogo(r, many ? 5600 : 7600, many ? 24 : 28, many ? 56 : 66, r > 4 ? (many ? 255 : 290) : (many ? 185 : 225), wt);
-          const mSz = fitLogo(r, many ? 3400 : 4400, many ? 18 : 22, many ? 44 : 52, r > 4 ? 215 : 150, wt);
+          const dSz = crowd ? fitLogo(r, 5400, r > 4 ? 36 : 28, 62, r > 4 ? 270 : r > 3 ? 210 : 170, wt) : fitLogo(r, many ? 5600 : 7600, many ? 26 : 28, many ? 58 : 66, r > 4 ? (many ? 260 : 290) : (many ? 185 : 225), wt);
+          const mSz = fitLogo(r, crowd ? 2800 : many ? 3400 : 4400, crowd ? 20 : many ? 22 : 24, crowd ? 40 : many ? 46 : 52, r > 4 ? 215 : 150, wt);
           return {
             name: c,
             hasLogo: item.hasSvg,
-            svgBg: item.svgBg,
+            svgBg: LOGO_MONO[item.id] ? "url(assets/logos/" + item.id + "-mono.webp)" : item.svgBg,
             w: dSz.w,
             h: dSz.h,
             mw: mSz.w,
@@ -4586,13 +4808,13 @@ class Component extends DCLogic {
         { campaign: "Ministry of Culture, Cultural Skills", title: "Cultural Skills Tournament, Silver", subtitle: "Digital Cause Marketing", body: "Our campaign with the Ministry of Culture generated more than 556M impressions and 15.8M engagements.", img: "assets/awards/award-1.webp" },
         { campaign: "Riyadh Marathon, Expo", title: "Riyadh Marathon 2025 Expo, Bronze", subtitle: "Influencer Marketing Campaigns", body: "The Expo campaign brought together more than 41 influencers and helped attract over 40K participants.", img: "assets/awards/award-4.webp" }
       ]).map((a, i) => ({ ...a, img: a.img || ("assets/awards/award-" + (i + 1) + ".webp"), slot: "award-" + (i + 1) })),
-      isoRows: [
-        { code: "ISO 21500:2021", name: "Project management systems", bg: "background-image: url(assets/iso/iso-21500.webp);", pdf: "assets/iso/iso-21500.pdf", thumb: "assets/iso/cert-21500.webp" },
-        { code: "ISO 31000:2018", name: "Risk management systems", bg: "background-image: url(assets/iso/iso-31000.webp);", pdf: "assets/iso/iso-31000.pdf", thumb: "assets/iso/cert-31000.webp" },
-        { code: "ISO 9001:2015", name: "Quality management systems", bg: "background-image: url(assets/iso/iso-9001.webp);", pdf: "assets/iso/iso-9001.pdf", thumb: "assets/iso/cert-9001.webp" },
-        { code: "ISO 45001:2018", name: "Occupational health & safety", bg: "background-image: url(assets/iso/iso-45001.webp);", pdf: "assets/iso/iso-45001.pdf", thumb: "assets/iso/cert-45001.webp" },
-        { code: "ISO 14001:2015", name: "Environmental management systems", bg: "background-image: url(assets/iso/iso-14001.webp);", pdf: "assets/iso/iso-14001.pdf", thumb: "assets/iso/cert-14001.webp" }
-      ].map((r, i) => ({ ...r, name: ar ? ISO_NAMES_AR[i] : r.name })),
+      isoBadges: [
+        { code: "ISO 21500:2021", file: "iso-21500.gif", shape: "iso-wordmark", pdf: "assets/iso/iso-21500.pdf" },
+        { code: "ISO 31000:2018", file: "iso-31000.webp", shape: "iso-seal", pdf: "assets/iso/iso-31000.pdf" },
+        { code: "ISO 9001:2015", file: "iso-9001.webp", shape: "iso-seal", pdf: "assets/iso/iso-9001.pdf" },
+        { code: "ISO 45001:2018", file: "iso-45001.webp", shape: "iso-seal", pdf: "assets/iso/iso-45001.pdf" },
+        { code: "ISO 14001:2015", file: "iso-14001.webp", shape: "iso-seal", pdf: "assets/iso/iso-14001.pdf" }
+      ],
       awards: [
         { title: "Best digital marketing campaign", body: "For the Cultural Skills competition with the Ministry of Culture, over 556 million impressions and 15.8 million engagements." },
         { title: "Best integrated media campaign", body: "For the Ramadan Season 1445 campaign, over 245 million impressions and 55 million video views." },
