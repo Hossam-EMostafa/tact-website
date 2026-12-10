@@ -963,9 +963,6 @@
       <div style="position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255,255,255,.045) 0 1px, transparent 1px 14px);"></div>
       <div style="position: relative; max-width: 1320px; margin: 0 auto; padding: 0 28px;">
         <div style="display: flex; flex-direction: column; gap: 24px;">
-          <div style="display: flex; align-items: center; gap: 14px;">
-            <span style="width: 52px; height: 3px; background: #f15d2a; display: block;"></span>
-          </div>
           <h1 style="margin: 0; font-size: clamp(42px, 6.2vw, 92px); line-height: 1.06; letter-spacing: -.045em; font-weight: 600; max-width: 16ch; text-wrap: balance;">{{ tx.k2 }}</h1>
           <div style="border-top: 1px solid rgba(255,255,255,.18); padding-top: 24px;">
             <p style="margin: 0; font-size: clamp(16.5px, 1.35vw, 19px); line-height: 1.8; color: rgba(255,255,255,.78); max-width: 66ch;">
@@ -1158,7 +1155,6 @@
       <div style="position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255,255,255,.045) 0 1px, transparent 1px 14px);"></div>
       <div style="position: relative; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px;">
         <div style="display: flex; align-items: center; gap: 14px;">
-          <span style="width: 52px; height: 3px; background: #f15d2a; display: block;"></span>
           <p style="margin: 0; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #f15d2a;">{{ tx.k901 }}</p>
         </div>
         <div style="container-type: inline-size; width: 100%;"><h1 style="margin: 0; font-size: min(clamp(42px, 7vw, 116px), 10cqi); line-height: 1.06; letter-spacing: -.05em; font-weight: 600; max-width: 14ch; text-wrap: balance;">{{ tx.k21 }}</h1></div>
@@ -1199,7 +1195,7 @@
   <!-- ============================ WORK ============================ -->
   <sc-if value="{{ isWork }}" hint-placeholder-val="{{ false }}">
   <main>
-    <section data-screen-label="Work hero" style="position: relative; overflow: hidden; background: #282829; color: #ffffff; padding: clamp(104px, 14vh, 128px) 28px clamp(24px, 3.5vh, 36px);">
+    <section data-screen-label="Work hero" style="position: relative; overflow: hidden; background: #282829; color: #ffffff; padding: 150px 28px clamp(24px, 3.5vh, 36px);">
       <div style="position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255,255,255,.045) 0 1px, transparent 1px 14px);"></div>
       <div style="position: relative; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(14px, 2.2vh, 22px);">
         <h1 style="margin: 0; font-size: clamp(36px, min(5vw, 8.5vh), 76px); line-height: 1.06; letter-spacing: -.045em; font-weight: 600; max-width: 15ch; text-wrap: balance;">{{ tx.k27 }}</h1>
@@ -1223,7 +1219,7 @@
       </div>
     </section>
     <section data-screen-label="Work gallery" data-reveal-early="" style="background: #282829; padding: 0 28px 110px;">
-      <div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(280px, min(34vw, calc(100svh - 430px)), 500px); gap: 14px;">
+      <div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(280px, min(34vw, calc(100svh - 454px)), 500px); gap: 14px;">
         <sc-for list="{{ wkTiles }}" as="c" hint-placeholder-count="6">
           <button type="button" class="wk-tile" onClick="{{ c.open }}" aria-label="Open {{ c.name }}" style="grid-column: span {{ c.span }}; position: relative; overflow: hidden; border: 0; padding: 0; border-radius: 22px; background: #1d1d1e; color: #ffffff; font: inherit; text-align: start; cursor: pointer;">
             <span class="wk-img" style="position: absolute; inset: 0; display: block; background-image: url({{ c.img }}); background-size: cover; background-position: center;"></span>
@@ -1283,7 +1279,6 @@
       <div style="position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255,255,255,.045) 0 1px, transparent 1px 14px);"></div>
       <div style="position: relative; width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 28px; display: flex; flex-direction: column; gap: 26px;">
         <div style="display: flex; align-items: center; gap: 14px;">
-          <span style="width: 52px; height: 3px; background: #f15d2a; display: block;"></span>
           <p style="margin: 0; display: inline-flex; align-items: center; gap: 8px; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: #f15d2a;">
             <span>{{ aboutHeroPrefix }}</span>
             <svg viewBox="0 0 106 41" role="img" aria-label="tact" style="height: 1.45em; width: auto; display: inline-block; vertical-align: middle;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg>
