@@ -731,7 +731,7 @@
         <!-- Desktop Expanding Columns Accordion (Reference Layout: Dark Columns + Large Pure Logos) -->
         <div class="sectors-accordion-desktop" style="display: flex; gap: 0; width: 100%; min-height: 580px; align-items: stretch; border-radius: 22px; overflow: hidden; background: #282829; border: 1px solid rgba(40,40,41,.14); box-shadow: 0 28px 60px -30px rgba(40,40,41,.28);">
           <sc-for list="{{ homeSectors }}" as="sec">
-            <div onMouseEnter="{{ sec.onEnter }}" onClick="{{ sec.go }}" class="sector-accordion-col" style="position: relative; flex: {{ sec.flex }}; min-width: {{ sec.minW }}; background: {{ sec.bg }}; color: {{ sec.fg }}; overflow: hidden; cursor: pointer;" style-hover="background: {{ sec.hovBg }};">
+            <div onClick="{{ sec.colClick }}" class="sector-accordion-col" style="position: relative; flex: {{ sec.flex }}; min-width: {{ sec.minW }}; background: {{ sec.bg }}; color: {{ sec.fg }}; overflow: hidden; cursor: pointer;" style-hover="background: {{ sec.hovBg }};">
 
               <!-- Folded State Content -->
               <sc-if value="{{ sec.folded }}">
@@ -3023,7 +3023,6 @@ class Component extends DCLogic {
   }
   componentDidMount() {
     setTimeout(() => this.homeDevCheck(), 0);
-    this._orbT = setInterval(() => { if (this.state.page === "home" && !document.hidden && !this._secUserHover) { const tot = (this.state.lang === "ar" ? SECTORS_AR : SECTORS_EN).length; this.setState((s) => ({ homeSector: ((s.homeSector || 0) + 1) % tot })); } }, 6000);
     this.hsMount();
     this._vidT = setInterval(() => { document.querySelectorAll("video[autoplay]").forEach((v) => { v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = true; if (v.ended) v.currentTime = 0; if (v.paused && v.readyState >= 2) v.play().catch(() => {}); }); }, 800);
     { let n = 0, last = -1; const iv = setInterval(() => { const c = Object.keys(window.TACT_AR || {}).length; if (c !== last) { last = c; if (c) this.forceUpdate(); } if (++n > 60) clearInterval(iv); }, 120); }
@@ -4506,7 +4505,8 @@ class Component extends DCLogic {
           clients: cliLogos,
           onEnter: () => { this._secUserHover = true; this.setState({ homeSector: i }); },
           onClick: () => { this._secUserHover = true; this.setState({ homeSector: i }); },
-          go: (e) => this.openSectorPage(i, e)
+          go: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.openSectorPage(i, e); },
+          colClick: (e) => { if (active) this.openSectorPage(i, e); else { this._secUserHover = true; this.setState({ homeSector: i }); } }
         };
       }),
       sectors: SECTORS.map((s, i) => {
