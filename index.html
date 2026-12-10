@@ -655,7 +655,7 @@
             <div data-swap="img" style="position: absolute; inset: 0; width: 100%; height: 100%;">
               <div role="img" aria-label="{{ activeService.title }}" style="width: 100%; height: 100%; {{ activeService.imgBg }} transition: transform .6s cubic-bezier(.2,.75,.2,1); transform: scale(1.03);"></div>
             </div>
-            <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,40,41,0) 52%, rgba(40,40,41,.6) 100%); pointer-events: none;"></div>
+            <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,40,41,.12) 0%, rgba(40,40,41,.4) 45%, rgba(40,40,41,.88) 100%); pointer-events: none;"></div>
             <div data-swap="" style="--sd: 2; position: relative; z-index: 2; padding: clamp(20px, 2.4vw, 30px); display: flex; flex-wrap: wrap; gap: 8px;">
               <sc-for list="{{ activeService.items }}" as="it" hint-placeholder-count="3">
                 <span style="background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.24); border-radius: 99px; padding: 7px 14px; font-size: 13px; font-weight: 500; color: #ffffff; letter-spacing: -.01em; display: inline-flex; align-items: center; gap: 6px;">
@@ -1872,7 +1872,7 @@ const SERVICES_EN = [
   {
     num: "01",
     title: "Social Media Management",
-    img: "assets/web/svc-3d-1.webp",
+    img: "assets/web/booth-screen.webp",
     lead: "We manage your social media presence with a clear strategy, consistent publishing, and active engagement with your audience.",
     body: "We manage your social channels from strategy and day-to-day publishing to ongoing performance monitoring. We help your brand build a consistent presence and give your audience a reason to connect with you.",
     items: [
@@ -1898,7 +1898,7 @@ const SERVICES_EN = [
   {
     num: "02",
     title: "Creative Content",
-    img: "assets/web/svc-3d-2.webp",
+    img: "assets/web/calendar.webp",
     lead: "We create content that feels true to your brand, gets your message across, and supports your marketing and communications goals.",
     body: "We develop content from concept through production, using your communications goals to guide the creative work. Every piece has a clear message and a purpose for the audience it’s meant to reach.",
     items: [
@@ -1929,7 +1929,7 @@ const SERVICES_EN = [
   {
     num: "03",
     title: "Event Coverage & Production",
-    img: "assets/web/svc-3d-3.webp",
+    img: "assets/web/coverage-production.webp",
     lead: "From local events in Saudi Arabia to regional and international gatherings, we handle production from start to finish and capture your brand’s presence on the ground.",
     body: "We create visual content that captures the moments that matter and keeps them in view after the event. From concept to final delivery, we manage the creative and technical details that make each production work.",
     items: [
@@ -1960,7 +1960,7 @@ const SERVICES_EN = [
   {
     num: "04",
     title: "Promotional Campaigns",
-    img: "assets/web/svc-3d-4.webp",
+    img: "assets/web/wheel-visitors.webp",
     lead: "We plan and run campaigns across digital and traditional channels. We track performance as campaigns run and make adjustments to reach the right people and make better use of your budget.",
     body: "We plan and run campaigns across digital and traditional channels. We track performance as campaigns run and make adjustments to reach the right people and make better use of your budget.",
     items: [
@@ -1986,7 +1986,7 @@ const SERVICES_EN = [
   {
     num: "05",
     title: "Measurement & Analytics",
-    img: "assets/web/svc-3d-5.webp",
+    img: "assets/web/booth-wide.webp",
     lead: "We track and analyze digital performance, report on the metrics that matter, and recommend where to improve.",
     body: "We turn data into clear insights so you can see what’s working, measure the impact of your communications, and decide what to do next.",
     items: [
@@ -2157,7 +2157,7 @@ const SERVICES_AR = [
   {
     num: "01",
     title: "إدارة منصات التواصل الرقمي",
-    img: "assets/web/svc-3d-1.webp",
+    img: "assets/web/booth-screen.webp",
     lead: "ندير الظهور في المنصات الرقمية باستراتيجية واضحة ونشر مستمر وتفاعل فعّال مع جمهورك.",
     body: "ندير المنصات الرقمية عبر إستراتيجية متكاملة تجمع بين التخطيط، والتشغيل، والمتابعة، لتعزيز ظهور العلامة، وبناء تواصل فعّال مع جمهورها.",
     items: [
@@ -2183,7 +2183,7 @@ const SERVICES_AR = [
   {
     num: "02",
     title: "صناعة المحتوى الإبداعي",
-    img: "assets/web/svc-3d-2.webp",
+    img: "assets/web/calendar.webp",
     lead: "نبتكر محتوى يعكس الهوية والرسائل بشكل إبداعي يخدم أهداف التسويق والتواصل",
     body: "نطوّر محتوى يجمع بين الفكرة، والإستراتيجية، والتنفيذ، ليقدم رسائل مؤثرة وتجارب تواكب الأهداف الإبداعية.",
     items: [
@@ -2214,7 +2214,7 @@ const SERVICES_AR = [
   {
     num: "03",
     title: "التغطيات والإنتاج الفني",
-    img: "assets/web/svc-3d-3.webp",
+    img: "assets/web/coverage-production.webp",
     lead: "نقدم حلول إنتاج متكاملة لتوثيق الحضور في الأحداث والفعاليات المحلية والإقليمية والدولية.",
     body: "ننتج مواد بصرية توثق اللحظة وتعزز أثرها، من الفكرة وحتى التنفيذ، بأعلى المعايير الإبداعية والتقنية.",
     items: [
@@ -2245,7 +2245,7 @@ const SERVICES_AR = [
   {
     num: "04",
     title: "الحملات الترويجية",
-    img: "assets/web/svc-3d-4.webp",
+    img: "assets/web/wheel-visitors.webp",
     lead: "نقوم بتخطيط وتنفيذ وشراء المساحات الإعلانية في مختلف القنوات ونعمل على التحسين والتطوير المستمر للحملات لضمان وصول اعلى للفئة المستهدفة مع المحافظة على تعزز كفاءة الإنفاق.",
     body: "نخطط وننفذ الحملات الترويجية عبر مختلف القنوات، مع متابعة الأداء وتحسينه باستمرار؛ لضمان الوصول الفعّال للفئة المستهدفة، وتعزيز كفاءة الإنفاق.",
     items: [
@@ -2271,7 +2271,7 @@ const SERVICES_AR = [
   {
     num: "05",
     title: "القياس والتحليل",
-    img: "assets/web/svc-3d-5.webp",
+    img: "assets/web/booth-wide.webp",
     lead: "نرصد ونحلل النتائج، ونقدم المؤشرات لقياس الأداء الرقمي وتقديم التوصيات اللازمة بهدف التطوير",
     body: "نحوّل البيانات إلى مؤشرات تساعد على فهم الأداء، وقياس الأثر، واتخاذ قرارات أكثر دقة.",
     items: [
