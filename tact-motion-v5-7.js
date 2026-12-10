@@ -1,0 +1,143 @@
+/* tact motion: GSAP + ScrollTrigger animations for elements marked with data-g.
+   The page is rendered by React, so this file only animates elements and never
+   restructures nodes React owns. The one exception is .odo, which React renders
+   empty and this file fills with the rolling digits. */
+(function () {
+  "use strict";
+  var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var FINE = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+  var EASE = "power3.out";
+
+  function siblingsIndex(el, kind) {
+    var p = el.parentElement, i = 0;
+    if (!p) return 0;
+    // sc-for wraps nothing, so siblings share the parent; fall back to grandparent lists
+    var list = Array.prototype.filter.call(p.children, function (c) { return c.getAttribute && c.getAttribute("data-g") === kind; });
+    if (list.length < 2 && p.parentElement) list = Array.prototype.filter.call(p.parentElement.querySelectorAll('[data-g="' + kind + '"]'), function () { return true; });
+    i = list.indexOf(el);
+    return i < 0 ? 0 : i % 8;
+  }
+
+  /* Odometer: digits roll like a mechanical counter. */
+  function buildOdo(el) {
+    var val = el.getAttribute("data-odo") || "";
+    if (el._odoVal === val) return el._cols || [];
+    el._odoVal = val;
+    el.textContent = "";
+    var cols = [];
+    for (var k = 0; k < val.length; k++) {
+      var ch = val[k];
+      if (/[0-9]/.test(ch)) {
+        var d = +ch, c = document.createElement("span"), strip = document.createElement("span");
+        c.className = "odo-c"; strip.className = "odo-s";
+        c.setAttribute("aria-hidden", "true");
+        for (var n = 0; n <= 10 + d; n++) { var b = document.createElement("b"); b.textContent = String(n % 10); strip.appendChild(b); }
+        c.appendChild(strip); el.appendChild(c);
+        cols.push({ strip: strip, steps: 10 + d, total: 11 + d });
+      } else {
+        var x = document.createElement("span"); x.className = "odo-x"; x.setAttribute("aria-hidden", "true"); x.textContent = ch; el.appendChild(x);
+      }
+    }
+    el._cols = cols;
+    return cols;
+  }
+  function settleOdo(el) {
+    buildOdo(el).forEach(function (c) { gsap.set(c.strip, { yPercent: -c.steps / c.total * 100 }); });
+  }
+  function rollOdo(el, delay) {
+    var cols = buildOdo(el);
+    var tl = gsap.timeline({ delay: delay || 0 });
+    cols.forEach(function (c, i) {
+      tl.fromTo(c.strip, { yPercent: 0 }, { yPercent: -c.steps / c.total * 100, duration: 1.5 + i * 0.18, ease: "power4.out" }, i * 0.06);
+    });
+    return tl;
+  }
+
+  function once(el, start, fn) {
+    ScrollTrigger.create({ trigger: el, start: start || "top 88%", once: true, onEnter: fn });
+  }
+
+  function initEl(el) {
+    var kind = el.getAttribute("data-g");
+    el.setAttribute("data-g-ready", "");
+    var idx = siblingsIndex(el, kind);
+    if (RM) {
+      el.querySelectorAll(".odo").forEach(settleOdo);
+      return;
+    }
+    if (kind === "rise") {
+      gsap.set(el, { y: 36, autoAlpha: 0 });
+      once(el, "top 90%", function () { gsap.to(el, { y: 0, autoAlpha: 1, duration: 0.9, ease: EASE, delay: idx * 0.08, clearProps: "transform" }); });
+    } else if (kind === "nums-hero") {
+      var odo = el.querySelector(".odo"), lab = el.querySelector(".nums-hero-l");
+      if (odo) buildOdo(odo);
+      gsap.set(lab, { y: 24, autoAlpha: 0 });
+      once(el, "top 85%", function () {
+        if (odo) rollOdo(odo, 0);
+        gsap.to(lab, { y: 0, autoAlpha: 1, duration: 0.9, ease: EASE, delay: 0.35 });
+      });
+    } else if (kind === "nums-cell") {
+      var rule = el.querySelector(".nums-rule"), o = el.querySelector(".odo"), l = el.querySelector(".nums-l");
+      if (o) buildOdo(o);
+      gsap.set(rule, { scaleX: 0, transformOrigin: document.documentElement.dir === "rtl" ? "right center" : "left center" });
+      gsap.set(l, { y: 16, autoAlpha: 0 });
+      once(el, "top 90%", function () {
+        var d = idx * 0.1;
+        gsap.to(rule, { scaleX: 1, duration: 1.1, ease: "power2.inOut", delay: d });
+        if (o) rollOdo(o, d + 0.15);
+        gsap.to(l, { y: 0, autoAlpha: 1, duration: 0.8, ease: EASE, delay: d + 0.35 });
+      });
+    } else if (kind === "ld") {
+      var ph = el.querySelector(".ld-portrait"), img = ph && ph.querySelector("img, .ld-monogram"), info = el.querySelector(".ld-profile-info");
+      gsap.set(ph, { clipPath: "inset(100% 0% 0% 0% round 14px)" });
+      if (img) gsap.set(img, { scale: 1.22 });
+      gsap.set(info, { y: 22, autoAlpha: 0 });
+      once(el, "top 88%", function () {
+        var d = idx * 0.12;
+        gsap.to(ph, { clipPath: "inset(0% 0% 0% 0% round 14px)", duration: 1.2, ease: "expo.out", delay: d });
+        if (img) gsap.to(img, { scale: 1, duration: 1.6, ease: "expo.out", delay: d });
+        gsap.to(info, { y: 0, autoAlpha: 1, duration: 0.9, ease: EASE, delay: d + 0.3 });
+      });
+      if (img && img.tagName === "IMG") {
+        gsap.fromTo(img, { yPercent: -4 }, { yPercent: 4, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
+      }
+    }
+  }
+
+  function initTilt(el) {
+    el.setAttribute("data-g-tilt-ready", "");
+    if (RM || !FINE) return;
+    var rx = gsap.quickTo(el, "rotationX", { duration: 0.6, ease: "power3.out" });
+    var ry = gsap.quickTo(el, "rotationY", { duration: 0.6, ease: "power3.out" });
+    gsap.set(el, { transformPerspective: 900 });
+    el.addEventListener("pointermove", function (e) {
+      var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      ry(x * 10); rx(y * -8);
+    });
+    el.addEventListener("pointerleave", function () { rx(0); ry(0); });
+  }
+
+  var queued = false;
+  function scan() {
+    queued = false;
+    var fresh = 0;
+    ScrollTrigger.getAll().forEach(function (st) { if (st.trigger && !document.body.contains(st.trigger)) st.kill(); });
+    document.querySelectorAll("[data-g]:not([data-g-ready])").forEach(function (el) { initEl(el); fresh++; });
+    document.querySelectorAll("[data-g-tilt]:not([data-g-tilt-ready])").forEach(initTilt);
+    document.querySelectorAll(".odo").forEach(function (el) {
+      if (el._odoVal !== undefined && el._odoVal !== el.getAttribute("data-odo")) settleOdo(el);
+      else if (el._odoVal === undefined && !el.closest("[data-g]")) settleOdo(el);
+    });
+    if (fresh) ScrollTrigger.refresh();
+  }
+  function queue() { if (!queued) { queued = true; setTimeout(scan, 80); } }
+
+  function boot() {
+    if (!window.gsap || !window.ScrollTrigger) return setTimeout(boot, 40);
+    gsap.registerPlugin(ScrollTrigger);
+    new MutationObserver(queue).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-odo"] });
+    scan();
+    window.addEventListener("load", function () { ScrollTrigger.refresh(); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
