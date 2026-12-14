@@ -4240,7 +4240,7 @@ class Component extends DCLogic {
       })(),
       whyItems: WHY,
       whyPanels: WHY.map((w, i) => { const dark = i % 2 === 1; return { ...w, bg: dark ? "#282829" : "#ffffff", fg: dark ? "#ffffff" : "#282829", sub: dark ? "rgba(255,255,255,.72)" : "rgba(40,40,41,.72)", stroke: dark ? "rgba(255,255,255,.35)" : "rgba(40,40,41,.25)", go: (e) => this.goWhy(i, e) }; }),
-      roles: ROLES.map((r, i) => ({ ...r, num: String(i + 1).padStart(2, "0"), mailto: "mailto:info@tact.sa?subject=" + encodeURIComponent((this.state.lang === "ar" ? "طلب توظيف · " : "Application, ") + (this.state.lang === "ar" ? (x) => ((window.TACT_AR || {})[x] ?? x) : (x) => x)(r.title)) })),
+      roles: ROLES.map((r, i) => ({ ...r, num: String(i + 1).padStart(2, "0"), mailto: "mailto:Jobs@tact.sa?subject=" + encodeURIComponent((this.state.lang === "ar" ? "طلب توظيف · " : "Application, ") + (this.state.lang === "ar" ? (x) => ((window.TACT_AR || {})[x] ?? x) : (x) => x)(r.title)) })),
       hiring: HIRING,
       _navOld: PAGES.map((p, i) => ({
         label: LABELS[p], go: this.go(p),
@@ -4661,7 +4661,7 @@ class Component extends DCLogic {
         { label: "Organisation", placeholder: "Entity or company" },
         { label: "Email", placeholder: "you@organisation.sa" }
       ],
-      formServices: ar ? ["الموارد البشرية (info@tact.sa)", "معلومات عامة (info@tact.sa)", "المشاريع (bd@tact.sa)", "الشراكات (mkt@tact.sa)"] : ["HR (info@tact.sa)", "Info (info@tact.sa)", "Projects (bd@tact.sa)", "Partnerships (mkt@tact.sa)"],
+      formServices: ar ? ["الموارد البشرية (Jobs@tact.sa)", "معلومات عامة (info@tact.sa)", "المشاريع (bd@tact.sa)", "الشراكات (mkt@tact.sa)"] : ["HR (Jobs@tact.sa)", "Info (info@tact.sa)", "Projects (bd@tact.sa)", "Partnerships (mkt@tact.sa)"],
       accent
     };
   }
