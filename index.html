@@ -613,7 +613,8 @@
       <div style="position: relative; height: 100vh; min-height: 640px; max-height: 980px; overflow: hidden; background: #282829; color: #ffffff; user-select: none;">
         <div style="position: absolute; inset: 0;">
           <div style="position: absolute; inset: 0; z-index: 1; overflow: hidden;">
-            <video data-hs-video="" autoplay muted loop playsinline poster="assets/web/hero-loop.webp" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;">
+            <video data-hs-video="" muted loop playsinline preload="auto" poster="assets/web/hero-loop.webp" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;">
+              <source src="assets/web/hero-loop-1280.mp4" type="video/mp4" media="(max-width: 900px)">
               <source src="assets/web/hero-loop.mp4" type="video/mp4">
             </video>
             <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,40,41,.5) 0%, rgba(40,40,41,0) 28%); pointer-events: none;"></div>
@@ -2985,9 +2986,21 @@ class Component extends DCLogic {
   }
   hsVideo() {
     const v = document.querySelector("[data-hs-video]"); if (!v) return;
-    v.muted = true; v.defaultMuted = true;
+    v.muted = true; v.defaultMuted = true; v.loop = true;
     const r = v.getBoundingClientRect();
     const vis = r.bottom > 0 && r.top < window.innerHeight && !document.hidden;
+    // Start only once enough is buffered to loop without stalling; the poster shows until then.
+    if (v.readyState < 4 && !v._hsReady) {
+      if (!v._hsWait) {
+        v._hsWait = true;
+        const go = () => { if (v._hsReady) return; v._hsReady = true; this.hsVideo(); };
+        v.addEventListener("canplaythrough", go, { once: true });
+        setTimeout(go, 6000);
+        // iOS only buffers after play(); start it to kick the download, then hold until buffered.
+        const pk = v.play(); if (pk && pk.then) pk.then(() => { if (!v._hsReady) v.pause(); }).catch(() => {});
+      }
+      return;
+    }
     if (vis && v.paused) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); }
     else if (!vis && !v.paused) v.pause();
   }
