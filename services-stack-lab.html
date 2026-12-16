@@ -35,17 +35,15 @@
   .ss-art { padding: 22px 14px 0; }
   .ss-art svg { display: block; width: 100%; height: auto; }
   .ss-cap { display: flex; align-items: center; gap: 8px; min-height: 22px; margin: 6px 26px 0; font-size: 13px; color: rgba(40,40,41,.6); }
-  .ss-cap i { width: 7px; height: 7px; border-radius: 50%; background: #f15d2a; flex-shrink: 0; }
   .ss-cap span { transition: opacity .3s, transform .3s; }
   .ss-cap span.swap { opacity: 0; transform: translateY(5px); }
   .ss-body { padding: 18px 26px 30px; }
   .ss-text { margin: 0; font-size: 17px; line-height: 1.75; }
-  .ss-covers { margin: 26px 0 0; font-size: 12px; font-weight: 600; color: rgba(40,40,41,.62); letter-spacing: .02em; }
-  .ss-chips { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .ss-chip { display: flex; align-items: baseline; gap: 8px; background: #e4e4e6; border-radius: 10px; padding: 10px 12px 11px; font-size: 14px; line-height: 1.35; transition: background-color .5s, color .5s; }
-  .ss-chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #282829; flex-shrink: 0; transform: translateY(-1px); transition: background-color .5s; }
-  .ss-chip.on { background: #fde2d6; }
-  .ss-chip.on::before { background: #f15d2a; }
+  .ss-more { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 12px 24px; border-radius: 99px; background: #282829; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; transition: background-color .25s ease, transform .25s ease; }
+  .ss-more:hover { background: #f15d2a; transform: translateY(-2px); }
+  .ss-more span { transition: transform .3s ease; }
+  .ss-more:hover span { transform: translateX(-4px); }
+  .ss-more:focus-visible { outline: 2px solid #f15d2a; outline-offset: 3px; }
 
   /* sticky layer: desktop titles */
   .ss-bg { position: absolute; inset: 0; z-index: -1; }
@@ -63,11 +61,11 @@
     .ss-titles span { position: absolute; inset: 0; transition: opacity .35s ease, transform .35s ease; }
     .ss-titles span.off { opacity: 0; transform: translateY(26px); }
     .ss-index { list-style: none; margin: 34px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; pointer-events: auto; }
-    .ss-index button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 6px 0; font-size: 14px; color: rgba(40,40,41,.45); transition: color .3s; }
-    .ss-index button b { font-family: "Effra", "Readex Pro", sans-serif; font-weight: 400; font-size: 12px; letter-spacing: .08em; width: 22px; }
+    .ss-index button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 0; padding: 6px 0; font-size: 14px; color: rgba(40,40,41,.45); transition: color .3s; }
+    .ss-index button::before { content: ""; height: 2px; width: 0; margin-inline-end: 0; background: #f15d2a; transition: width .4s ease, margin .4s ease; }
     .ss-index button:hover { color: rgba(40,40,41,.8); }
     .ss-index button[aria-current="true"] { color: #282829; font-weight: 500; }
-    .ss-index button[aria-current="true"] b { color: #f15d2a; }
+    .ss-index button[aria-current="true"]::before { width: 26px; margin-inline-end: 12px; }
     .ss-index button:focus-visible { outline: 2px solid #f15d2a; outline-offset: 4px; border-radius: 4px; }
   }
   @media (max-width: 520px) {
@@ -75,7 +73,6 @@
     .ss-cap { margin: 4px 16px 0; }
     .ss-body { padding: 14px 16px 22px; }
     .ss-text { font-size: 15.5px; }
-    .ss-chip { font-size: 13px; padding: 9px 10px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .ss-titles span, .ss-cap span { transition: none; }
@@ -215,7 +212,7 @@
       const p = back(prog(t, 1.6 + i * 0.12, 1.9 + i * 0.12));
       s += pop(x, 150, p, c ? `<circle r="12" fill="${c}"/>` : `<circle r="12"${HAIR} stroke-opacity=".5"/>`);
     });
-    s += T(1022, 244, 58, "أب", prog(t, 2, 2.4), `font-weight="600"`);
+    s += `<path d="M1064 200H984"${L(9)}${D(prog(t, 2, 2.3))}/><path d="M1064 226H1000"${L(5, 0.7)}${D(prog(t, 2.1, 2.4))}/><path d="M1064 248H1012"${L(2.5, 0.45)}${D(prog(t, 2.2, 2.5))}/>`;
     s += `<rect x="978" y="270" width="90" height="80" rx="6"${HAIR} stroke-opacity=".45"${D(inOut(prog(t, 2.2, 2.8)))}/>`;
     s += `<rect x="1022" y="280" width="36" height="28" rx="3" fill="${AC}" opacity="${(0.9 * prog(t, 2.6, 2.9)).toFixed(3)}"/>`;
     s += `<path d="M1012 286H988M1012 298H996M1058 326H988M1058 338H1012"${L(2, 0.35)}${D(prog(t, 2.6, 3.1))}/>`;
@@ -440,27 +437,32 @@
    * of the drawing acts out (the names must match the tags exactly).   *
    * ------------------------------------------------------------------ */
   const SERVICES = [
-    { id: "social", title: "إدارة منصات التواصل الرقمي",
+    { id: "social", lead: "ندير الظهور في المنصات الرقمية باستراتيجية واضحة ونشر مستمر وتفاعل فعّال مع جمهورك.",
+      title: "إدارة منصات التواصل الرقمي",
       text: "ندير المنصات الرقمية عبر إستراتيجية متكاملة تجمع بين التخطيط، والتشغيل، والمتابعة، لتعزيز ظهور العلامة، وبناء تواصل فعّال مع جمهورها.",
       items: ["إستراتيجيات وخطط التواصل", "إدارة حسابات منصات التواصل الرقمي", "إدارة المجتمعات الرقمية"],
       loop: 12, still: 11, draw: social, defs: socialDefs,
       steps: [[0, 3.6, 0], [3.6, 7.4, 1], [7.4, 12, 2]] },
-    { id: "content", title: "صناعة المحتوى الإبداعي",
+    { id: "content", lead: "نبتكر محتوى يعكس الهوية والرسائل بشكل إبداعي يخدم أهداف التسويق والتواصل.",
+      title: "صناعة المحتوى الإبداعي",
       text: "نطوّر محتوى يجمع بين الفكرة، والإستراتيجية، والتنفيذ، ليقدم رسائل مؤثرة وتجارب تواكب الأهداف الإبداعية.",
       items: ["المحتوى المرئي", "المحتوى الإبداعي", "إستراتيجيات المحتوى والأدلة", "صناعة المحتوى"],
       loop: 13, still: 11.9, draw: content,
       steps: [[0, 3.2, 2], [3.2, 6.2, 1], [6.2, 9.2, 0], [9.2, 13, 3]] },
-    { id: "coverage", title: "التغطيات والإنتاج الفني",
+    { id: "coverage", lead: "نقدم حلول إنتاج متكاملة لتوثيق الحضور في الأحداث والفعاليات المحلية والإقليمية والدولية.",
+      title: "التغطيات والإنتاج الفني",
       text: "ننتج مواد بصرية توثق اللحظة وتعزز أثرها، من الفكرة وحتى التنفيذ، بأعلى المعايير الإبداعية والتقنية.",
       items: ["الإنتاج الفني", "تغطية الفعاليات و المؤتمرات", "البث المباشر للفعاليات المؤتمرات", "مونتاج فيديوهات"],
       loop: 13, still: 11.9, draw: coverage,
       steps: [[0, 3.4, 1], [3.4, 6.4, 0], [6.4, 9.4, 2], [9.4, 13, 3]] },
-    { id: "campaigns", title: "الحملات الترويجية",
+    { id: "campaigns", lead: "نقوم بتخطيط وتنفيذ وشراء المساحات الإعلانية في مختلف القنوات ونعمل على التحسين والتطوير المستمر للحملات لضمان وصول اعلى للفئة المستهدفة مع المحافظة على تعزز كفاءة الإنفاق.",
+      title: "الحملات الترويجية",
       text: "نخطط وننفذ الحملات الترويجية عبر مختلف القنوات، مع متابعة الأداء وتحسينه باستمرار؛ لضمان الوصول الفعّال للفئة المستهدفة، وتعزيز كفاءة الإنفاق.",
       items: ["الترويج عبر المنصات الرقمية", "الترويج عبر القنوات التقليدية", "الترويج عبر المؤثرين"],
       loop: 12, still: 11, draw: campaigns,
       steps: [[0, 4, 0], [4, 8, 1], [8, 12, 2]] },
-    { id: "analytics", title: "القياس والتحليل",
+    { id: "analytics", lead: "نرصد ونحلل النتائج، ونقدم المؤشرات لقياس الأداء الرقمي وتقديم التوصيات اللازمة بهدف التطوير",
+      title: "القياس والتحليل",
       text: "نحوّل البيانات إلى مؤشرات تساعد على فهم الأداء، وقياس الأثر، واتخاذ قرارات أكثر دقة.",
       items: ["تقرير أداء منصات التواصل الرقمي", "إدارة الرصد والتقارير", "تقارير الاستماع والتحليل", "تقارير الحملات الترويجية"],
       loop: 13, still: 11.9, draw: analytics,
@@ -476,14 +478,13 @@
   root.innerHTML = SERVICES.map((s, i) => `
     <div class="ss-panel" data-panel>
       <div class="ss-hold">
-        <h3 class="ss-mtitle"><span>${EYEBROW} · ${num(i)}</span>${esc(s.title)}</h3>
+        <h3 class="ss-mtitle"><span>${EYEBROW}</span>${esc(s.title)}</h3>
         <article class="ss-card">
           <div class="ss-art"><svg viewBox="0 0 1280 470" role="img" aria-label="${esc(s.title + ": " + s.items.join("، "))}"><defs>${s.defs ? s.defs("ss" + i) : ""}</defs><g data-draw></g></svg></div>
-          <p class="ss-cap" aria-hidden="true"><i></i><span></span></p>
+          <p class="ss-cap" aria-hidden="true"><span></span></p>
           <div class="ss-body">
-            <p class="ss-text">${esc(s.text)}</p>
-            <p class="ss-covers" id="ss-cov-${i}">تشمل الخدمة</p>
-            <ul class="ss-chips" aria-labelledby="ss-cov-${i}">${s.items.map((it) => `<li class="ss-chip">${esc(it)}</li>`).join("")}</ul>
+            <p class="ss-text">${esc(s.lead)}</p>
+            <a class="ss-more" href="/#/services">أعرف أكثر <span aria-hidden="true">←</span></a>
           </div>
         </article>
       </div>
@@ -493,7 +494,7 @@
         <div class="ss-side"><div class="ss-side-in">
           <p class="ss-eyebrow">${EYEBROW}</p>
           <div class="ss-titles">${SERVICES.map((s, i) => `<span class="${i ? "off" : ""}">${esc(s.title)}</span>`).join("")}</div>
-          <ul class="ss-index">${SERVICES.map((s, i) => `<li><button type="button" data-go="${i}" aria-current="${i === 0}"><b>${num(i)}</b><span>${esc(s.title)}</span></button></li>`).join("")}</ul>
+          <ul class="ss-index">${SERVICES.map((s, i) => `<li><button type="button" data-go="${i}" aria-current="${i === 0}"><span>${esc(s.title)}</span></button></li>`).join("")}</ul>
         </div></div>
       </div>
     </div>`;
@@ -507,7 +508,7 @@
 
   /* ------------------------- drawings (one per card) ------------------------- */
   const cards = SERVICES.map((s, i) => {
-    const card = { s, i, g: panels[i].querySelector("[data-draw]"), chips: Array.from(panels[i].querySelectorAll(".ss-chip")),
+    const card = { s, i, g: panels[i].querySelector("[data-draw]"),
       cap: panels[i].querySelector(".ss-cap span"), t: 0, on: false, step: -1 };
     card.render = () => {
       const t = RM.matches ? s.still : card.t;
@@ -516,7 +517,6 @@
       const k = st ? st[2] : -1;
       if (k !== card.step) {
         card.step = k;
-        card.chips.forEach((c, j) => c.classList.toggle("on", j === k));
         const name = k >= 0 ? s.items[k] : "";
         card.cap.classList.add("swap");
         setTimeout(() => { card.cap.textContent = name; card.cap.classList.remove("swap"); }, 160);
