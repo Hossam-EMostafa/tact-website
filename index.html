@@ -501,6 +501,90 @@
     .tact-logo-hov:hover .tact-ink, .tact-logo-hov:hover .tact-bars i, button:hover > .up-arw > i { animation: none !important; }
     html { scroll-behavior: auto; }
   }
+  /* Home services: sticky stacked panels, one line drawing per service (assets/services-stack.js) */
+  .ss { position: relative; isolation: isolate; background: #ffffff; color: #282829; }
+  .ss-panel { position: sticky; top: 0; min-height: 100vh; max-width: 1320px; margin: 0 auto; padding: 28px 18px; display: grid; align-content: center; pointer-events: none; }
+  .ss-hold { width: 100%; max-width: 640px; margin: 0 auto; transform-origin: top center; will-change: transform, opacity; pointer-events: auto; }
+  .ss-mtitle { color: #282829; margin: 0 0 18px; font-size: 24px; line-height: 1.3; font-weight: 600; }
+  .ss-mtitle .ss-mk { display: block; font-size: 13px; font-weight: 500; color: #f15d2a; margin-bottom: 4px; }
+  .ss-card { background: linear-gradient(180deg, #f1f1f2 0%, #f9f9fa 100%); border: 1px solid rgba(40,40,41,.08); border-radius: 18px; overflow: hidden; box-shadow: 0 34px 70px -40px rgba(40,40,41,.38); }
+  .ss-art { padding: 22px 14px 0; aspect-ratio: 1280 / 470; box-sizing: content-box; }
+  .ss-art svg { display: block; width: 100%; height: auto; }
+  .ss-cap { display: flex; align-items: center; min-height: 22px; margin: 6px 26px 0; font-size: 13px; color: rgba(40,40,41,.6); }
+  .ss-cap > span { transition: opacity .3s, transform .3s; }
+  .ss-cap > span.swap { opacity: 0; transform: translateY(5px); }
+  .ss-body { padding: 18px 26px 30px; }
+  .ss-text { margin: 0; font-size: 17px; line-height: 1.75; }
+  .ss-more { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 12px 24px; border-radius: 99px; background: #282829; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; transition: background-color .25s ease, transform .25s ease; }
+  .ss-more:hover { background: #f15d2a; transform: translateY(-2px); }
+  .ss-more .ss-arrow { transition: transform .3s ease; }
+  .ss-more:hover .ss-arrow { transform: translateX(-4px); }
+  [dir="ltr"] .ss-more:hover .ss-arrow { transform: translateX(4px); }
+  .ss-more:focus-visible { outline: 2px solid #f15d2a; outline-offset: 3px; }
+  .ss-bg { position: absolute; inset: 0; z-index: -1; }
+  .ss-bg-in { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  .ss-side { display: none; }
+  @media (min-width: 1000px) {
+    .ss-panel { grid-template-columns: 5fr 7fr; padding: 70px 36px; }
+    .ss-hold { grid-column: 2; max-width: 680px; margin: 0; }
+    .ss-mtitle { display: none; }
+    .ss-side { position: relative; z-index: 1; display: grid; grid-template-columns: 5fr 7fr; max-width: 1320px; height: 100%; margin: 0 auto; padding: 0 36px; color: #282829; }
+    .ss-side-in { display: flex; flex-direction: column; justify-content: center; padding-inline-end: 48px; }
+    .ss-eyebrow { font-size: clamp(26px, 2.3vw, 34px); font-weight: 500; color: #f15d2a; margin: 0 0 6px; letter-spacing: -.02em; }
+    .ss-titles { position: relative; height: 2.5em; font-size: clamp(30px, 2.9vw, 44px); line-height: 1.2; font-weight: 600; letter-spacing: -.03em; }
+    .ss-titles > span { position: absolute; inset: 0; opacity: 0; transform: translateY(26px); transition: opacity .35s ease, transform .35s ease; }
+    .ss-titles > span.on, .ss-titles:not(:has(> .on)) > span:first-child { opacity: 1; transform: none; }
+    .ss-index { list-style: none; margin: 34px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; pointer-events: auto; }
+    .ss-index button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 0; padding: 6px 0; font-size: 14px; color: rgba(40,40,41,.45); transition: color .3s; }
+    .ss-index button::before { content: ""; height: 2px; width: 0; margin-inline-end: 0; background: #f15d2a; transition: width .4s ease, margin .4s ease; }
+    .ss-index button:hover { color: rgba(40,40,41,.8); }
+    .ss-index button[aria-current="true"] { color: #282829; font-weight: 500; }
+    .ss-index button[aria-current="true"]::before { width: 26px; margin-inline-end: 12px; }
+    .ss-index button:focus-visible { outline: 2px solid #f15d2a; outline-offset: 4px; border-radius: 4px; }
+  }
+  @media (max-width: 520px) {
+    .ss-art { padding: 14px 6px 0; }
+    .ss-cap { margin: 4px 16px 0; }
+    .ss-body { padding: 14px 16px 22px; }
+    .ss-text { font-size: 15.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ss-titles > span, .ss-cap > span { transition: none; } }
+  /* Home partnerships: logo tabs with a 7 s progress bar, the texts, and the active logo drawn in particles (assets/partners-dots.js) */
+  .pd-stage { --pd-ease: cubic-bezier(.23,1,.32,1); background: #282829; color: #f7f5f2; border-radius: 28px; overflow: hidden; box-shadow: 0 36px 80px -30px rgba(40,40,41,.35); }
+  .pd-tabs { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border-bottom: 1px solid rgba(247,245,242,.08); }
+  .pd-tab { position: relative; height: 112px; border: 0; border-inline-start: 1px solid rgba(247,245,242,.06); background: transparent; padding: 14px 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background-color .35s; }
+  .pd-tab:first-child { border-inline-start: 0; }
+  .pd-tab img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; filter: brightness(0) invert(1); opacity: .42; transition: opacity .35s var(--pd-ease), transform .5s var(--pd-ease); }
+  .pd-tab:hover img { opacity: .8; transform: translateY(-2px); }
+  .pd-tab[aria-pressed="true"] { background: rgba(247,245,242,.035); }
+  .pd-tab[aria-pressed="true"] img { opacity: 1; }
+  .pd-tab:focus-visible { outline: 2px solid #f15d2a; outline-offset: -4px; }
+  .pd-pb { position: absolute; inset: auto 0 0 0; height: 3px; background: #f15d2a; transform-origin: right; transform: scaleX(0); pointer-events: none; }
+  [dir="ltr"] .pd-pb { transform-origin: left; }
+  .pd-tab[aria-pressed="true"] .pd-pb { animation: pd-bar 7s linear both; }
+  .pd-stage.pd-hold .pd-tab[aria-pressed="true"] .pd-pb { animation: none; transform: scaleX(1); }
+  .pd-stage:hover .pd-pb, .pd-stage.pd-off .pd-pb { animation-play-state: paused; }
+  @keyframes pd-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .pd-body { display: grid; grid-template-columns: 1fr 1fr; min-height: 580px; }
+  .pd-info { padding: 64px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 18px; min-width: 0; }
+  .pd-role { margin: 0; font-size: 14px; font-weight: 600; color: #f15d2a; }
+  .pd-title { margin: 0; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.3; letter-spacing: -.01em; font-weight: 700; color: #f7f5f2; }
+  .pd-desc { margin: 0; max-width: 54ch; font-size: 16px; line-height: 1.95; color: rgba(247,245,242,.76); }
+  .pd-art { position: relative; background: #2c2c2e; border-inline-start: 1px solid rgba(247,245,242,.06); cursor: crosshair; overflow: hidden; touch-action: pan-y; }
+  .pd-mount, .pd-mount canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  @media (max-width: 1180px) { .pd-info { padding: 48px 40px; } .pd-tab { height: 96px; padding: 12px; } .pd-body { min-height: 520px; } }
+  @media (max-width: 900px) {
+    .pd-tabs { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .pd-tabs::-webkit-scrollbar { display: none; }
+    .pd-tab { flex: 0 0 clamp(112px, 30vw, 150px); height: 84px; scroll-snap-align: center; }
+    .pd-body { grid-template-columns: 1fr; min-height: 0; }
+    .pd-art { order: -1; height: clamp(230px, 60vw, 360px); border-inline-start: 0; border-bottom: 1px solid rgba(247,245,242,.06); }
+    .pd-info { padding: 30px 24px 34px; gap: 14px; }
+    .pd-desc { font-size: 15px; line-height: 1.85; }
+    .pd-tab[aria-pressed="true"] .pd-pb { animation: none; transform: scaleX(1); }
+  }
+  @media (max-width: 520px) { .pd-stage { border-radius: 22px; } .pd-tab { height: 76px; padding: 10px 12px; } }
+  @media (prefers-reduced-motion: reduce) { .pd-pb { animation: none !important; } .pd-tab[aria-pressed="true"] .pd-pb { transform: scaleX(1); } .pd-tab img { transition: none; } }
 </style>
 <script src="./tact-ar-ui-v5-7.js"></script>
 <script src="./tact-ar-content-v5-7.js"></script>
@@ -512,6 +596,8 @@
 <script src="./assets/vendor/gsap.min.js" defer></script>
 <script src="./assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="./tact-motion-v5-7.js" defer></script>
+<script src="./assets/partners-dots.js" defer></script>
+<script src="./assets/services-stack.js" defer></script>
 </helmet>
 
 
@@ -649,49 +735,34 @@
       </div>
     </section>
 
-    <section id="services" style="max-width: 1320px; margin: 0 auto; padding: 76px 28px 56px;">
-      <div style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 36px; align-items: end; margin-bottom: 32px;">
-        <div>
-          <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0 0 16px;">{{ t.servicesKicker }}</p>
-          <h2 data-reveal="" style="font-size: clamp(30px, 4vw, 54px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600; margin: 0;">{{ t.whatWeDo }}</h2>
+    <section id="services" class="ss" data-ss-root="" aria-label="{{ t.servicesKicker }}">
+      <sc-for list="{{ svcStack }}" as="s" hint-placeholder-count="5">
+        <div class="ss-panel" data-panel="">
+          <div class="ss-hold">
+            <h3 class="ss-mtitle"><span class="ss-mk">{{ t.servicesKicker }}</span>{{ s.title }}</h3>
+            <article class="ss-card">
+              <div class="ss-art" data-ss-art="" data-ss-items="{{ s.items }}"></div>
+              <p class="ss-cap" aria-hidden="true"><span></span></p>
+              <div class="ss-body">
+                <p class="ss-text">{{ s.lead }}</p>
+                <a class="ss-more" href="#/services" onClick="{{ goServices }}"><span>{{ t.learnMoreWork }}</span><span class="ss-arrow" aria-hidden="true">{{ arrow }}</span></a>
+              </div>
+            </article>
+          </div>
         </div>
-        <sc-if value="{{ t.servicesIntro }}">
-          <p style="margin: 0; font-size: 15.5px; line-height: 1.65; color: rgba(40,40,41,.66); max-width: 44ch;">{{ t.servicesIntro }}</p>
-        </sc-if>
-      </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 12px; margin-bottom: 32px;">
-        <sc-for list="{{ serviceList }}" as="s" hint-placeholder-count="5">
-          <button type="button" class="svc-row" onClick="{{ s.go }}" aria-pressed="{{ s.pressed }}" style="border: 1.5px solid {{ s.rule }}; border-radius: 14px; background: {{ s.cardBg }}; color: {{ s.color }}; opacity: {{ s.opacity }}; font-family: inherit; text-align: center; cursor: pointer; padding: 18px 20px; display: flex; align-items: center; justify-content: center; min-height: 72px; transition: opacity .25s, color .25s, background .25s, border-color .25s, transform .25s, box-shadow .25s;" style-hover="opacity: 1; border-color: #f15d2a; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(40,40,41,.1);">
-            <span class="svc-t" style="font-size: clamp(15px, 1.2vw, 17.5px); line-height: 1.35; letter-spacing: -.02em; font-weight: 600; text-align: center;">{{ s.title }}</span>
-          </button>
-        </sc-for>
-      </div>
-      <div data-swap-group="svc" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 36px; align-items: start;">
-          <div style="position: relative; border-radius: 20px; overflow: hidden; background: #282829; border: 1px solid rgba(40,40,41,.1); box-shadow: 0 20px 45px -15px rgba(40,40,41,.18); min-height: clamp(320px, 32vw, 440px); display: flex; flex-direction: column; justify-content: flex-end;">
-            <div data-swap="img" style="position: absolute; inset: 0; width: 100%; height: 100%;">
-              <div role="img" aria-label="{{ activeService.title }}" style="width: 100%; height: 100%; {{ activeService.imgBg }} transition: transform .6s cubic-bezier(.2,.75,.2,1); transform: scale(1.03);"></div>
+      </sc-for>
+      <div class="ss-bg">
+        <div class="ss-bg-in">
+          <div class="ss-side">
+            <div class="ss-side-in">
+              <p class="ss-eyebrow">{{ t.servicesKicker }}</p>
+              <div class="ss-titles" aria-hidden="true">
+                <sc-for list="{{ svcStack }}" as="s" hint-placeholder-count="5"><span>{{ s.title }}</span></sc-for>
+              </div>
+              <ul class="ss-index">
+                <sc-for list="{{ svcStack }}" as="s" hint-placeholder-count="5"><li><button type="button" data-go="{{ s.i }}"><span>{{ s.title }}</span></button></li></sc-for>
+              </ul>
             </div>
-            <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,40,41,.12) 0%, rgba(40,40,41,.4) 45%, rgba(40,40,41,.88) 100%); pointer-events: none;"></div>
-            <div data-swap="" style="--sd: 2; position: relative; z-index: 2; padding: clamp(20px, 2.4vw, 30px); display: flex; flex-wrap: wrap; gap: 8px;">
-              <sc-for list="{{ activeService.items }}" as="it" hint-placeholder-count="3">
-                <span style="background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.24); border-radius: 99px; padding: 7px 14px; font-size: 13px; font-weight: 500; color: #ffffff; letter-spacing: -.01em; display: inline-flex; align-items: center; gap: 6px;">
-                  <span style="width: 6px; height: 6px; border-radius: 50%; background: #f15d2a; display: inline-block;"></span>
-                  <span>{{ it }}</span>
-                </span>
-              </sc-for>
-            </div>
-          </div>
-        <div style="display: flex; flex-direction: column; justify-content: center; padding: 8px 0;">
-          <div data-swap="" style="--sd: 0; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px;">
-            <span style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: #f15d2a; font-weight: 600;">{{ t.servicesKicker }}</span>
-          </div>
-          <h3 data-swap="" style="--sd: 1; margin: 0 0 16px; font-size: clamp(24px, 2.6vw, 36px); letter-spacing: -.03em; line-height: 1.12; font-weight: 600;">{{ activeService.title }}</h3>
-          <p data-swap="" style="--sd: 2; margin: 0; font-size: 16px; line-height: 1.75; color: rgba(40,40,41,.76); max-width: 100%;">{{ activeService.body }}</p>
-          <div data-swap="" style="--sd: 3; margin-top: 24px;">
-            <a href="#/services" onClick="{{ goServices }}" style="display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; border-radius: 99px; background: #282829; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background .25s ease, transform .25s ease, box-shadow .25s ease;" style-hover="background: #f15d2a; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(241,93,42,.25);">
-              <span>{{ t.learnMoreWork }}</span>
-              <span style="font-size: 15px; display: inline-block;">{{ arrow }}</span>
-            </a>
           </div>
         </div>
       </div>
@@ -838,36 +909,31 @@
           </p>
         </div>
 
-        <div style="background: #282829; color: #ffffff; border-radius: 26px; overflow: hidden; box-shadow: 0 36px 80px -30px rgba(40,40,41,.35); border: 1px solid rgba(40,40,41,.1);">
-          <div data-partner-logos="" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0; border-bottom: 1px solid rgba(255,255,255,.1);">
+        <div class="pd-stage" data-pd-stage="">
+          <div class="pd-tabs" data-partner-logos="">
             <sc-for list="{{ caseTabs }}" as="c" hint-placeholder-count="8">
-              <button type="button" onClick="{{ c.go }}" aria-label="{{ c.label }}" aria-pressed="{{ c.pressed }}" style="border: 0; border-inline-end: 1px solid rgba(255,255,255,.08); border-bottom: 2px solid {{ c.borderBottomDark }}; background: {{ c.bgDark }}; height: 84px; padding: 12px 14px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .25s ease, border-color .25s ease, opacity .25s ease; opacity: {{ c.opDark }};" style-hover="background: rgba(241,93,42,.12); opacity: 1;">
-                <img src="{{ c.logo }}" alt="{{ c.label }}" loading="lazy" style="width: {{ c.lw }}px; height: {{ c.lh }}px; max-width: 100%; max-height: 100%; object-fit: contain; display: block; filter: brightness(0) invert(1);">
+              <button type="button" class="pd-tab" onClick="{{ c.go }}" aria-label="{{ c.label }}" aria-pressed="{{ c.pressed }}">
+                <img src="{{ c.logo }}" alt="{{ c.label }}" loading="lazy" style="width: {{ c.lw }}px; height: {{ c.lh }}px;">
+                <span class="pd-pb" aria-hidden="true"></span>
               </button>
             </sc-for>
           </div>
 
-          <div data-swap-group="case" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0;">
-            <div class="case-ph" onPointerMove="{{ casePhMove }}" onPointerLeave="{{ casePhLeave }}" style="position: relative; overflow: hidden; min-height: clamp(340px, 40vw, 520px);">
-              <div data-swap="img" style="position: absolute; inset: 0; width: 100%; height: 100%;"><div data-case-drift="" role="img" aria-label="{{ activeCase.event }}" style="width: 100%; height: 100%; {{ activeCase.imgBg }}"></div></div>
-              </div>
-
-            <div style="min-height: clamp(320px, 38vw, 520px); padding-block: 40px; padding-inline: clamp(24px, 3.2vw, 42px); background: #282829; display: flex; flex-direction: column; justify-content: center; gap: 18px;">
-              <div data-swap="" style="--sd: 0; min-height: 78px; display: flex; align-items: center;">
-                <img src="{{ activeCase.logo }}" alt="{{ activeCase.tab }}" style="width: {{ activeCase.lw }}px; height: {{ activeCase.lh }}px; max-width: 100%; object-fit: contain; display: block; filter: brightness(0) invert(1);">
-              </div>
-              <p data-swap="" style="--sd: 1; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ activeCase.role }}</p>
-              <h3 data-swap="" style="--sd: 2; font-size: clamp(24px, 2.7vw, 36px); line-height: 1.18; letter-spacing: -.03em; font-weight: 600; margin: 0; color: #ffffff;">{{ activeCase.event }}</h3>
-              <p data-swap="" style="--sd: 2; font-size: 15.5px; line-height: 1.75; color: rgba(255,255,255,.76); margin: 0; max-width: 100%;">
+          <div class="pd-body" data-swap-group="case">
+            <div class="pd-info">
+              <p data-swap="" class="pd-role" style="--sd: 0;">{{ activeCase.role }}</p>
+              <h3 data-swap="" class="pd-title" style="--sd: 1;">{{ activeCase.event }}</h3>
+              <p data-swap="" class="pd-desc" style="--sd: 2;">
                 <sc-for list="{{ activeCase.bodyTokens }}" as="tk" hint-placeholder-count="6"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: 1.02em; width: auto; vertical-align: -.2em; margin-inline: .16em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for>
               </p>
-              <div data-swap="" style="--sd: 3; margin-top: 8px;">
+              <div data-swap="" style="--sd: 3; margin-top: 6px;">
                 <a href="#/work" onClick="{{ goWork }}" style="display: inline-flex; align-items: center; gap: 10px; padding: 13px 28px; border-radius: 99px; background: #f15d2a; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background .25s ease, transform .25s ease, box-shadow .25s ease;" style-hover="background: #ffffff; color: #282829; transform: translateY(-2px);">
                   <span>{{ t.learnMoreWork }}</span>
                   <span style="font-size: 15px; display: inline-block;">{{ arrow }}</span>
                 </a>
               </div>
             </div>
+            <div class="pd-art" role="img" aria-label="{{ activeCase.event }}"><div class="pd-mount"></div></div>
           </div>
         </div>
 
@@ -4322,6 +4388,7 @@ class Component extends DCLogic {
         return words.concat(words);
       })(),
       svcSubOpen: !!this.state.showSvcSub,
+      svcStack: SERVICES.map((s, i) => ({ i: String(i), title: s.title, lead: s.lead || s.body, items: (s.items || []).join("|") })),
       serviceList: SERVICES.map((s, i) => {
         const on = i === (this.state.serviceIdx || 0);
         return {
