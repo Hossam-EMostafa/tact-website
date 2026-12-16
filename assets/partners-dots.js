@@ -17,7 +17,9 @@
     cells[id] = { w, h, pts };
   }
   const MAXPTS = Math.max(...Object.values(cells).map((c) => c.pts.length)) + 500;
-  const idOf = (btn) => { const im = btn && btn.querySelector("img"); const m = im && /([\w-]+)\.\w+(?:\?.*)?$/.exec(im.getAttribute("src") || ""); return m ? m[1] : ""; };
+  /* the logo file name holds the mask id (assets/partners/wrth.webp, or a renamed upload like partners-wrth-v1209.webp) */
+  const KEYS = Object.keys(MASKS).sort((x, y) => y.length - x.length);
+  const idOf = (btn) => { const im = btn && btn.querySelector("img"); const m = im && /([\w-]+)\.\w+(?:\?.*)?$/.exec(im.getAttribute("src") || ""); return m ? KEYS.find((k) => m[1] === k || m[1].includes(k)) || "" : ""; };
 
   function arm(stage) {
     if (stage._pd) return;
