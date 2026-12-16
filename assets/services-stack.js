@@ -1,8 +1,11 @@
-/* Home services: one sticky panel per service that stacks over the previous one while scrolling.
-   Each card has a looping line drawing that acts out the service's sub-services one by one; the one
-   on screen is named under the drawing. Texts (titles, briefs, sub-service names) come from the page
-   template in both languages; this file builds the drawings and runs the stacking and the side titles.
-   Prototype: services-stack-lab.html. */
+/* Service line drawings: one looping drawing per service that acts out its sub-services one by one.
+   Used twice:
+   - Home ([data-ss-root]): one sticky panel per service that stacks over the previous one while scrolling,
+     with the side titles and index driven from here.
+   - Services page: the drawing next to each service ([data-ss-art][data-ss-scene]); the sub-service being
+     drawn is highlighted in the list beside it ([data-ss-list]).
+   Texts (titles, briefs, sub-service names) come from the page template in both languages; this file only
+   builds the drawings and the motion. Prototype: services-stack-lab.html. */
 (() => {
   let AR = true;
   const INK = "#282829", AC = "#f15d2a", TAU = Math.PI * 2;
@@ -348,62 +351,71 @@
   const RM = matchMedia("(prefers-reduced-motion: reduce)");
   const SVGNS = "http://www.w3.org/2000/svg";
 
+  /* ------------------------- drawings (anywhere on the page) ------------------------- */
+  let cards = [], raf = 0, last = 0, uid = 0;
+  const io = new IntersectionObserver((es) => es.forEach((e) => { const c = cards.find((k) => k.svg === e.target); if (c) c.on = e.isIntersecting; }), { rootMargin: "60px" });
+  const sceneOf = (art) => {
+    const n = art.getAttribute("data-ss-scene");
+    if (n !== null && n !== "") return +n;
+    const root = art.closest("[data-ss-root]");
+    return root ? Array.from(root.querySelectorAll("[data-ss-art]")).indexOf(art) : -1;
+  };
+  function syncArts() {
+    cards = cards.filter((c) => (c.svg.isConnected && c.art.contains(c.svg)) || (io.unobserve(c.svg), false));
+    document.querySelectorAll("[data-ss-art]").forEach((art) => {
+      const k = sceneOf(art), sc = SCENES[k];
+      if (!sc) return;
+      let svg = art.querySelector(":scope > svg");
+      if (!svg) {
+        const id = "ss" + uid++;
+        svg = document.createElementNS(SVGNS, "svg");
+        svg.setAttribute("viewBox", "0 0 1280 470");
+        svg.setAttribute("aria-hidden", "true");
+        svg.dataset.ssId = id;
+        svg.innerHTML = `<defs>${sc.defs ? sc.defs(id) : ""}</defs><g></g>`;
+        art.appendChild(svg);
+      }
+      let c = cards.find((x) => x.svg === svg);
+      if (!c) { c = { sc, svg, art, id: svg.dataset.ssId, g: svg.querySelector("g"), t: 0, on: false, step: -2, name: null }; cards.push(c); io.observe(svg); }
+      render(c);
+    });
+    if (!raf && cards.length) raf = requestAnimationFrame(tick);
+  }
+  function render(c) {
+    const d = c.art.closest("[dir]");
+    AR = !d || d.getAttribute("dir") !== "ltr";
+    const t = RM.matches ? c.sc.still : c.t;
+    c.g.innerHTML = c.sc.draw(t, c.id);
+    const st = c.sc.steps.find(([a, b]) => t >= a && t < b), k = st ? st[2] : -1;
+    const items = (c.art.getAttribute("data-ss-items") || "").split("|");
+    const name = k >= 0 ? items[k] || "" : "";
+    const box = c.art.closest("[data-ss-card]");
+    const cap = box && box.querySelector(".ss-cap > span");
+    if (k !== c.step) {
+      c.step = k; c.name = name;
+      /* the sub-service list beside the drawing (services page) */
+      const sec = c.art.closest("[data-ss-scope]");
+      const list = sec && sec.querySelector("[data-ss-list]");
+      if (list) Array.from(list.children).forEach((el, j) => { if (j === k) el.setAttribute("data-on", "1"); else el.removeAttribute("data-on"); });
+      if (cap) { cap.classList.add("swap"); setTimeout(() => { cap.textContent = c.name; cap.classList.remove("swap"); }, 160); }
+    } else if (cap && name !== c.name) { c.name = name; cap.textContent = name; }
+  }
+  function tick(now) {
+    const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
+    last = now;
+    cards.forEach((c) => { if (!c.on || RM.matches || !c.svg.isConnected) return; c.t = (c.t + dt) % c.sc.loop; render(c); });
+    raf = cards.length ? requestAnimationFrame(tick) : 0;
+    if (!raf) last = 0;
+  }
+  RM.addEventListener("change", () => cards.forEach(render));
+
+  /* ------------------------- home: stacked panels ------------------------- */
   function arm(root) {
     if (root._ss) return;
     root._ss = true;
-    let cards = [], active = -1, raf = 0, dead = false, last = 0;
-    const isAr = () => { const d = root.closest("[dir]"); return !d || d.getAttribute("dir") !== "ltr"; };
+    let active = -1, ups = 0, dead = false;
     const panels = () => Array.from(root.querySelectorAll("[data-panel]"));
-    const io = new IntersectionObserver((es) => es.forEach((e) => { const c = cards.find((k) => k.svg === e.target); if (c) c.on = e.isIntersecting; }), { rootMargin: "60px" });
-
-    /* build (or rebuild, after the template re-rendered) the drawing of every card */
-    function sync() {
-      const arts = Array.from(root.querySelectorAll("[data-ss-art]"));
-      cards = cards.filter((c) => c.svg.isConnected || (io.unobserve(c.svg), false));
-      arts.forEach((art, i) => {
-        const sc = SCENES[i];
-        if (!sc) return;
-        let svg = art.querySelector("svg");
-        if (!svg) {
-          svg = document.createElementNS(SVGNS, "svg");
-          svg.setAttribute("viewBox", "0 0 1280 470");
-          svg.setAttribute("aria-hidden", "true");
-          svg.innerHTML = `<defs>${sc.defs ? sc.defs("ss" + i) : ""}</defs><g></g>`;
-          art.appendChild(svg);
-        }
-        let c = cards.find((k) => k.svg === svg);
-        if (!c) { c = { i, sc, svg, art, g: svg.querySelector("g"), t: 0, on: false, step: -2, name: null }; cards.push(c); io.observe(svg); }
-        c.art = art;
-        render(c);
-      });
-    }
-    function render(c) {
-      AR = isAr();
-      const t = RM.matches ? c.sc.still : c.t;
-      c.g.innerHTML = c.sc.draw(t, "ss" + c.i);
-      const st = c.sc.steps.find(([a, b]) => t >= a && t < b), k = st ? st[2] : -1;
-      const items = (c.art.getAttribute("data-ss-items") || "").split("|");
-      const name = k >= 0 ? items[k] || "" : "";
-      const cap = c.art.parentNode && c.art.parentNode.querySelector(".ss-cap > span");
-      if (!cap) return;
-      if (k !== c.step) {
-        c.step = k; c.name = name;
-        cap.classList.add("swap");
-        setTimeout(() => { cap.textContent = c.name; cap.classList.remove("swap"); }, 160);
-      } else if (name !== c.name) { c.name = name; cap.textContent = name; }
-    }
-    function tick(now) {
-      raf = 0;
-      if (dead) return;
-      if (!root.isConnected) { dispose(); return; }
-      const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
-      last = now;
-      cards.forEach((c) => { if (!c.on || RM.matches) return; c.t = (c.t + dt) % c.sc.loop; render(c); });
-      raf = requestAnimationFrame(tick);
-    }
-
-    /* stacking: a panel taller than the screen sticks by its bottom edge; the card under the incoming one shrinks and fades */
-    let ups = 0;
+    /* a panel taller than the screen sticks by its bottom edge; the card under the incoming one shrinks and fades */
     function fit() {
       const vh = innerHeight;
       panels().forEach((p) => { p.style.top = Math.min(0, vh - p.offsetHeight) + "px"; });
@@ -440,23 +452,23 @@
       const top = root.getBoundingClientRect().top + scrollY + ps.slice(0, i).reduce((a, p) => a + p.offsetHeight, 0);
       scrollTo({ top: top + 2, behavior: RM.matches ? "auto" : "smooth" });
     });
-    /* react only to the template re-rendering, not to the drawings and captions this file updates every frame */
     const own = (n) => { const el = n.nodeType === 1 ? n : n.parentNode; return !!(el && el.closest && el.closest("[data-ss-art] svg, .ss-cap")); };
-    const mo = new MutationObserver((ms) => { if (ms.every((m) => own(m.target))) return; sync(); fit(); active = -1; schedule(); });
+    const mo = new MutationObserver((ms) => { if (ms.every((m) => own(m.target))) return; fit(); active = -1; schedule(); });
     mo.observe(root, { childList: true, subtree: true, characterData: true });
     function dispose() {
-      dead = true; mo.disconnect(); io.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(ups);
+      dead = true; mo.disconnect(); cancelAnimationFrame(ups);
       removeEventListener("scroll", schedule); removeEventListener("resize", onResize);
     }
-    const onRM = () => cards.forEach(render);
-    RM.addEventListener("change", onRM);
-    sync(); fit(); update();
-    raf = requestAnimationFrame(tick);
+    fit(); update();
   }
 
-  const scan = () => document.querySelectorAll("[data-ss-root]").forEach(arm);
+  /* watch the page (the site re-renders on every route / language change); ignore our own drawing updates */
+  const own = (n) => { const el = n.nodeType === 1 ? n : n.parentNode; return !!(el && el.closest && el.closest("[data-ss-art] svg, .ss-cap, [data-ss-list]")); };
+  const scan = () => { document.querySelectorAll("[data-ss-root]").forEach(arm); syncArts(); };
   let queued = false;
-  new MutationObserver(() => { if (!queued) { queued = true; setTimeout(() => { queued = false; scan(); }, 120); } })
-    .observe(document.documentElement, { childList: true, subtree: true });
+  new MutationObserver((ms) => {
+    if (queued || ms.every((m) => own(m.target))) return;
+    queued = true; setTimeout(() => { queued = false; scan(); }, 120);
+  }).observe(document.documentElement, { childList: true, subtree: true });
   scan();
 })();
