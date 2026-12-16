@@ -109,12 +109,14 @@
         scrollTrigger: { trigger: el, start: "top 95%", end: "top 15%", scrub: 0.6 } });
       gsap.fromTo(vi, { scale: 1.28, yPercent: -3 }, { scale: 1, yPercent: 3, ease: "none",
         scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.6 } });
-      gsap.set(vrule, { scaleX: 0 });
-      gsap.set(cap, { y: 26, autoAlpha: 0 });
-      once(el, "top 45%", function () {
-        gsap.to(vrule, { scaleX: 1, duration: 0.9, ease: "power2.inOut" });
-        gsap.to(cap, { y: 0, autoAlpha: 1, duration: 0.9, ease: EASE, delay: 0.2 });
-      });
+      if (cap && vrule) {
+        gsap.set(vrule, { scaleX: 0 });
+        gsap.set(cap, { y: 26, autoAlpha: 0 });
+        once(el, "top 45%", function () {
+          gsap.to(vrule, { scaleX: 1, duration: 0.9, ease: "power2.inOut" });
+          gsap.to(cap, { y: 0, autoAlpha: 1, duration: 0.9, ease: EASE, delay: 0.2 });
+        });
+      }
       if (FINE) {
         var vx = gsap.quickTo(vi, "x", { duration: 0.9, ease: "power3.out" }), vy = gsap.quickTo(vi, "y", { duration: 0.9, ease: "power3.out" });
         el.addEventListener("pointermove", function (e) {

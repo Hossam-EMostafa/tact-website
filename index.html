@@ -683,7 +683,6 @@
           </div>
         <div style="display: flex; flex-direction: column; justify-content: center; padding: 8px 0;">
           <div data-swap="" style="--sd: 0; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px;">
-            <span style="width: 28px; height: 2px; background: #f15d2a; display: block;"></span>
             <span style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: #f15d2a; font-weight: 600;">{{ t.servicesKicker }}</span>
           </div>
           <h3 data-swap="" style="--sd: 1; margin: 0 0 16px; font-size: clamp(24px, 2.6vw, 36px); letter-spacing: -.03em; line-height: 1.12; font-weight: 600;">{{ activeService.title }}</h3>
@@ -720,8 +719,6 @@
     <section class="vr-stage" data-g="vr" aria-label="{{ t.strip3 }}">
       <div class="vr-frame">
         <img class="vr-img" src="assets/web/strip-vr.webp" loading="lazy" alt="{{ t.strip3 }}">
-        <div class="vr-shade" aria-hidden="true"></div>
-        <div class="vr-cap"><i class="vr-rule" aria-hidden="true"></i><p><sc-for list="{{ vrCapTokens }}" as="tk" hint-placeholder-count="3"><sc-if value="{{ tk.isLogo }}"><svg class="nums-wm" viewBox="0 0 106 41" role="img" aria-label="tact"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for></p></div>
       </div>
     </section>
 
@@ -874,34 +871,6 @@
           </div>
         </div>
 
-      </div>
-    </section>
-
-    <section style="max-width: 1320px; margin: 0 auto; padding: 110px 28px 56px;">
-      <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; margin-bottom: 48px;">
-        <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ t.awardsKicker }}</p>
-        <h2 data-reveal="" style="font-size: clamp(32px, 4.4vw, 56px); line-height: 1.1; letter-spacing: -.04em; font-weight: 600; margin: 0; max-width: 24ch;">{{ t.awardsHead }}</h2>
-        <p style="margin: 0; font-size: 16px; line-height: 1.75; color: rgba(40,40,41,.7); max-width: 58ch;">
-          <sc-for list="{{ awardsIntroTokens }}" as="tk" hint-placeholder-count="6"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: 1.05em; width: auto; vertical-align: -.2em; margin-inline: .18em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for>
-        </p>
-      </div>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 18px;">
-        <sc-for list="{{ awardRows }}" as="a" hint-placeholder-count="4">
-          <article data-reveal="" style="position: relative; background: #1f1f21; color: #ffffff; border-radius: 22px; border: 1px solid rgba(255,255,255,.08); padding: 36px 24px 30px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; transition: transform .35s cubic-bezier(.23,1,.32,1), border-color .35s ease, box-shadow .35s ease;" style-hover="transform: translateY(-6px); border-color: rgba(241,93,42,.55); box-shadow: 0 24px 48px -18px rgba(40,40,41,.35);">
-            <div style="width: 140px; height: 170px; display: flex; align-items: center; justify-content: center;">
-              <img src="{{ a.img }}" alt="{{ a.campaign }}" loading="lazy" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; filter: drop-shadow(0 18px 26px rgba(0,0,0,.55));">
-            </div>
-            <h3 style="margin: 0; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.35; letter-spacing: -.02em; font-weight: 600; color: #ffffff;">{{ a.campaign }}</h3>
-          </article>
-        </sc-for>
-      </div>
-
-      <div style="display: flex; justify-content: center; margin-top: 38px;">
-        <a href="#/stories" onClick="{{ goStoriesAwards }}" style="display: inline-flex; align-items: center; gap: 10px; padding: 14px 30px; border-radius: 99px; background: #282829; color: #ffffff; font-size: 14.5px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background .25s ease, transform .25s ease, box-shadow .25s ease;" style-hover="background: #f15d2a; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(241,93,42,.25);">
-          <span>{{ exploreAwardsLabel }}</span>
-          <span style="font-size: 15px; display: inline-block;">{{ arrow }}</span>
-        </a>
       </div>
     </section>
 
