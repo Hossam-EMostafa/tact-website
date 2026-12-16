@@ -25,13 +25,13 @@
   .filler p.d { max-width: 60ch; color: rgba(40,40,41,.66); line-height: 1.8; margin: 0; }
 
   /* ===================== Services stack ===================== */
-  .ss { position: relative; isolation: isolate; background: #282829; color: #282829; }
+  .ss { position: relative; isolation: isolate; background: #ffffff; color: #282829; }
   .ss-panel { position: sticky; top: 0; min-height: 100vh; max-width: 1320px; margin: 0 auto; padding: 28px 18px; display: grid; align-content: center; pointer-events: none; }
   .ss-hold { width: 100%; max-width: 640px; margin: 0 auto; transform-origin: top center; will-change: transform, opacity; pointer-events: auto; }
-  .ss-mtitle { color: #fff; margin: 0 0 18px; font-size: 24px; line-height: 1.3; font-weight: 600; }
-  .ss-mtitle span { display: block; font-size: 13px; font-weight: 500; color: rgba(255,255,255,.55); margin-bottom: 4px; }
+  .ss-mtitle { color: #282829; margin: 0 0 18px; font-size: 24px; line-height: 1.3; font-weight: 600; }
+  .ss-mtitle span { display: block; font-size: 13px; font-weight: 500; color: #f15d2a; margin-bottom: 4px; }
 
-  .ss-card { background: linear-gradient(180deg, #ececee 0%, #fafafa 100%); border-radius: 18px; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(0,0,0,.6); }
+  .ss-card { background: linear-gradient(180deg, #f1f1f2 0%, #f9f9fa 100%); border: 1px solid rgba(40,40,41,.08); border-radius: 18px; overflow: hidden; box-shadow: 0 34px 70px -40px rgba(40,40,41,.38); }
   .ss-art { padding: 22px 14px 0; }
   .ss-art svg { display: block; width: 100%; height: auto; }
   .ss-cap { display: flex; align-items: center; gap: 8px; min-height: 22px; margin: 6px 26px 0; font-size: 13px; color: rgba(40,40,41,.6); }
@@ -47,31 +47,26 @@
   .ss-chip.on { background: #fde2d6; }
   .ss-chip.on::before { background: #f15d2a; }
 
-  /* sticky background: grain + desktop titles */
+  /* sticky layer: desktop titles */
   .ss-bg { position: absolute; inset: 0; z-index: -1; }
   .ss-bg-in { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-  .ss-grain { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-  .ss-grain::after { content: ""; position: absolute; top: -20%; left: -20%; width: 140%; height: 140%; opacity: .09;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    animation: ss-grain 8s steps(10) infinite; }
-  @keyframes ss-grain { 0% { transform: translate(0) } 10%, 30%, 50%, 70%, 90% { transform: translate(-5%, -10%) } 20%, 40%, 60%, 80%, 100% { transform: translate(-12%, -4%) } }
   .ss-side { display: none; }
 
   @media (min-width: 1000px) {
     .ss-panel { grid-template-columns: 5fr 7fr; padding: 70px 36px; }
     .ss-hold { grid-column: 2; max-width: 680px; margin: 0; }
     .ss-mtitle { display: none; }
-    .ss-side { position: relative; z-index: 1; display: grid; grid-template-columns: 5fr 7fr; max-width: 1320px; height: 100%; margin: 0 auto; padding: 0 36px; color: #fff; }
+    .ss-side { position: relative; z-index: 1; display: grid; grid-template-columns: 5fr 7fr; max-width: 1320px; height: 100%; margin: 0 auto; padding: 0 36px; color: #282829; }
     .ss-side-in { display: flex; flex-direction: column; justify-content: center; padding-inline-end: 48px; }
-    .ss-eyebrow { font-size: clamp(26px, 2.3vw, 34px); font-weight: 500; color: rgba(255,255,255,.5); margin: 0 0 6px; letter-spacing: -.02em; }
+    .ss-eyebrow { font-size: clamp(26px, 2.3vw, 34px); font-weight: 500; color: #f15d2a; margin: 0 0 6px; letter-spacing: -.02em; }
     .ss-titles { position: relative; height: 2.5em; font-size: clamp(30px, 2.9vw, 44px); line-height: 1.2; font-weight: 600; letter-spacing: -.03em; }
     .ss-titles span { position: absolute; inset: 0; transition: opacity .35s ease, transform .35s ease; }
     .ss-titles span.off { opacity: 0; transform: translateY(26px); }
     .ss-index { list-style: none; margin: 34px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; pointer-events: auto; }
-    .ss-index button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 6px 0; font-size: 14px; color: rgba(255,255,255,.45); transition: color .3s; }
+    .ss-index button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 6px 0; font-size: 14px; color: rgba(40,40,41,.45); transition: color .3s; }
     .ss-index button b { font-family: "Effra", "Readex Pro", sans-serif; font-weight: 400; font-size: 12px; letter-spacing: .08em; width: 22px; }
-    .ss-index button:hover { color: rgba(255,255,255,.8); }
-    .ss-index button[aria-current="true"] { color: #fff; }
+    .ss-index button:hover { color: rgba(40,40,41,.8); }
+    .ss-index button[aria-current="true"] { color: #282829; font-weight: 500; }
     .ss-index button[aria-current="true"] b { color: #f15d2a; }
     .ss-index button:focus-visible { outline: 2px solid #f15d2a; outline-offset: 4px; border-radius: 4px; }
   }
@@ -83,7 +78,6 @@
     .ss-chip { font-size: 13px; padding: 9px 10px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .ss-grain::after { animation: none; }
     .ss-titles span, .ss-cap span { transition: none; }
   }
 </style>
@@ -496,7 +490,6 @@
     </div>`).join("") + `
     <div class="ss-bg" aria-hidden="true">
       <div class="ss-bg-in">
-        <div class="ss-grain"></div>
         <div class="ss-side"><div class="ss-side-in">
           <p class="ss-eyebrow">${EYEBROW}</p>
           <div class="ss-titles">${SERVICES.map((s, i) => `<span class="${i ? "off" : ""}">${esc(s.title)}</span>`).join("")}</div>
@@ -506,7 +499,6 @@
     </div>`;
   /* the index buttons sit in an aria-hidden layer; keep them reachable */
   root.querySelector(".ss-bg").removeAttribute("aria-hidden");
-  root.querySelectorAll(".ss-grain").forEach((el) => el.setAttribute("aria-hidden", "true"));
 
   const panels = Array.from(root.querySelectorAll("[data-panel]"));
   const holds = panels.map((p) => p.querySelector(".ss-hold"));
