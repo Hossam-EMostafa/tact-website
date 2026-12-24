@@ -641,23 +641,7 @@
 <script src="./tact-motion-v5-7.js" defer></script>
 <script src="./assets/partners-dots.js" defer></script>
 <script src="./assets/services-stack.js" defer></script>
-<script>
-/* Contact photo drifts slower than the page while the hero is on screen */
-(function () {
-  if (window.__ctParLoaded) return; window.__ctParLoaded = true;
-  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var raf = 0;
-  function run() {
-    raf = 0;
-    var p = document.querySelector("[data-ct-photo]"); if (!p) return;
-    var r = p.parentElement.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) return;
-    p.style.transform = "translate3d(0," + Math.round(Math.max(-70, Math.min(70, -r.top * 0.11))) + "px,0)";
-  }
-  addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(run); }, { passive: true });
-  addEventListener("hashchange", function () { setTimeout(run, 60); });
-})();
-</script>
+<script src="./assets/contact-photo.js" defer></script>
 </helmet>
 
 
@@ -1495,7 +1479,7 @@
   <sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
   <main class="ct-page">
     <section class="ct-hero" aria-labelledby="ct-title">
-      <div class="ct-photo" data-ct-photo="" role="img" aria-label="{{ tx.k63 }}"></div>
+      <div class="ct-photo" role="img" aria-label="{{ tx.k63 }}"></div>
       <div class="ct-shade" aria-hidden="true"></div>
       <div class="ct-head">
         <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #ffffff; opacity: .82; margin: 0 0 22px;">{{ tx.k62 }}</p>
