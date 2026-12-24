@@ -143,6 +143,45 @@
     el.addEventListener("pointerleave", function () { rx(0); ry(0); });
   }
 
+  /* Horizontal scroll ([data-hs], about history): above 760px the section is made as tall as the sideways distance,
+     its .tl-pin sticks to the viewport, and the vertical scroll inside it slides the .tl track sideways (towards the
+     reading end) and fills the orange line (--tl-p). Below 760px, with reduced motion, or without this script the
+     timeline simply stays a normal block. Nothing React renders is restructured: only inline height / transform / var. */
+  var HS = [], hsMQ = window.matchMedia ? window.matchMedia("(min-width: 761px)") : null;
+  function hsOn() { return !RM && (!hsMQ || hsMQ.matches); }
+  function hsLayout(o) {
+    var sec = o.sec, tr = o.track;
+    if (!hsOn()) {
+      sec.removeAttribute("data-hs-on"); sec.style.height = ""; tr.style.transform = ""; tr.style.removeProperty("--tl-p"); o.dist = 0;
+      return;
+    }
+    sec.setAttribute("data-hs-on", "");
+    var pin = o.pin, dist = Math.max(0, tr.scrollWidth - pin.clientWidth);
+    o.dist = dist;
+    sec.style.height = (pin.offsetHeight + dist) + "px";
+    hsUpdate(o);
+  }
+  function hsUpdate(o) {
+    if (!o.dist && o.dist !== 0) return;
+    if (!o.sec.hasAttribute("data-hs-on")) return;
+    var r = o.sec.getBoundingClientRect(), p = o.dist > 0 ? Math.min(1, Math.max(0, -r.top / o.dist)) : 1;
+    var rtl = getComputedStyle(o.track).direction === "rtl";
+    o.track.style.transform = "translate3d(" + ((rtl ? 1 : -1) * p * o.dist).toFixed(1) + "px,0,0)";
+    o.track.style.setProperty("--tl-p", p.toFixed(4));
+  }
+  function initHs(sec) {
+    sec._hs = true;
+    var o = { sec: sec, pin: sec.querySelector(".tl-pin"), track: sec.querySelector(".tl") };
+    if (!o.pin || !o.track) return;
+    HS.push(o);
+    hsLayout(o);
+    [300, 1200].forEach(function (d) { setTimeout(function () { hsLayout(o); }, d); });
+  }
+  function hsAll(fn) { HS = HS.filter(function (o) { return o.sec.isConnected; }); HS.forEach(fn); }
+  window.addEventListener("scroll", function () { hsAll(hsUpdate); }, { passive: true });
+  window.addEventListener("resize", function () { hsAll(hsLayout); });
+  if (hsMQ && hsMQ.addEventListener) hsMQ.addEventListener("change", function () { hsAll(hsLayout); });
+
   var queued = false;
   function scan() {
     queued = false;
@@ -152,6 +191,7 @@
     // so the JS flag, which copies never carry, decides whether it still needs its animation.
     document.querySelectorAll("[data-g]").forEach(function (el) { if (!el._gInit) { initEl(el); fresh++; } });
     document.querySelectorAll("[data-g-tilt]").forEach(function (el) { if (!el._gTilt) initTilt(el); });
+    document.querySelectorAll("[data-hs]").forEach(function (el) { if (!el._hs) { initHs(el); fresh++; } });
     document.querySelectorAll(".odo").forEach(function (el) {
       if (el._odoVal !== undefined && el._odoVal !== el.getAttribute("data-odo")) settleOdo(el);
       else if (el._odoVal === undefined && !el.closest("[data-g]")) settleOdo(el);

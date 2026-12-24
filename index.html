@@ -21,6 +21,59 @@
   body { margin: 0; background: var(--paper,#ffffff); color: var(--ink,#282829); font-family: "Readex Pro", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: #f15d2a; text-decoration: none; }
   a:hover { color: var(--ink,#282829); }
+  /* About history: a simple horizontal timeline, each year in a box standing on the line; the orange line draws in as it scrolls into view */
+  .tl-sec { position: relative; overflow: clip; background: var(--paper,#ffffff); color: var(--ink,#282829); padding: clamp(80px, 10vw, 120px) 28px clamp(80px, 9vw, 110px); }
+  .tl-head { max-width: 1000px; margin: 0 auto clamp(48px, 6vw, 80px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; }
+  .tl-kicker { margin: 0; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #f15d2a; }
+  .tl-h { margin: 0; font-size: clamp(32px, 4.4vw, 60px); line-height: 1.1; letter-spacing: -.04em; font-weight: 600; text-wrap: balance; }
+  .tl { --tl-y: 30px; position: relative; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(28px, 4vw, 64px); }
+  .tl::before, .tl::after { content: ""; position: absolute; inset-inline: 0; top: calc(var(--tl-y) - 1px); height: 2px; border-radius: 2px; pointer-events: none; }
+  .tl::before { background: rgba(var(--ink-rgb,40,40,41),.14); }
+  .tl::after { background: #f15d2a; transform-origin: left center; }
+  [dir="rtl"] .tl::after { transform-origin: right center; }
+  @supports (animation-timeline: view()) {
+    .tl::after { animation: tl-draw linear both; animation-timeline: view(); animation-range: entry 10% cover 50%; }
+  }
+  @keyframes tl-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .tl-item { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0; }
+  .tl-year { white-space: nowrap; display: inline-flex; align-items: center; height: calc(var(--tl-y) * 2); padding: 0 20px; border: 2px solid #f15d2a; border-radius: 12px; background: var(--paper,#ffffff); color: #f15d2a; font-size: 30px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1; margin-bottom: 14px; }
+  .tl-title { margin: 0; font-size: clamp(21px, 1.9vw, 27px); line-height: 1.3; letter-spacing: -.02em; font-weight: 600; }
+  .tl-body { margin: 0; max-width: 40ch; font-size: 16px; line-height: 1.8; color: rgba(var(--ink-rgb,40,40,41),.72); text-wrap: pretty; }
+  @media (max-width: 760px) {
+    .tl { --tl-y: 26px; grid-template-columns: minmax(0, 1fr); gap: 44px; }
+    .tl::before, .tl::after { top: var(--tl-y); bottom: 0; height: auto; width: 2px; inset-inline: 8px auto; }
+    .tl-item { padding-inline-start: 36px; }
+    .tl-item::before { content: ""; position: absolute; inset-inline-start: 2px; top: calc(var(--tl-y) - 7px); width: 14px; height: 14px; border-radius: 50%; background: #f15d2a; box-shadow: 0 0 0 4px var(--paper,#ffffff); }
+    .tl::after { transform-origin: center top; }
+    [dir="rtl"] .tl::after { transform-origin: center top; }
+    @supports (animation-timeline: view()) { .tl::after { animation-name: tl-draw-y; animation-range: entry 0% cover 60%; } }
+    .tl-year { font-size: 24px; padding: 0 16px; margin-bottom: 4px; }
+  }
+  /* Static desktop layout (reduced motion / no JS): milestones wrap 3 per row, so each item carries its own line segment */
+  @media (min-width: 761px) {
+    .tl-sec:not([data-hs-on]) .tl { row-gap: clamp(48px, 6vw, 72px); }
+    .tl-sec:not([data-hs-on]) .tl::before, .tl-sec:not([data-hs-on]) .tl::after { display: none; }
+    .tl-sec:not([data-hs-on]) .tl-item::before, .tl-sec:not([data-hs-on]) .tl-item::after { content: ""; position: absolute; z-index: -1; inset-inline: 0; top: calc(var(--tl-y) - 1px); height: 2px; border-radius: 2px; }
+    .tl-sec:not([data-hs-on]) .tl-item::before { background: rgba(var(--ink-rgb,40,40,41),.14); }
+    .tl-sec:not([data-hs-on]) .tl-item::after { background: #f15d2a; transform-origin: left center; }
+    [dir="rtl"] .tl-sec:not([data-hs-on]) .tl-item::after { transform-origin: right center; }
+    .tl-sec:not([data-hs-on]) .tl-item:last-of-type::before, .tl-sec:not([data-hs-on]) .tl-item:last-of-type::after { display: none; }
+    @supports (animation-timeline: view()) { .tl-sec:not([data-hs-on]) .tl-item::after { animation: tl-draw linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; } }
+  }
+  @keyframes tl-draw-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @media (prefers-reduced-motion: reduce) { .tl::after, .tl-sec:not([data-hs-on]) .tl-item::after { animation: none; } }
+  /* Horizontal scroll (tact-motion sets data-hs-on above 760px): the section pins while the page scrolls and the milestones slide sideways; --tl-p fills the orange line */
+  .tl-sec[data-hs-on] { padding: 0; }
+  .tl-sec[data-hs-on] .tl-pin { position: sticky; top: 0; height: 100vh; min-height: 560px; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding: 96px 0 40px; }
+  .tl-sec[data-hs-on] .tl-head { margin-bottom: clamp(36px, 6vh, 64px); padding-inline: 28px; }
+  .tl-sec[data-hs-on] .tl { --tl-w: clamp(320px, 34vw, 500px); --tl-pad: max(28px, calc((100vw - 1180px) / 2)); display: flex; width: max-content; max-width: none; margin: 0; gap: clamp(40px, 5vw, 80px); padding-inline: var(--tl-pad); will-change: transform; }
+  .tl-sec[data-hs-on] .tl::before, .tl-sec[data-hs-on] .tl::after { inset-inline: var(--tl-pad) calc(var(--tl-pad) + var(--tl-w)); }
+  .tl-sec[data-hs-on] .tl::after { animation: none; transform: scaleX(var(--tl-p, 0)); }
+  .tl-sec[data-hs-on] .tl-item { flex: 0 0 var(--tl-w); }
+  .tl-sec[data-hs-on] .tl-year { font-size: clamp(30px, 2.6vw, 38px); }
+  .tl-sec[data-hs-on] .tl-title { font-size: clamp(24px, 2.3vw, 34px); }
+  .tl-sec[data-hs-on] .tl-body { font-size: 17px; max-width: 44ch; }
+  .tl-sec[data-hs-on] .tl-pin > div:last-child { margin-top: clamp(36px, 6vh, 64px) !important; }
   /* Theme: every flipping colour is var(--token, light value); dark mode only defines the tokens. .th-keep resets them (logo tiles, always-dark blocks). */
   html[data-theme="dark"] { --ink: #ececeb; --ink-rgb: 236,236,235; --paper: #121213; --paper-rgb: 18,18,19; --p2: #1b1b1c; --p3: #19191a; --inv: #ececeb; --inv-fg: #121213; --p4: #1f1f21; --rb: #222223; --rb2: #252526; --rb-bd: #77736f; --logo-inv: invert(1); --aw-sh: .55; --ld-ph: #343436; color-scheme: dark; }
   .th-keep { --ink: initial; --ink-rgb: initial; --paper: initial; --paper-rgb: initial; --p2: initial; --p3: initial; --inv: initial; --inv-fg: initial; --p4: initial; --rb: initial; --rb2: initial; --rb-bd: initial; --logo-inv: initial; --aw-sh: initial; --ld-ph: initial; color-scheme: light; }
@@ -55,7 +108,7 @@
   @keyframes tact-mq-l { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
   @keyframes tact-mq-r { from { transform: translate3d(-50%,0,0); } to { transform: translate3d(0,0,0); } }
 
-  .g-on [data-g]:not([data-g-ready]) { visibility: hidden; }
+  @media (prefers-reduced-motion: no-preference) { .g-on [data-g]:not([data-g-ready]) { visibility: hidden; } }
   .nums { background: #282829; color: #ffffff; padding: clamp(84px, 10vw, 132px) 28px clamp(72px, 8vw, 110px); }
   .nums-in { max-width: 1320px; margin: 0 auto; }
   .nums-title { margin: 0 0 clamp(20px, 3vw, 36px); display: flex; align-items: center; gap: .32em; font-size: clamp(18px, 1.7vw, 24px); font-weight: 600; color: #f15d2a; }
@@ -1400,54 +1453,27 @@
         </ul>
       </div>
     </section>
-    <section id="about-history" data-a="" data-screen-label="History timeline" style="position: relative; overflow: hidden; background: var(--paper,#ffffff); color: var(--ink,#282829); padding: 100px 0 90px;">
-      <svg data-a-svg="" aria-hidden="true" style="position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none;">
-        <defs>
-          <filter id="a-feather" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"></feGaussianBlur></filter>
-          <mask id="a-mask" maskUnits="userSpaceOnUse"><rect data-a-mbg="" x="0" y="0" width="100%" height="100%" fill="#fff"></rect><g data-a-holes="" filter="url(#a-feather)"></g></mask>
-        </defs>
-        <g mask="url(#a-mask)">
-        <path data-a-track="" fill="none" stroke="rgba(40,40,41,.18)" stroke-width="1.5" stroke-dasharray="2 9"></path>
-        <path data-a-line="" fill="none" stroke="#f15d2a" stroke-width="3" stroke-linecap="round"></path>
-        <circle data-a-halo="" r="20" fill="none" stroke="#f15d2a" stroke-width="1.5" opacity=".35"></circle>
-        <circle data-a-head="" r="7" fill="#f15d2a"></circle>
-        </g>
-      </svg>
-      <div style="position: relative; z-index: 2; max-width: 1000px; margin: 0 auto 12vh; padding: 0 28px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px;">
-        <p style="margin: 0; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #f15d2a;">{{ tx.k53 }}</p>
-        <div style="container-type: inline-size; width: 100%;"><h2 style="margin: 0 auto; max-width: 18ch; font-size: clamp(32px, 4.4vw, 60px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600; text-wrap: balance;">{{ tx.k55 }}</h2></div>
-        <p style="margin: 0; max-width: 56ch; font-size: 16.5px; line-height: 1.75; color: rgba(var(--ink-rgb,40,40,41),.72); text-wrap: pretty;">
-          <sc-for list="{{ abHistoryBriefTokens }}" as="tk" hint-placeholder-count="6"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: 1.05em; width: auto; vertical-align: -.2em; margin-inline: .18em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for>
-        </p>
-        <span data-a-node="" style="margin-top: 12px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #f15d2a; background: var(--paper,#ffffff);"></span>
-      </div>
-      <div style="position: relative; max-width: 1320px; margin: 0 auto; padding: 0 28px; display: flex; flex-direction: column; gap: 18vh;">
-        <sc-for list="{{ timeline }}" as="m" hint-placeholder-count="8">
-          <div data-a-mile="" style="position: relative; z-index: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 40px 72px; align-items: center;">
-            <div data-a-txt="" style="display: flex; flex-direction: column; gap: 16px; opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform 1s cubic-bezier(.23,1,.32,1);">
-              <div style="display: flex; align-items: center; gap: 18px;">
-                <span data-a-node="" style="flex: 0 0 auto; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #f15d2a; background: var(--paper,#ffffff);"></span>
-                <span style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: rgba(var(--ink-rgb,40,40,41),.6);">{{ tx.kChapter }} {{ m.num }}</span>
-              </div>
-              <span style="font-size: clamp(72px, 10vw, 150px); font-weight: 600; letter-spacing: -.055em; line-height: 1.06; color: #f15d2a; font-variant-numeric: tabular-nums;">{{ m.year }}</span>
-              <h2 style="margin: 0; font-size: clamp(26px, 2.6vw, 40px); font-weight: 600; letter-spacing: -.035em; line-height: 1.15; max-width: 18ch;">
-                <sc-for list="{{ m.titleTokens }}" as="tk" hint-placeholder-count="4"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: .92em; width: auto; vertical-align: -.16em; margin-inline: .14em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for>
-              </h2>
-              <p style="margin: 0; max-width: 100%; font-size: 16px; line-height: 1.75; color: rgba(var(--ink-rgb,40,40,41),.74);">
-                <sc-for list="{{ m.bodyTokens }}" as="tk" hint-placeholder-count="4"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: 1.05em; width: auto; vertical-align: -.2em; margin-inline: .16em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for>
-              </p>
+    <section id="about-history" class="tl-sec" data-hs="" data-screen-label="History timeline">
+      <div class="tl-pin">
+        <div class="tl-head">
+          <p class="tl-kicker">{{ tx.k53 }}</p>
+          <h2 class="tl-h">{{ tlHead }}</h2>
+        </div>
+        <div class="tl" role="list">
+          <sc-for list="{{ tlItems }}" as="m" hint-placeholder-count="3">
+            <div class="tl-item" role="listitem" data-g="rise">
+              <span class="tl-year">{{ m.year }}</span>
+              <h3 class="tl-title">{{ m.title }}</h3>
+              <p class="tl-body">{{ m.body }}</p>
             </div>
-            <div data-a-photo="" style="order: {{ m.order }}; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px; background: {{ m.photoBg }}; border: {{ m.photoBorder }}; box-shadow: {{ m.photoShadow }}; clip-path: inset(0 0 100% 0); transition: clip-path 1.2s cubic-bezier(.77,0,.18,1); display: flex; align-items: center; justify-content: center;">
-              <img src="{{ m.img }}" alt="{{ tx.k88 }}" loading="lazy" style="width: 100%; height: 100%; object-fit: {{ m.imgFit }}; object-position: {{ m.imgPos }}; padding: {{ m.imgPad }}; display: block; box-sizing: border-box;">
-            </div>
-          </div>
-        </sc-for>
-      </div>
-      <div style="position: relative; z-index: 2; max-width: 900px; margin: 90px auto 0; padding: 0 28px; display: flex; justify-content: center;">
-        <a href="#/leadership" onClick="{{ goLeadership }}" style="display: inline-flex; align-items: center; gap: 12px; background: var(--inv,#282829); color: var(--inv-fg,#ffffff); font-size: 15px; font-weight: 600; padding: 16px 28px; border-radius: 99px; text-decoration: none; transition: background .3s ease, transform .35s ease;" style-hover="background: #f15d2a; color: #fff; transform: translateY(-3px);">
-          <span>{{ tx.k58 }}</span>
-          <span>{{ arrow }}</span>
-        </a>
+          </sc-for>
+        </div>
+        <div style="position: relative; z-index: 2; max-width: 900px; margin: clamp(64px, 8vw, 96px) auto 0; padding: 0 28px; display: flex; justify-content: center;">
+          <a href="#/leadership" onClick="{{ goLeadership }}" style="display: inline-flex; align-items: center; gap: 12px; background: var(--inv,#282829); color: var(--inv-fg,#ffffff); font-size: 15px; font-weight: 600; padding: 16px 28px; border-radius: 99px; text-decoration: none; transition: background .3s ease, transform .35s ease;" style-hover="background: #f15d2a; color: #fff; transform: translateY(-3px);">
+            <span>{{ tx.k58 }}</span>
+            <span>{{ arrow }}</span>
+          </a>
+        </div>
       </div>
     </section>
   </main>
@@ -4680,6 +4706,22 @@ class Component extends DCLogic {
       introTiles: this.state.intro ? (this._iTiles || (this._iTiles = (() => { const W = window.innerWidth || 1280, H = window.innerHeight || 800; const cell = W < 640 ? 54 : Math.max(55, Math.round(W / 24)); return introTiles(W, H, cell, 7); })())) : [],
       flyVars: this.state.fly ? "--dx: " + this.state.fly.dx + "px; --dy: " + this.state.fly.dy + "px; --s: " + this.state.fly.s + ";" : "--dx: 0px; --dy: 0px; --s: .85;",
       backToTop: () => window.scrollTo({ top: 0, behavior: "smooth" }),
+      tlHead: ar ? "محطات شكّلت مسيرتنا" : "Milestones that shaped our journey",
+      tlItems: (ar ? [
+        { year: "2014", title: "البداية والطموح", body: "انطلقت tact كشركة ناشئة في التواصل الرقمي، بطموح يتجاوز حجم بداياتها." },
+        { year: "2017", title: "ترسيخ الأسس", body: "الانتقال نحو الشراكات طويلة الأمد، وبناء القدرات التشغيلية، وتشكيل الركائز المؤسسية للنمو المستدام." },
+        { year: "2019", title: "النضج التشغيلي", body: "تجسيد طموح البدايات وترجمة القدرات المكتسبة إلى حضور مؤثر ومكانة تنافسية في صناعة التواصل." },
+        { year: "2021", title: "النمو المتسارع", body: "الدخول في المشاريع الكبرى متعددة المسارات، ومضاعفة حجم الأعمال، وترسيخ القوة التشغيلية كميزة تنافسية." },
+        { year: "2024–2025", title: "اتساع الآفاق", body: "تنويع محفظة الأعمال، وتعزيز الحضور في القطاع الخاص، والتوسع في تأسيس وتشغيل المراكز الإعلامية بشكل متكامل." },
+        { year: "2026", title: "إعادة تشكيل المستقبل", body: "إطلاق المبادرات والمنتجات، وتوظيف التقنيات الحديثة للارتقاء بجودة الخدمات، وتوسيع نطاق الأعمال بتبني مفهوم التواصل المتكامل." }
+      ] : [
+        { year: "2014", title: "Beginnings and ambition", body: "tact launched as a digital communications start-up, with ambitions far bigger than its beginnings." },
+        { year: "2017", title: "Laying the foundations", body: "A shift towards long-term partnerships, building operational capability and shaping the institutional pillars of sustainable growth." },
+        { year: "2019", title: "Operational maturity", body: "Early ambitions realised, turning the capabilities we built into an influential presence and a competitive position in the communications industry." },
+        { year: "2021", title: "Accelerated growth", body: "Taking on major multi-track projects, doubling the scale of our business, and making operational strength a competitive advantage." },
+        { year: "2024–2025", title: "Wider horizons", body: "Diversifying our portfolio, strengthening our presence in the private sector, and expanding into setting up and running fully integrated media centres." },
+        { year: "2026", title: "Reshaping the future", body: "Launching new initiatives and products, using modern technology to raise the quality of our services, and widening our reach through integrated communication." }
+      ]),
       toggleTheme: () => { const d = document.documentElement, dark = d.getAttribute("data-theme") !== "dark"; const flip = () => { if (dark) d.setAttribute("data-theme", "dark"); else d.removeAttribute("data-theme"); document.querySelectorAll(".theme-sw").forEach((b) => b.setAttribute("aria-checked", dark ? "true" : "false")); }; try { localStorage.setItem("tact-theme", dark ? "dark" : "light"); } catch (e) {} const rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; if (document.startViewTransition && !rm) document.startViewTransition(flip); else flip(); },
       themeDarkLabel: ar ? "الوضع الداكن" : "Dark mode", themeDarkOn: typeof document !== "undefined" && document.documentElement.getAttribute("data-theme") === "dark" ? "true" : "false",
       isLegal: page === "legal",
