@@ -44,7 +44,7 @@
   .nums-title { margin: 0 0 clamp(20px, 3vw, 36px); display: flex; align-items: center; gap: .32em; font-size: clamp(18px, 1.7vw, 24px); font-weight: 600; color: #f15d2a; }
   .nums-wm { display: inline-block; height: 1.15em; width: auto; }
   .nums-hero { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(14px, 1.6vw, 22px); margin-bottom: clamp(40px, 5vw, 68px); }
-  .nums-hero-n { font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-weight: 700; font-size: clamp(92px, 16vw, 240px); line-height: .82; color: #f15d2a; letter-spacing: -.02em; }
+  .nums-hero-n { font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-weight: 700; font-size: clamp(68px, 10vw, 148px); line-height: .82; color: #f15d2a; letter-spacing: -.02em; }
   .nums-hero-l { margin: 0; font-size: clamp(22px, 2.4vw, 34px); line-height: 1.3; font-weight: 600; max-width: 16ch; }
   .nums-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 64px); }
   .nums-cell { position: relative; display: flex; flex-direction: column; gap: 12px; padding: clamp(24px, 2.6vw, 36px) 0 clamp(26px, 3vw, 40px); }
@@ -52,7 +52,7 @@
   .nums-rule::after { content: ""; position: absolute; inset: 0; background: #f15d2a; transform: scaleX(0); transform-origin: right; transition: transform .5s cubic-bezier(.23,1,.32,1); }
   [dir="ltr"] .nums-rule, [dir="ltr"] .nums-rule::after { transform-origin: left; }
   .nums-cell:hover .nums-rule::after { transform: scaleX(1); }
-  .nums-n { font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-weight: 700; font-size: clamp(46px, 5.2vw, 80px); line-height: .9; letter-spacing: -.01em; transition: color .3s ease; }
+  .nums-n { font-family: "Effra", "Readex Pro", system-ui, sans-serif; font-weight: 700; font-size: clamp(34px, 3.4vw, 54px); line-height: .9; letter-spacing: -.01em; transition: color .3s ease; }
   .nums-cell:hover .nums-n { color: #f15d2a; }
   .nums-l { margin: 0; font-size: clamp(14.5px, 1.2vw, 16.5px); line-height: 1.5; color: rgba(255,255,255,.72); }
   .odo { display: inline-flex; direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
@@ -140,9 +140,9 @@
   .ld-monogram { position: absolute; inset: 0; display: grid; place-items: center; color: #f15d2a; font-size: clamp(40px, 6vw, 88px); font-weight: 600; }
   .ld-profile-info { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 18px; }
   .ld-profile-role { margin: 0; color: #f15d2a; font-size: clamp(12.5px, 1.05vw, 14.5px); font-weight: 600; line-height: 1.5; }
-  .ld-profile-name { position: relative; margin: 0; font-size: clamp(20px, 1.9vw, 28px); line-height: 1.25; font-weight: 600; }
+  .ld-profile-name { position: relative; margin: 0 0 .3em; font-size: clamp(20px, 1.9vw, 28px); line-height: 1.25; font-weight: 600; }
   .ld-profile--principal .ld-profile-name { font-size: clamp(28px, 3.2vw, 48px); }
-  .ld-profile-name::after { content: ""; position: absolute; inset-inline-start: 0; bottom: -4px; width: 100%; height: 1px; background: #f15d2a; transform: scaleX(0); transform-origin: right; transition: transform .5s cubic-bezier(.23,1,.32,1); }
+  .ld-profile-name::after { content: ""; position: absolute; inset-inline-start: 0; bottom: -.34em; width: 100%; height: 1px; background: #f15d2a; transform: scaleX(0); transform-origin: right; transition: transform .5s cubic-bezier(.23,1,.32,1); }
   [dir="ltr"] .ld-profile-name::after { transform-origin: left; }
   .ld-profile:hover .ld-profile-name::after { transform: scaleX(1); }
   .ld-profile-link { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-top: 6px; color: rgba(255,255,255,.72); font-size: 13px; font-weight: 600; transition: color .25s ease; }
@@ -1288,7 +1288,7 @@
     <section data-screen-label="Work gallery" data-reveal-early="" style="background: #282829; padding: 0 28px 110px;">
       <div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(280px, min(34vw, calc(100svh - 454px)), 500px); gap: 14px;">
         <sc-for list="{{ wkTiles }}" as="c" hint-placeholder-count="6">
-          <button type="button" class="wk-tile" onClick="{{ c.open }}" aria-label="Open {{ c.name }}" style="grid-column: span {{ c.span }}; position: relative; overflow: hidden; border: 0; padding: 0; border-radius: 22px; background: #f7f5f2; color: #282829; font: inherit; text-align: start; cursor: pointer;">
+          <button type="button" class="wk-tile" onClick="{{ c.open }}" aria-label="Open {{ c.name }}" style="grid-column: span {{ c.span }}; position: relative; overflow: hidden; border: 0; padding: 0; border-radius: 22px; background: #ffffff; color: #282829; font: inherit; text-align: start; cursor: pointer;">
             <span class="wk-img" style="position: absolute; inset: 21% 22% 32%; display: block; background-image: url({{ c.logo }}); background-size: contain; background-repeat: no-repeat; background-position: center;"></span>
             <span style="position: absolute; top: 20px; inset-inline: 20px; display: flex; justify-content: space-between; align-items: center; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase;"><span>{{ c.meta }}</span><span class="wk-go" style="width: 40px; height: 40px; border-radius: 99px; background: rgba(40,40,41,.08); display: flex; align-items: center; justify-content: center; font-size: 16px; letter-spacing: 0;">↗</span></span>
             <span style="position: absolute; bottom: 22px; inset-inline: 22px; display: flex; flex-direction: column; gap: 12px;">
@@ -1307,14 +1307,14 @@
     <sc-if value="{{ wkIsOpen }}" hint-placeholder-val="{{ false }}">
     <div role="dialog" aria-modal="true" aria-label="{{ wkCur.name }}" style="position: fixed; inset: 0; z-index: 200; background: rgba(20,20,21,.86); display: flex; align-items: center; justify-content: center; padding: clamp(12px, 3vw, 36px); animation: wk-in .35s ease both;" onClick="{{ wkBackdrop }}">
       <div data-wk-panel="" style="position: relative; width: min(1240px, 100%); max-height: 100%; overflow: auto; border-radius: 26px; background: #ffffff; color: #282829; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); animation: wk-up .55s cubic-bezier(.23,1,.32,1) both;">
-        <div style="position: relative; min-height: 320px; background-color: #f3f1ee; background-image: url({{ wkCur.logo }}); background-size: min(62%, 360px) auto; background-repeat: no-repeat; background-position: center;">
+        <div style="position: relative; min-height: 320px; background-color: #ffffff; border-inline-end: 1px solid rgba(40,40,41,.1); background-image: url({{ wkCur.logo }}); background-size: min(62%, 360px) auto; background-repeat: no-repeat; background-position: center;">
         </div>
         <div style="padding: clamp(24px, 3.4vw, 48px); display: flex; flex-direction: column; gap: 20px; min-width: 0;">
           <div style="display: flex; justify-content: flex-end; align-items: center; gap: 12px;">
             <button type="button" aria-label="{{ tx.k84 }}" onClick="{{ wkClose }}" style="width: 44px; height: 44px; border-radius: 99px; border: 1px solid rgba(40,40,41,.2); background: transparent; color: #282829; font: inherit; font-size: 18px; cursor: pointer; transition: background .25s ease, color .25s ease, border-color .25s ease;" style-hover="background: #282829; color: #ffffff; border-color: #282829;">✕</button>
           </div>
           <div data-wk-sw="" style="display: flex; flex-direction: column; gap: 18px;">
-            <p style="margin: 0; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .12em; line-height: 1.6; color: rgba(40,40,41,.62);">{{ wkCur.year }}</p>
+            <p style="margin: 0; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .12em; line-height: 1.6; color: rgba(40,40,41,.62);">{{ wkCur.role }}</p>
             <h2 style="margin: 0; font-size: clamp(28px, 2.8vw, 42px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600;">{{ wkCur.name }}</h2>
             <p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: rgba(40,40,41,.76); max-width: 60ch; text-align: justify; text-justify: inter-word;">{{ wkCur.body }}</p>
             <sc-if value="{{ wkCur.hasMetrics }}">
@@ -1946,7 +1946,7 @@ const SECTOR_PAGE = [
 
 const CASES_EN = [
   { tab: "Creative Summit", logo: "assets/partners/creative-summit.webp", role: "Marketing Partner", event: "Creative Summit 2026",
-    year: "2026, Creative Summit", name: "Creative Summit 2026 | Marketing Partner",
+    year: "2026, Creative Summit", name: "Creative Summit 2026",
     body: "Comprehensive digital coverage during the Creative Summit Forum 2026 across social media, documenting activities and driving engagement.",
     metrics: [{ value: "+149", label: "Posts" }, { value: "+5.03K", label: "Engagements" }, { value: "291.2K+", label: "Views" }, { value: "101.41K+", label: "Followers" }],
     services: ["Project management", "Full account management", "Final report", "3-day event coverage"],
@@ -2682,7 +2682,7 @@ const VALUES_AR = [
 
 const CASES_AR = [
   { tab: "قمة الإبداع", logo: "assets/partners/creative-summit.webp", role: "الشريك التسويقي", event: "قمة الإبداع 2026",
-    year: "2026، قمة الإبداع", name: "الشريك التسويقي لقمة الإبداع 2026",
+    year: "2026، قمة الإبداع", name: "قمة الإبداع 2026",
     body: "شهدت قمة الإبداع 2026 تغطية رقمية مكثفة خلال أيام انعقادها، عبر نشر محتوى متنوع على منصات التواصل الاجتماعي أسهم ذلك في تعزيز الحضور الرقمي وتوثيق فعالياتها، مع تحقيق مشاهدات وتفاعلات عبر مختلف المنصات.",
     metrics: [{ value: "+149", label: "عدد المنشورات" }, { value: "+5.03K", label: "التفاعل" }, { value: "291.2K+", label: "المشاهدات" }, { value: "101.41K+", label: "المتابعين" }],
     services: ["إدارة مشروع", "إدارة كافة الحسابات", "تقرير ختامي", "تغطية الحدث لمدة 3 أيام"],
