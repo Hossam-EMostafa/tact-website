@@ -794,12 +794,12 @@
     </section>
 
     <section id="services" class="ss" data-ss-root="" aria-label="{{ t.servicesKicker }}">
-      <sc-for list="{{ svcStack }}" as="s" hint-placeholder-count="5">
+      <sc-for list="{{ svcStack }}" as="s" hint-placeholder-count="8">
         <div class="ss-panel" data-panel="">
           <div class="ss-hold">
             <h3 class="ss-mtitle"><span class="ss-mk">{{ t.servicesKicker }}</span>{{ s.title }}</h3>
             <article class="ss-card" data-ss-card="">
-              <div class="ss-art" data-ss-art="" data-ss-items="{{ s.items }}"></div>
+              <div class="ss-art" data-ss-art="" data-ss-scene="{{ s.scene }}" data-ss-items="{{ s.items }}"></div>
               <p class="ss-cap" aria-hidden="true"><span></span></p>
               <div class="ss-body">
                 <p class="ss-text">{{ s.lead }}</p>
@@ -815,10 +815,10 @@
             <div class="ss-side-in">
               <p class="ss-eyebrow">{{ t.servicesKicker }}</p>
               <div class="ss-titles" aria-hidden="true">
-                <sc-for list="{{ svcStack }}" as="s" hint-placeholder-count="5"><span>{{ s.title }}</span></sc-for>
+                <sc-for list="{{ svcStack }}" as="s" hint-placeholder-count="8"><span>{{ s.title }}</span></sc-for>
               </div>
               <ul class="ss-index">
-                <sc-for list="{{ svcStack }}" as="s" hint-placeholder-count="5"><li><button type="button" data-go="{{ s.i }}"><span>{{ s.title }}</span></button></li></sc-for>
+                <sc-for list="{{ svcStack }}" as="s" hint-placeholder-count="8"><li><button type="button" data-go="{{ s.i }}"><span>{{ s.title }}</span></button></li></sc-for>
               </ul>
             </div>
           </div>
@@ -1042,7 +1042,7 @@
           </div>
           <div style="order: 2; display: grid; min-width: 0;">
               <div class="ss-card ss-solo" data-ss-card="">
-                <div class="ss-art" data-ss-art="" data-ss-scene="0" data-ss-items="{{ sv0.itemsJoined }}"></div>
+                <div class="ss-art" data-ss-art="" data-ss-scene="{{ sv0.scene }}" data-ss-items="{{ sv0.itemsJoined }}"></div>
                 <p class="ss-cap" aria-hidden="true"><span></span></p>
               </div>
           </div>
@@ -1066,7 +1066,7 @@
           </div>
           <div style="order: 0; display: grid; min-width: 0;">
               <div class="ss-card ss-solo" data-ss-card="">
-                <div class="ss-art" data-ss-art="" data-ss-scene="1" data-ss-items="{{ sv1.itemsJoined }}"></div>
+                <div class="ss-art" data-ss-art="" data-ss-scene="{{ sv1.scene }}" data-ss-items="{{ sv1.itemsJoined }}"></div>
                 <p class="ss-cap" aria-hidden="true"><span></span></p>
               </div>
           </div>
@@ -1090,7 +1090,7 @@
           </div>
           <div style="order: 2; display: grid; min-width: 0;">
               <div class="ss-card ss-solo" data-ss-card="">
-                <div class="ss-art" data-ss-art="" data-ss-scene="2" data-ss-items="{{ sv2.itemsJoined }}"></div>
+                <div class="ss-art" data-ss-art="" data-ss-scene="{{ sv2.scene }}" data-ss-items="{{ sv2.itemsJoined }}"></div>
                 <p class="ss-cap" aria-hidden="true"><span></span></p>
               </div>
           </div>
@@ -1114,7 +1114,7 @@
           </div>
           <div style="order: 0; display: grid; min-width: 0;">
               <div class="ss-card ss-solo" data-ss-card="">
-                <div class="ss-art" data-ss-art="" data-ss-scene="3" data-ss-items="{{ sv3.itemsJoined }}"></div>
+                <div class="ss-art" data-ss-art="" data-ss-scene="{{ sv3.scene }}" data-ss-items="{{ sv3.itemsJoined }}"></div>
                 <p class="ss-cap" aria-hidden="true"><span></span></p>
               </div>
           </div>
@@ -1138,7 +1138,79 @@
           </div>
           <div style="order: 2; display: grid; min-width: 0;">
               <div class="ss-card ss-solo" data-ss-card="">
-                <div class="ss-art" data-ss-art="" data-ss-scene="4" data-ss-items="{{ sv4.itemsJoined }}"></div>
+                <div class="ss-art" data-ss-art="" data-ss-scene="{{ sv4.scene }}" data-ss-items="{{ sv4.itemsJoined }}"></div>
+                <p class="ss-cap" aria-hidden="true"><span></span></p>
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-sv="5" data-ss-scope="" data-screen-label="Service 06" style="position: relative; height: {{ svH }}; background: #282829; color: #ffffff;">
+      <div data-lines="" style="position: {{ svPos }}; top: 0; min-height: {{ svInnerH }}; box-sizing: border-box; padding: clamp(84px, 11vh, 120px) 28px clamp(40px, 6vh, 64px); display: flex; align-items: center;">
+        <div style="max-width: 1320px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 40px 56px; align-items: center;">
+          <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0;">
+            <h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600; text-wrap: balance;">{{ sv5.title }}</h2>
+            <p style="margin: 0; font-size: clamp(14.5px, 1.25vw, 16.5px); line-height: 1.65; color: rgba(255,255,255,.74); max-width: 54ch; text-wrap: pretty;">{{ sv5.body }}</p>
+            <div data-ss-list="" style="display: flex; flex-direction: column; gap: 0; margin-top: 14px;">
+              <sc-for list="{{ sv5.subServices }}" as="sub" hint-placeholder-count="3">
+                <div style="border-top: 1px solid rgba(255,255,255,.14); padding: 14px 0 12px; transition: border-color .25s ease, padding-inline-start .25s ease;" style-hover="border-color: #f15d2a; padding-inline-start: 8px;">
+                  <h3 style="margin: 0 0 5px; font-size: 15px; font-weight: 600; color: #ffffff; letter-spacing: -.01em;">{{ sub.title }}</h3>
+                  <p style="margin: 0; font-size: 13px; line-height: 1.6; color: rgba(255,255,255,.72); text-wrap: pretty;">{{ sub.desc }}</p>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="order: 0; display: grid; min-width: 0;">
+              <div class="ss-card ss-solo" data-ss-card="">
+                <div class="ss-art" data-ss-art="" data-ss-scene="{{ sv5.scene }}" data-ss-items="{{ sv5.itemsJoined }}"></div>
+                <p class="ss-cap" aria-hidden="true"><span></span></p>
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-sv="6" data-ss-scope="" data-screen-label="Service 07" style="position: relative; height: {{ svH }}; background: #ffffff; color: #282829;">
+      <div data-lines="" style="position: {{ svPos }}; top: 0; min-height: {{ svInnerH }}; box-sizing: border-box; padding: clamp(84px, 11vh, 120px) 28px clamp(40px, 6vh, 64px); display: flex; align-items: center;">
+        <div style="max-width: 1320px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 40px 56px; align-items: center;">
+          <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0;">
+            <h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600; text-wrap: balance;">{{ sv6.title }}</h2>
+            <p style="margin: 0; font-size: clamp(14.5px, 1.25vw, 16.5px); line-height: 1.65; color: rgba(40,40,41,.74); max-width: 54ch; text-wrap: pretty;">{{ sv6.body }}</p>
+            <div data-ss-list="" style="display: flex; flex-direction: column; gap: 0; margin-top: 14px;">
+              <sc-for list="{{ sv6.subServices }}" as="sub" hint-placeholder-count="3">
+                <div style="border-top: 1px solid rgba(40,40,41,.14); padding: 14px 0 12px; transition: border-color .25s ease, padding-inline-start .25s ease;" style-hover="border-color: #f15d2a; padding-inline-start: 8px;">
+                  <h3 style="margin: 0 0 5px; font-size: 15px; font-weight: 600; color: #282829; letter-spacing: -.01em;">{{ sub.title }}</h3>
+                  <p style="margin: 0; font-size: 13px; line-height: 1.6; color: rgba(40,40,41,.72); text-wrap: pretty;">{{ sub.desc }}</p>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="order: 2; display: grid; min-width: 0;">
+              <div class="ss-card ss-solo" data-ss-card="">
+                <div class="ss-art" data-ss-art="" data-ss-scene="{{ sv6.scene }}" data-ss-items="{{ sv6.itemsJoined }}"></div>
+                <p class="ss-cap" aria-hidden="true"><span></span></p>
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-sv="7" data-ss-scope="" data-screen-label="Service 08" style="position: relative; height: {{ svH }}; background: #282829; color: #ffffff;">
+      <div data-lines="" style="position: {{ svPos }}; top: 0; min-height: {{ svInnerH }}; box-sizing: border-box; padding: clamp(84px, 11vh, 120px) 28px clamp(40px, 6vh, 64px); display: flex; align-items: center;">
+        <div style="max-width: 1320px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 40px 56px; align-items: center;">
+          <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0;">
+            <h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600; text-wrap: balance;">{{ sv7.title }}</h2>
+            <p style="margin: 0; font-size: clamp(14.5px, 1.25vw, 16.5px); line-height: 1.65; color: rgba(255,255,255,.74); max-width: 54ch; text-wrap: pretty;">{{ sv7.body }}</p>
+            <div data-ss-list="" style="display: flex; flex-direction: column; gap: 0; margin-top: 14px;">
+              <sc-for list="{{ sv7.subServices }}" as="sub" hint-placeholder-count="3">
+                <div style="border-top: 1px solid rgba(255,255,255,.14); padding: 14px 0 12px; transition: border-color .25s ease, padding-inline-start .25s ease;" style-hover="border-color: #f15d2a; padding-inline-start: 8px;">
+                  <h3 style="margin: 0 0 5px; font-size: 15px; font-weight: 600; color: #ffffff; letter-spacing: -.01em;">{{ sub.title }}</h3>
+                  <p style="margin: 0; font-size: 13px; line-height: 1.6; color: rgba(255,255,255,.72); text-wrap: pretty;">{{ sub.desc }}</p>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="order: 0; display: grid; min-width: 0;">
+              <div class="ss-card ss-solo" data-ss-card="">
+                <div class="ss-art" data-ss-art="" data-ss-scene="{{ sv7.scene }}" data-ss-items="{{ sv7.itemsJoined }}"></div>
                 <p class="ss-cap" aria-hidden="true"><span></span></p>
               </div>
           </div>
@@ -1926,7 +1998,40 @@ const CASES_EN = [
 const SERVICES_EN = [
   {
     num: "01",
-    title: "Social Media Management",
+    title: "Media Centre Setup & Management",
+    scene: "media",
+    img: "assets/web/booth-wide.webp",
+    lead: "We set up media centres and run them with an integrated approach that brings structure, planning, and operations together, building a media function that is effective and built to last.",
+    body: "We set up media centres and run them with an integrated approach that brings structure, planning, and operations together, building a media function that is effective and built to last.",
+    items: [
+      "Media Centre Operations",
+      "Media Strategies & Plans",
+      "Archiving Systems",
+      "Media Team Training"
+    ],
+    subServices: [
+      {
+        title: "Media Centre Operations",
+        desc: "We design the media centre’s structure and set its policies and procedures, then run it end to end or provide specialist teams that work as an extension of yours, so it launches in good order and performs consistently."
+      },
+      {
+        title: "Media Strategies & Plans",
+        desc: "We set the strategic framework for your media work, from defining goals and messages to building an annual plan that is ready to execute and measure."
+      },
+      {
+        title: "Archiving Systems",
+        desc: "We organise your media archive, photo libraries, and materials so they are easy to find and your institutional memory is preserved."
+      },
+      {
+        title: "Media Team Training",
+        desc: "Hands-on training programmes that build your media team’s skills and keep pace with modern media tools and demands."
+      }
+    ]
+  },
+  {
+    num: "02",
+    title: "Digital Presence Management",
+    scene: "social",
     img: "assets/web/booth-screen.webp",
     lead: "We manage your social media presence with a clear strategy, consistent publishing, and active engagement with your audience.",
     body: "We manage your social channels from strategy and day-to-day publishing to ongoing performance monitoring. We help your brand build a consistent presence and give your audience a reason to connect with you.",
@@ -1951,8 +2056,46 @@ const SERVICES_EN = [
     ]
   },
   {
-    num: "02",
+    num: "03",
+    title: "Public Relations",
+    scene: "pr",
+    img: "assets/web/coverage-production.webp",
+    lead: "We build strong relationships with the media, the public, and partners, and manage your reputation through considered communication that joins strategy and execution, strengthening your standing and the trust placed in you.",
+    body: "We build strong relationships with the media, the public, and partners, and manage your reputation through considered communication that joins strategy and execution, strengthening your standing and the trust placed in you.",
+    items: [
+      "Media Relations & Opinion Leaders",
+      "Conferences & Events",
+      "Spokesperson Training",
+      "Crisis Management",
+      "Corporate Communications & Partner Relations"
+    ],
+    subServices: [
+      {
+        title: "Media Relations & Opinion Leaders",
+        desc: "We manage relationships with the media, influencers, and opinion leaders, compile press statements and releases, and coordinate interviews and meetings, so your messages reach the right platforms at the right time."
+      },
+      {
+        title: "Conferences & Events",
+        desc: "We organise press conferences, media briefings, events, and launches at every stage, from planning and invitations to guest management and coverage, for a strong presence and effective coverage."
+      },
+      {
+        title: "Spokesperson Training",
+        desc: "Specialist programmes that prepare official spokespeople, building their media presence, message delivery, and handling of questions."
+      },
+      {
+        title: "Crisis Management",
+        desc: "We prepare crisis communication plans and stay with you through every stage, from preparation to the response during a crisis and the recovery after it, protecting your image and your audience’s trust."
+      },
+      {
+        title: "Corporate Communications & Partner Relations",
+        desc: "We align your corporate messages internally and externally and manage communication with your people, partners, and government entities, strengthening belonging, building trust, and opening the way to collaboration."
+      }
+    ]
+  },
+  {
+    num: "04",
     title: "Creative Content",
+    scene: "content",
     img: "assets/web/calendar.webp",
     lead: "We create content that feels true to your brand, gets your message across, and supports your marketing and communications goals.",
     body: "We develop content from concept through production, using your communications goals to guide the creative work. Every piece has a clear message and a purpose for the audience it’s meant to reach.",
@@ -1982,8 +2125,9 @@ const SERVICES_EN = [
     ]
   },
   {
-    num: "03",
+    num: "05",
     title: "Event Coverage & Production",
+    scene: "coverage",
     img: "assets/web/coverage-production.webp",
     lead: "From local events in Saudi Arabia to regional and international gatherings, we handle production from start to finish and capture your brand’s presence on the ground.",
     body: "We create visual content that captures the moments that matter and keeps them in view after the event. From concept to final delivery, we manage the creative and technical details that make each production work.",
@@ -2013,8 +2157,9 @@ const SERVICES_EN = [
     ]
   },
   {
-    num: "04",
+    num: "06",
     title: "Promotional Campaigns",
+    scene: "campaigns",
     img: "assets/web/wheel-visitors.webp",
     lead: "We plan and run campaigns across digital and traditional channels. We track performance as campaigns run and make adjustments to reach the right people and make better use of your budget.",
     body: "We plan and run campaigns across digital and traditional channels. We track performance as campaigns run and make adjustments to reach the right people and make better use of your budget.",
@@ -2039,8 +2184,9 @@ const SERVICES_EN = [
     ]
   },
   {
-    num: "05",
+    num: "07",
     title: "Measurement & Analytics",
+    scene: "analytics",
     img: "assets/web/booth-wide.webp",
     lead: "We track and analyze digital performance, report on the metrics that matter, and recommend where to improve.",
     body: "We turn data into clear insights so you can see what’s working, measure the impact of your communications, and decide what to do next.",
@@ -2066,6 +2212,43 @@ const SERVICES_EN = [
       {
         title: "Campaign Performance Reporting",
         desc: "We measure results against your campaign goals and recommend adjustments to improve performance and make better use of your budget."
+      }
+    ]
+  },
+  {
+    num: "08",
+    title: "Creative Campaigns",
+    scene: "creative",
+    img: "assets/web/calendar.webp",
+    lead: "We build campaigns that start from a deep understanding of the brand and its audience and move through research, experimentation, and refinement until we reach an idea that captures attention and leaves a lasting impression.",
+    body: "We build campaigns that start from a deep understanding of the brand and its audience and move through research, experimentation, and refinement until we reach an idea that captures attention and leaves a lasting impression.",
+    items: [
+      "Campaign Planning",
+      "Campaign Concepts",
+      "Art Direction & Campaign Visual Identity",
+      "Campaign Production",
+      "Campaign Launch & Management"
+    ],
+    subServices: [
+      {
+        title: "Campaign Planning",
+        desc: "We analyse the brand, its audience, and its position in the market, and draw out the insights that set the campaign’s direction, goals, and key messages."
+      },
+      {
+        title: "Campaign Concepts",
+        desc: "We create the campaign’s creative concept and develop it through research, testing, and continuous refinement into an original idea that expresses the brand and reaches its audience."
+      },
+      {
+        title: "Art Direction & Campaign Visual Identity",
+        desc: "We design a complete visual language that gives the campaign a distinct personality and keeps it consistent across every platform and channel."
+      },
+      {
+        title: "Campaign Production",
+        desc: "We turn ideas and scripts into professional visual content, covering every visual output under full art direction."
+      },
+      {
+        title: "Campaign Launch & Management",
+        desc: "We plan the launch and roll-out across the right channels, track performance, and refine the campaign for the widest reach and impact."
       }
     ]
   }
@@ -2211,7 +2394,40 @@ const LABELS_AR = { calendar: "تقويم نواكب", company: "الشركة", 
 const SERVICES_AR = [
   {
     num: "01",
-    title: "إدارة منصات التواصل الرقمي",
+    title: "تأسيس وإدارة المراكز الإعلامية",
+    scene: "media",
+    img: "assets/web/booth-wide.webp",
+    lead: "نؤسس المراكز الإعلامية وندير عملها وفق منهجية متكاملة تجمع بين التنظيم والتخطيط والتشغيل، لبناء منظومة إعلامية فاعلة ومستدامة.",
+    body: "نؤسس المراكز الإعلامية وندير عملها وفق منهجية متكاملة تجمع بين التنظيم والتخطيط والتشغيل، لبناء منظومة إعلامية فاعلة ومستدامة.",
+    items: [
+      "تشغيل المراكز الإعلامية",
+      "الإستراتيجيات والخطط الإعلامية",
+      "تأسيس أنظمة الأرشفة",
+      "تدريب الفرق الإعلامية"
+    ],
+    subServices: [
+      {
+        title: "تشغيل المراكز الإعلامية",
+        desc: "نصمم الهيكل التنظيمي للمركز الإعلامي ونضع سياساته وإجراءاته، ثم نتولى تشغيله بالكامل أو نوفر فرقًا متخصصة تعمل امتدادًا لفريق الجهة، بما يضمن انطلاقة منظمة واستمرارية في الأداء."
+      },
+      {
+        title: "الإستراتيجيات والخطط الإعلامية",
+        desc: "نضع الإطار الإستراتيجي للعمل الإعلامي، بدءًا من تحديد الأهداف والرسائل، ووصولًا إلى بناء خطة سنوية متكاملة قابلة للتنفيذ والقياس."
+      },
+      {
+        title: "تأسيس أنظمة الأرشفة",
+        desc: "تنظيم الأرشيف الإعلامي وبنوك الصور والمواد، بما يسهّل الوصول إليها ويحفظ الذاكرة المؤسسية."
+      },
+      {
+        title: "تدريب الفرق الإعلامية",
+        desc: "برامج تدريبية تطبيقية ترفع كفاءة الفرق الإعلامية، وتواكب أدوات الإعلام الحديثة ومتطلباته."
+      }
+    ]
+  },
+  {
+    num: "02",
+    title: "إدارة الظهور الرقمي",
+    scene: "social",
     img: "assets/web/booth-screen.webp",
     lead: "ندير الظهور في المنصات الرقمية باستراتيجية واضحة ونشر مستمر وتفاعل فعّال مع جمهورك.",
     body: "ندير المنصات الرقمية عبر إستراتيجية متكاملة تجمع بين التخطيط، والتشغيل، والمتابعة، لتعزيز ظهور العلامة، وبناء تواصل فعّال مع جمهورها.",
@@ -2236,8 +2452,46 @@ const SERVICES_AR = [
     ]
   },
   {
-    num: "02",
-    title: "صناعة المحتوى الإبداعي",
+    num: "03",
+    title: "العلاقات العامة",
+    scene: "pr",
+    img: "assets/web/coverage-production.webp",
+    lead: "نبني علاقات مؤسسية متينة مع الإعلام والجمهور والشركاء، وندير سمعة الجهة عبر تواصل مدروس يجمع بين الإستراتيجية والتنفيذ، لتعزيز مكانتها وترسيخ الثقة بها.",
+    body: "نبني علاقات مؤسسية متينة مع الإعلام والجمهور والشركاء، وندير سمعة الجهة عبر تواصل مدروس يجمع بين الإستراتيجية والتنفيذ، لتعزيز مكانتها وترسيخ الثقة بها.",
+    items: [
+      "العلاقات الإعلامية وصنّاع الرأي",
+      "المؤتمرات والفعاليات",
+      "تأهيل المتحدثين الرسميين",
+      "إدارة الأزمات",
+      "الاتصال المؤسسي وعلاقات الشركاء"
+    ],
+    subServices: [
+      {
+        title: "العلاقات الإعلامية وصنّاع الرأي",
+        desc: "ندير العلاقة مع وسائل الإعلام والمؤثرين وصنّاع الرأي، ونجمع البيانات والأخبار الصحفية وننسّق المقابلات واللقاءات، بما يضمن وصول الرسائل إلى المنابر المناسبة في التوقيت المناسب."
+      },
+      {
+        title: "المؤتمرات والفعاليات",
+        desc: "ننظم المؤتمرات الصحفية والإيجازات الإعلامية والفعاليات وحفلات الإطلاق بجميع مراحلها، من التخطيط والدعوات إلى إدارة الحضور والتغطية، بما يحقق حضورًا لافتًا وتغطية فاعلة."
+      },
+      {
+        title: "تأهيل المتحدثين الرسميين",
+        desc: "برامج متخصصة لإعداد المتحدثين الرسميين، وتطوير مهارات الظهور الإعلامي وإيصال الرسائل والتعامل مع الأسئلة."
+      },
+      {
+        title: "إدارة الأزمات",
+        desc: "نضع خططًا للتواصل في الأزمات، ونرافق الجهة في جميع مراحلها، من الاستعداد المسبق إلى الاستجابة أثناء الأزمة والتعافي بعدها، بما يحمي صورتها ويحافظ على ثقة جمهورها."
+      },
+      {
+        title: "الاتصال المؤسسي وعلاقات الشركاء",
+        desc: "نوحّد الرسائل المؤسسية داخليًا وخارجيًا، وندير التواصل مع منسوبي الجهة وشركائها والجهات الحكومية، بما يرسّخ الانتماء ويعزز الثقة ويدعم فرص التعاون."
+      }
+    ]
+  },
+  {
+    num: "04",
+    title: "صناعة المحتوى الإبداعية",
+    scene: "content",
     img: "assets/web/calendar.webp",
     lead: "نبتكر محتوى يعكس الهوية والرسائل بشكل إبداعي يخدم أهداف التسويق والتواصل",
     body: "نطوّر محتوى يجمع بين الفكرة، والإستراتيجية، والتنفيذ، ليقدم رسائل مؤثرة وتجارب تواكب الأهداف الإبداعية.",
@@ -2267,8 +2521,9 @@ const SERVICES_AR = [
     ]
   },
   {
-    num: "03",
+    num: "05",
     title: "التغطيات والإنتاج الفني",
+    scene: "coverage",
     img: "assets/web/coverage-production.webp",
     lead: "نقدم حلول إنتاج متكاملة لتوثيق الحضور في الأحداث والفعاليات المحلية والإقليمية والدولية.",
     body: "ننتج مواد بصرية توثق اللحظة وتعزز أثرها، من الفكرة وحتى التنفيذ، بأعلى المعايير الإبداعية والتقنية.",
@@ -2298,8 +2553,9 @@ const SERVICES_AR = [
     ]
   },
   {
-    num: "04",
+    num: "06",
     title: "الحملات الترويجية",
+    scene: "campaigns",
     img: "assets/web/wheel-visitors.webp",
     lead: "نقوم بتخطيط وتنفيذ وشراء المساحات الإعلانية في مختلف القنوات ونعمل على التحسين والتطوير المستمر للحملات لضمان وصول اعلى للفئة المستهدفة مع المحافظة على تعزز كفاءة الإنفاق.",
     body: "نخطط وننفذ الحملات الترويجية عبر مختلف القنوات، مع متابعة الأداء وتحسينه باستمرار؛ لضمان الوصول الفعّال للفئة المستهدفة، وتعزيز كفاءة الإنفاق.",
@@ -2324,8 +2580,9 @@ const SERVICES_AR = [
     ]
   },
   {
-    num: "05",
+    num: "07",
     title: "القياس والتحليل",
+    scene: "analytics",
     img: "assets/web/booth-wide.webp",
     lead: "نرصد ونحلل النتائج، ونقدم المؤشرات لقياس الأداء الرقمي وتقديم التوصيات اللازمة بهدف التطوير",
     body: "نحوّل البيانات إلى مؤشرات تساعد على فهم الأداء، وقياس الأثر، واتخاذ قرارات أكثر دقة.",
@@ -2351,6 +2608,43 @@ const SERVICES_AR = [
       {
         title: "تقارير الحملات الترويجية",
         desc: "قياس أداء الحملات وتحليل نتائجها، مع مؤشرات واضحة وتوصيات تعزز كفاءة الإنفاق وتحقيق الأهداف."
+      }
+    ]
+  },
+  {
+    num: "08",
+    title: "صناعة الحملات الإبداعية",
+    scene: "creative",
+    img: "assets/web/calendar.webp",
+    lead: "نصنع حملات تبدأ من فهم عميق للعلامة وجمهورها، وتمر بالبحث والتجربة والتطوير، حتى نصل إلى فكرة تُلفت الانتباه ويبقى أثرها.",
+    body: "نصنع حملات تبدأ من فهم عميق للعلامة وجمهورها، وتمر بالبحث والتجربة والتطوير، حتى نصل إلى فكرة تُلفت الانتباه ويبقى أثرها.",
+    items: [
+      "تخطيط الحملات",
+      "مفاهيم الحملات",
+      "الإدارة الفنية والهوية البصرية للحملة",
+      "تنفيذ وتشغيل الحملات",
+      "إطلاق الحملة وإدارتها"
+    ],
+    subServices: [
+      {
+        title: "تخطيط الحملات",
+        desc: "نحلل العلامة وجمهورها وموقعها في السوق، ونستخلص الرؤى التي تحدد اتجاه الحملة وأهدافها ورسائلها الرئيسية."
+      },
+      {
+        title: "مفاهيم الحملات",
+        desc: "نبتكر المفهوم الإبداعي للحملة ونطوره عبر البحث والتجربة والتحسين المستمر، وصولًا إلى فكرة أصيلة تعبّر عن العلامة وتصل إلى جمهورها."
+      },
+      {
+        title: "الإدارة الفنية والهوية البصرية للحملة",
+        desc: "نصمم لغة بصرية متكاملة للحملة تمنحها شخصية مميزة، وتضمن اتساق ظهورها عبر جميع المنصات والقنوات."
+      },
+      {
+        title: "تنفيذ وتشغيل الحملات",
+        desc: "نحوّل الأفكار والسيناريوهات إلى محتوى مرئي احترافي، يشمل المخرجات البصرية بإشراف فني متكامل."
+      },
+      {
+        title: "إطلاق الحملة وإدارتها",
+        desc: "نخطط لإطلاق الحملة وتوزيعها عبر القنوات المناسبة، ونتابع أداءها ونطوّرها بما يحقق أعلى انتشار وأثر."
       }
     ]
   }
@@ -4443,7 +4737,7 @@ class Component extends DCLogic {
         return words.concat(words);
       })(),
       svcSubOpen: !!this.state.showSvcSub,
-      svcStack: SERVICES.map((s, i) => ({ i: String(i), title: s.title, lead: s.lead || s.body, items: (s.items || []).join("|") })),
+      svcStack: SERVICES.map((s, i) => ({ i: String(i), scene: s.scene, title: s.title, lead: s.lead || s.body, items: (s.items || []).join("|") })),
       serviceList: SERVICES.map((s, i) => {
         const on = i === (this.state.serviceIdx || 0);
         return {
@@ -4485,8 +4779,8 @@ class Component extends DCLogic {
           svMarqueeTokens: [].concat(...Array(3).fill(SERVICES.map((sv) => ({ t: sv.title })))),
           svDays: ar ? ["الأحد", "الاثنين", "الثلاثاء", "الاربعاء", "الخميس", "الجمعة", "السبت"] : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
           svCal: (() => { let sd = 7; const rn = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }; const ord = Array.from({ length: 35 }, (_, k) => k); for (let k = 34; k > 0; k--) { const j = Math.floor(rn() * (k + 1)); [ord[k], ord[j]] = [ord[j], ord[k]]; } return Array.from({ length: 35 }, (_, k) => { const x = rn(), t = x < .36 ? "p" : x < .6 ? "s" : ""; return { t, o: String(ord[k]), label: t === "p" ? (ar ? "منشور" : "Post") : t === "s" ? (ar ? "قصة" : "Story") : "" }; }); })(),
-          svVfLabel: SERVICES[2].items[1], svOpt: ar ? ["الجماهير", "المحتوى الإبداعي", "توزيع الميزانية"] : ["Audiences", "Creative", "Budget allocation"],
-          svBars: SERVICES[4].items.map((t, j) => ({ t, w: [84, 66, 92, 74][j] }))
+          svVfLabel: (SERVICES.find((x) => x.scene === "coverage") || SERVICES[0]).items[1], svOpt: ar ? ["الجماهير", "المحتوى الإبداعي", "توزيع الميزانية"] : ["Audiences", "Creative", "Budget allocation"],
+          svBars: (SERVICES.find((x) => x.scene === "analytics") || SERVICES[0]).items.map((t, j) => ({ t, w: [84, 66, 92, 74][j] }))
         };
       })(),
       serviceDetail: SERVICES.map((s, i) => ({
@@ -4506,7 +4800,7 @@ class Component extends DCLogic {
       })),
       ...(() => {
         const mob = (this.state.w || window.innerWidth) < 900, act = this.state.svcActive || 0;
-        const CH = ["Platforms", "Content", "Production", "Campaigns", "Analytics"];
+        const CH = ["Media centres", "Presence", "PR", "Content", "Production", "Promotion", "Analytics", "Creative"];
         return {
           svcCols: mob ? "minmax(0, 1fr)" : "minmax(0, 1fr) minmax(0, 1.25fr)",
           svcStageH: mob ? "46vh" : "calc(100vh - 62px)", svcStageOrder: mob ? "0" : "2", svcFramePE: mob ? "none" : "auto",

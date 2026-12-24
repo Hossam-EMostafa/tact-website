@@ -344,29 +344,226 @@
   }
 
 
-  const SCENES = [
-    { draw: social, defs: socialDefs, loop: 12, still: 11, steps: [[0, 3.6, 0], [3.6, 7.4, 1], [7.4, 12, 2]] },
-    { draw: content, loop: 13, still: 11.9, steps: [[0, 3.2, 2], [3.2, 6.2, 1], [6.2, 9.2, 0], [9.2, 13, 3]] },
-    { draw: coverage, loop: 13, still: 11.9, steps: [[0, 3.4, 1], [3.4, 6.4, 0], [6.4, 9.4, 2], [9.4, 13, 3]] },
-    { draw: campaigns, loop: 12, still: 11, steps: [[0, 4, 0], [4, 8, 1], [8, 12, 2]] },
-    { draw: analytics, loop: 13, still: 11.9, steps: [[0, 3.2, 1], [3.2, 6.4, 2], [6.4, 9.6, 0], [9.6, 13, 3]] },
+  /* ------------------------------------------------------------------ *
+   * تأسيس وإدارة المراكز الإعلامية: the annual media plan is set, the   *
+   * centre's structure starts running, the archive is filed, and the   *
+   * team is trained.                                                   *
+   * ------------------------------------------------------------------ */
+  const M_ROWS = [[150, 0], [96, 1], [124, 0], [70, 1], [110, 0]];
+  const M_OB = [690, 770, 850];
+  function media(t) {
+    let s = "";
+    /* strategy & plans: a target, then the year's work laid out on the plan */
+    s += `<rect x="990" y="95" width="200" height="280" rx="14"${W}${D(inOut(prog(t, 0.1, 0.8)))}/>`;
+    [34, 22, 10].forEach((r, k) => { s += `<circle cx="1090" cy="160" r="${r}"${k === 2 ? L(2.5, 1, AC) : L(2, 0.4)}${D(prog(t, 0.6 + k * 0.15, 1.1 + k * 0.15))}/>`; });
+    s += `<line x1="1172" y1="98" x2="1098" y2="154"${L(3, 1, AC)}${D(out(prog(t, 1.2, 1.5)))}/>`;
+    const hit = prog(t, 1.5, 2.1);
+    if (hit > 0 && hit < 1) s += ring(1090, 160, 10 + 40 * out(hit), 0.7 * (1 - hit));
+    s += `<line x1="1170" y1="222" x2="1010" y2="222"${HAIR}${D(prog(t, 1.4, 1.8))}/>`;
+    M_ROWS.forEach(([w, a], k) => {
+      const y = 246 + k * 24, x0 = 1170 - k * 12, p = out(prog(t, 1.7 + k * 0.2, 2.2 + k * 0.2));
+      if (p > 0) s += `<rect x="${f(x0 - w * p)}" y="${y - 7}" width="${f(w * p)}" height="14" rx="7" fill="${a ? AC : INK}" fill-opacity="${a ? 1 : 0.7}"/>`;
+    });
+    /* operations: the centre's structure is set up and starts running */
+    s += `<rect x="725" y="96" width="90" height="44" rx="10"${W}${D(inOut(prog(t, 3.3, 3.8)))}/>`;
+    s += pop(770, 118, back(prog(t, 3.7, 4)), `<circle r="8" fill="${AC}"/>`);
+    M_OB.forEach((x, k) => {
+      const a = 3.8 + k * 0.15;
+      s += `<path d="M770 140V180H${x}V210"${HAIR}${D(prog(t, a, a + 0.5))}/>`;
+      s += `<rect x="${x - 34}" y="210" width="68" height="44" rx="10"${W}${D(inOut(prog(t, a + 0.3, a + 0.8)))}/>`;
+      s += `<path d="M${x + 20} 227H${x - 20}M${x + 20} 239H${x - 6}"${L(2, 0.35)}${D(prog(t, a + 0.7, a + 1))}/>`;
+      s += `<line x1="${x}" y1="254" x2="${x}" y2="300"${HAIR}${D(prog(t, a + 0.9, a + 1.2))}/>`;
+      s += person(x, 326, 0.9 * back(prog(t, a + 1, a + 1.3)));
+    });
+    if (t > 5.3) M_OB.forEach((x, k) => {
+      const u = ((t - 5.3) * 0.55 + k / 3) % 1;
+      const pt = u < 0.4 ? mix([770, 140], [770, 180], u / 0.4) : u < 0.7 ? mix([770, 180], [x, 180], (u - 0.4) / 0.3) : mix([x, 180], [x, 210], (u - 0.7) / 0.3);
+      s += dot(pt, 5, AC, prog(t, 5.3, 5.6) * Math.sin(Math.PI * u));
+    });
+    if (t > 5.6) s += dot([830, 104], 5, AC, prog(t, 5.6, 5.9) * (Math.floor(t * 2) % 2 ? 1 : 0.25));
+    /* archiving: photos and files are filed into the archive, then found again */
+    s += `<rect x="410" y="180" width="150" height="200" rx="10"${W}${D(inOut(prog(t, 6.4, 7)))}/>`;
+    [246, 312].forEach((y, k) => { s += `<line x1="560" y1="${y}" x2="410" y2="${y}"${L(2, 0.5)}${D(prog(t, 6.8 + k * 0.1, 7.1 + k * 0.1))}/>`; });
+    [213, 279, 345].forEach((y, k) => { s += `<line x1="500" y1="${y}" x2="470" y2="${y}"${L(4, 0.6)}${D(prog(t, 7 + k * 0.1, 7.2 + k * 0.1))}/>`; });
+    for (let k = 0; k < 6; k++) {
+      const t0 = 7.2 + k * 0.28, p = prog(t, t0, t0 + 0.7);
+      if (p <= 0 || p >= 1) continue;
+      const end = [485, 213 + (k % 3) * 66], start = [440 + (k % 2) * 90, 70];
+      const pt = quad(start, [start[0], end[1] - 60], end, inOut(p));
+      s += `<g transform="translate(${f(pt[0])} ${f(pt[1])}) scale(${(1 - 0.5 * p).toFixed(3)})" opacity="${(1 - prog(p, 0.75, 1)).toFixed(3)}"><rect x="-22" y="-16" width="44" height="32" rx="4" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M-16 10l9 -10l7 7l5 -4l11 7"${L(2, 0.5)}/><circle cx="11" cy="-7" r="3.5" fill="${AC}"/></g>`;
+    }
+    s += `<rect x="410" y="122" width="150" height="34" rx="17"${W}${D(inOut(prog(t, 8.9, 9.3)))}/>`;
+    s += pop(540, 139, back(prog(t, 9.1, 9.35)), `<circle r="7"${L(2.5)}/><line x1="-5" y1="5" x2="-10" y2="10"${L(2.5)}/>`);
+    s += `<line x1="520" y1="139" x2="${f(lerp(520, 440, prog(t, 9.2, 9.5)))}" y2="139"${L(2, 0.35)} opacity="${prog(t, 9.2, 9.25).toFixed(3)}"/>`;
+    s += `<rect x="414" y="250" width="142" height="58" rx="6"${L(2.5, 1, AC)}${D(prog(t, 9.3, 9.7))}/>`;
+    /* training: a session at the board, and each member's skills grow */
+    s += `<rect x="150" y="100" width="170" height="130" rx="10"${W}${D(inOut(prog(t, 9.7, 10.2)))}/>`;
+    s += `<path d="M190 230L178 272M280 230L292 272"${L(2.5)}${D(prog(t, 10, 10.3))}/>`;
+    s += `<path d="M166 208L200 188L234 196L268 160L304 130"${L(3, 1, AC)}${D(prog(t, 10.3, 11))}/>`;
+    s += person(112, 214, 1.1 * back(prog(t, 10.1, 10.4)));
+    s += `<line x1="126" y1="200" x2="152" y2="178"${L(2.5)}${D(prog(t, 10.4, 10.6))}/>`;
+    [175, 235, 295].forEach((x, k) => {
+      s += person(x, 344, 0.85 * back(prog(t, 10.6 + k * 0.12, 10.9 + k * 0.12)));
+      const a = 11.2 + k * 0.25;
+      s += `<line x1="${x + 20}" y1="384" x2="${x - 20}" y2="384"${L(4, 0.15)}${D(prog(t, a - 0.3, a))}/>`;
+      const g = out(prog(t, a, a + 0.8));
+      if (g > 0) s += `<line x1="${x + 20}" y1="384" x2="${f(x + 20 - 40 * g * [0.9, 0.7, 1][k])}" y2="384"${L(4, 1, AC)}/>`;
+    });
+    return `<g opacity="${fade(t, 13).toFixed(3)}">${s}</g>`;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * العلاقات العامة: the release reaches the outlets, the conference    *
+   * fills, the spokesperson is coached, a crisis is contained, and the *
+   * organisation stays linked to its partners.                         *
+   * ------------------------------------------------------------------ */
+  const P_OUT = [[1080, 370], [1130, 370], [1180, 370]];
+  const P_ICON = [
+    `<rect x="-5" y="-12" width="10" height="16" rx="5" fill="${INK}"/><path d="M-9 0A9 9 0 0 0 9 0M0 9V13"${L(2)}/>`,
+    `<path d="M-9 -9H9V9H-9ZM-5 -4H5M-5 1H5M-5 5H2"${L(2)}/>`,
+    `<path d="M-11 -8H11V8H-11Z"${L(2)}/><circle r="4" fill="${AC}"/>`,
   ];
+  const P_NODE = [[100, 120], [256, 120], [100, 370], [256, 370]];
+  function pr(t) {
+    let s = "";
+    /* media relations: a press release goes out to the outlets */
+    s += `<rect x="1070" y="96" width="120" height="160" rx="10"${W}${D(inOut(prog(t, 0.1, 0.7)))}/>`;
+    s += `<line x1="1172" y1="124" x2="1110" y2="124"${L(5)}${D(prog(t, 0.6, 0.9))}/>`;
+    [148, 166, 184, 202, 220].forEach((y, k) => { s += `<line x1="1172" y1="${y}" x2="${[1088, 1100, 1092, 1120, 1104][k]}" y2="${y}"${L(2, 0.35)}${D(prog(t, 0.8 + k * 0.08, 1.1 + k * 0.08))}/>`; });
+    P_OUT.forEach(([x, y], k) => {
+      s += `<path d="M1130 256Q1130 300 ${x} ${y - 24}"${HAIR}${D(prog(t, 1.2 + k * 0.1, 1.6 + k * 0.1))}/>`;
+      s += `<circle cx="${x}" cy="${y}" r="24"${W}${D(inOut(prog(t, 1.4 + k * 0.15, 1.8 + k * 0.15)))}/>`;
+      s += pop(x, y, back(prog(t, 1.8 + k * 0.15, 2.1 + k * 0.15)), P_ICON[k]);
+    });
+    if (t > 2.1) P_OUT.forEach(([x, y], k) => { const u = ((t - 2.1) * 0.6 + k / 3) % 1; s += dot(quad([1130, 256], [1130, 300], [x, y - 24], u), 5, AC, prog(t, 2.1, 2.4) * Math.sin(Math.PI * u)); });
+    /* conferences & events: the stage is set and the seats fill */
+    s += `<rect x="800" y="92" width="180" height="100" rx="10"${W}${D(inOut(prog(t, 3.1, 3.7)))}/>`;
+    s += `<line x1="960" y1="118" x2="880" y2="118"${L(5, 1, AC)}${D(prog(t, 3.6, 3.9))}/>`;
+    s += `<path d="M960 142H850M960 160H880"${L(2, 0.35)}${D(prog(t, 3.8, 4.1))}/>`;
+    s += person(890, 226, 0.95 * back(prog(t, 4.4, 4.7)));
+    s += `<path d="M860 300L868 240H912L920 300Z"${W}${D(inOut(prog(t, 3.9, 4.4)))}/>`;
+    s += `<path d="M900 240V224l12 -8"${L(2.5)}${D(prog(t, 4.3, 4.6))}/>`;
+    [820, 855, 890, 925, 960].forEach((x, k) => { s += person(x, 372, 0.7 * back(prog(t, 4.7 + k * 0.1, 5 + k * 0.1))); });
+    [0, 1].forEach((j) => { const p = ((t - 5.3 - j * 0.6) % 1.4) / 1.4; if (t > 5.3 + j * 0.6 && p < 0.5) s += ring(840 + j * 100, 330, 6 + 22 * out(p * 2), 0.7 * (1 - p * 2)); });
+    /* spokesperson training: on camera, each message lands */
+    s += person(662, 304, 1.5 * back(prog(t, 6.1, 6.5)));
+    s += `<path d="M600 100H730Q742 100 742 112V160Q742 172 730 172H684L668 190V172H600Q588 172 588 160V112Q588 100 600 100Z"${W}${D(inOut(prog(t, 6.4, 7)))}/>`;
+    [124, 140, 156].forEach((y, k) => {
+      s += `<line x1="722" y1="${y}" x2="${[650, 664, 656][k]}" y2="${y}"${L(2, 0.35)}${D(prog(t, 6.9 + k * 0.1, 7.2 + k * 0.1))}/>`;
+      s += pop(622, y, back(prog(t, 7.4 + k * 0.45, 7.7 + k * 0.45)), `<path d="M-6 0l4 5l8 -9"${L(2.5, 1, AC)}/>`);
+    });
+    s += `<rect x="560" y="312" width="52" height="36" rx="6"${W}${D(inOut(prog(t, 6.5, 6.9)))}/>`;
+    s += `<path d="M612 322L628 314V346L612 338"${L(2.5)}${D(prog(t, 6.8, 7.1))}/>`;
+    s += pop(586, 330, back(prog(t, 6.9, 7.2)), `<circle r="9"${L(2.5)}/>`);
+    if (t > 7.2) s += dot([570, 302], 4, AC, prog(t, 7.2, 7.4) * (Math.floor(t * 2) % 2 ? 1 : 0.25));
+    /* crisis management: the warning is turned into a shield, the curve recovers */
+    const sh = prog(t, 10.2, 10.8);
+    s += `<path d="M415 92L462 172H368Z"${L(3, 1, AC)}${D(inOut(prog(t, 9.1, 9.6)))} opacity="${(1 - sh).toFixed(3)}"/>`;
+    s += `<path d="M415 118V142M415 156V157"${L(3.5, 1, AC)} opacity="${((1 - sh) * prog(t, 9.5, 9.7)).toFixed(3)}"/>`;
+    s += `<path d="M415 88L458 104V138Q458 170 415 186Q372 170 372 138V104Z"${W}${D(inOut(sh))}/>`;
+    s += pop(415, 136, back(prog(t, 10.8, 11.1)), `<path d="M-12 0l8 9l16 -18"${L(3.5, 1, AC)}/>`);
+    s += `<line x1="500" y1="384" x2="330" y2="384"${HAIR}${D(prog(t, 9.2, 9.5))}/>`;
+    s += `<path d="M330 300L370 296L400 352L430 342"${L(2.5)}${D(prog(t, 9.4, 10.2))}/>`;
+    s += `<path d="M430 342L460 300L500 266"${L(3, 1, AC)}${D(prog(t, 10.4, 11.2))}/>`;
+    /* corporate communications & partners: one message, kept flowing between the organisation and its partners */
+    P_NODE.forEach(([x, y], k) => { const e = mix([178, 236], [x, y], 0.8); s += `<line x1="178" y1="236" x2="${f(e[0])}" y2="${f(e[1])}"${HAIR}${D(prog(t, 12.4 + k * 0.1, 12.8 + k * 0.1))}/>`; });
+    if (t > 13) P_NODE.forEach(([x, y], k) => { const u = ((t - 13) * 0.55 + k * 0.27) % 1; s += dot(mix([178, 236], mix([178, 236], [x, y], 0.8), k % 2 ? u : 1 - u), 5, AC, prog(t, 13, 13.3) * Math.sin(Math.PI * u)); });
+    s += `<path d="M136 284V214L178 188L220 214V284Z"${W}${D(inOut(prog(t, 12.1, 12.6)))}/>`;
+    s += `<path d="M152 222V276M166 222V276M190 222V276M204 222V276"${L(2, 0.4)}${D(prog(t, 12.5, 12.8))}/>`;
+    s += pop(178, 206, back(prog(t, 12.6, 12.9)), `<circle r="6" fill="${AC}"/>`);
+    P_NODE.forEach(([x, y], k) => { s += person(x, y + 6, 1.05 * back(prog(t, 12.6 + k * 0.12, 12.9 + k * 0.12))); });
+    const pu = prog(t, 13.4, 14.4);
+    if (pu > 0 && pu < 1) s += ring(178, 236, 30 + 70 * out(pu), 0.6 * (1 - pu));
+    return `<g opacity="${fade(t, 15).toFixed(3)}">${s}</g>`;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * صناعة الحملات الإبداعية: insight, idea, look, production, launch.   *
+   * ------------------------------------------------------------------ */
+  const C_RAYS = [-150, -115, -65, -30, 15, 165].map((a) => (a * Math.PI) / 180);
+  const C_SW = [AC, INK, "#4cc0af", "#fff"];
+  function creative(t) {
+    let s = "";
+    /* planning: the audience is studied and the insights are drawn out */
+    s += `<rect x="1070" y="92" width="120" height="140" rx="12"${W}${D(inOut(prog(t, 0.1, 0.7)))}/>`;
+    s += person(1130, 150, 1.3 * back(prog(t, 0.5, 0.8)));
+    s += `<path d="M1166 196H1094M1166 212H1110"${L(2, 0.35)}${D(prog(t, 0.7, 1))}/>`;
+    const mg = inOut(prog(t, 1, 2.2)), mx = lerp(1096, 1164, mg), my = lerp(128, 186, mg) - 24 * Math.sin(Math.PI * mg);
+    s += pop(mx, my, back(prog(t, 0.9, 1.2)), `<circle r="24" fill="#fff" fill-opacity=".35"${L(2.5)}/><line x1="17" y1="17" x2="32" y2="32"${L(4)}/>`);
+    [282, 316, 350].forEach((y, k) => {
+      s += pop(1182, y, back(prog(t, 1.9 + k * 0.25, 2.2 + k * 0.25)), `<circle r="7" fill="${AC}"/>`);
+      s += `<line x1="1164" y1="${y}" x2="${[1080, 1104, 1092][k]}" y2="${y}"${L(2.5, 0.45)}${D(prog(t, 2 + k * 0.25, 2.4 + k * 0.25))}/>`;
+    });
+    /* concepts: a rough scribble becomes a clear idea */
+    const bulb = prog(t, 3.9, 4.6);
+    s += `<path d="M850 210c20 -44 76 -44 84 -4s-62 52 -72 12s52 -64 74 -32s-30 62 -62 44"${L(2.5, 0.6)}${D(inOut(prog(t, 3.1, 3.9)))} opacity="${(1 - bulb).toFixed(3)}"/>`;
+    s += `<circle cx="895" cy="178" r="44" fill="${AC}" fill-opacity="${(t > 5 ? 0.1 + 0.08 * Math.sin((t - 5) * 3) : 0).toFixed(3)}"${L(2.5)}${D(inOut(bulb))}/>`;
+    s += `<path d="M877 220V246H913V220M882 260H908"${L(2.5)}${D(prog(t, 4.4, 4.8))}/>`;
+    C_RAYS.forEach((a, k) => { const p = out(prog(t, 4.7 + k * 0.06, 5 + k * 0.06)); if (p > 0) s += `<line x1="${f(895 + 56 * Math.cos(a))}" y1="${f(178 + 56 * Math.sin(a))}" x2="${f(895 + (56 + 18 * p) * Math.cos(a))}" y2="${f(178 + (56 + 18 * p) * Math.sin(a))}"${L(3, 1, AC)}/>`; });
+    /* art direction & visual identity: layout, type and colours */
+    s += `<rect x="580" y="92" width="160" height="210" rx="10"${W}${D(inOut(prog(t, 6.1, 6.7)))}/>`;
+    s += `<rect x="596" y="108" width="128" height="80" rx="6"${L(2, 0.4)}${D(prog(t, 6.5, 6.9))}/>`;
+    s += `<path d="M602 182l30 -32l22 20l16 -12l48 24"${L(2, 0.5)}${D(prog(t, 6.8, 7.2))}/>`;
+    s += pop(704, 128, back(prog(t, 7, 7.3)), `<circle r="7" fill="${AC}"/>`);
+    if (t > 7.2) s += T(660, 250, 40, AR ? "أب" : "Aa", 0.85 * prog(t, 7.2, 7.5), 'font-weight="600"');
+    s += `<path d="M724 276H596"${L(2, 0.35)}${D(prog(t, 7.4, 7.7))}/>`;
+    C_SW.forEach((c, k) => { s += pop(720 - k * 40, 350, back(prog(t, 7.7 + k * 0.15, 8 + k * 0.15)), `<circle r="14" fill="${c}" stroke="${INK}" stroke-width="${c === "#fff" ? 2 : 0}"/>`); });
+    /* production: the take is clapped and the frames roll */
+    const clap = t < 9.7 ? -24 : t < 9.85 ? lerp(-24, 0, (t - 9.7) / 0.15) : 0;
+    s += `<rect x="350" y="200" width="130" height="90" rx="6"${W}${D(inOut(prog(t, 9.1, 9.5)))}/>`;
+    s += `<path d="M366 226H464M366 246H440"${L(2, 0.35)}${D(prog(t, 9.4, 9.7))}/>`;
+    if (t > 9.3) s += `<g transform="rotate(${f(clap)} 350 200)" opacity="${prog(t, 9.3, 9.45).toFixed(3)}"><rect x="350" y="180" width="130" height="20" rx="4" fill="#fff" stroke="${INK}" stroke-width="2.5"/><path d="M372 180l-12 20M402 180l-12 20M432 180l-12 20M462 180l-12 20"${L(2.5)}/></g>`;
+    const hitc = prog(t, 9.85, 10.4);
+    if (hitc > 0 && hitc < 1) s += ring(350, 200, 8 + 30 * out(hitc), 0.7 * (1 - hitc));
+    s += `<rect x="330" y="330" width="170" height="50" rx="6"${L(2.5)}${D(prog(t, 10, 10.4))}/>`;
+    if (t > 10.4) for (let k = 0; k < 5; k++) {
+      const x = 500 - (((t - 10.4) * 38 + k * 44) % 220);
+      const o = prog(t, 10.4, 10.7) * Math.min(1, (x - 330) / 14, (500 - x) / 14);
+      if (o > 0) s += `<rect x="${f(x - 30)}" y="340" width="30" height="30" rx="3" fill="${k % 2 ? AC : INK}" fill-opacity="${(k % 2 ? 0.9 : 0.6) * o}"/>`;
+    }
+    /* launch & management: out across the channels, reach climbs */
+    s += `<line x1="280" y1="384" x2="90" y2="384"${HAIR}${D(prog(t, 12.1, 12.4))}/>`;
+    [[110, 50], [150, 80], [190, 116], [230, 158]].forEach(([x, h], k) => {
+      const p = out(prog(t, 12.3 + k * 0.2, 12.9 + k * 0.2));
+      if (p > 0) s += `<rect x="${x - 12}" y="${f(384 - h * p)}" width="24" height="${f(h * p)}" rx="4" fill="${k === 3 ? AC : INK}" fill-opacity="${k === 3 ? 1 : 0.7}"/>`;
+    });
+    s += `<path d="M100 320L150 284L190 250L262 180"${L(3, 1, AC)}${D(prog(t, 13, 13.6))}/>`;
+    s += pop(262, 180, back(prog(t, 13.5, 13.8)), `<path d="M-14 -2L0 -14L2 4"${L(3, 1, AC)}/>`);
+    if (t > 13.2) s += T(160, 150, 22, `${n0(lerp(0, 2400000, inOut(prog(t, 13.2, 13.9))))} ${AR ? "وصول" : "reach"}`, 0.6 * prog(t, 13.2, 13.5));
+    return `<g opacity="${fade(t, 15).toFixed(3)}">${s}</g>`;
+  }
+
+  /* keyed by the scene name each service carries (SERVICES_*.scene), so reordering services keeps their drawings */
+  const SCENES = {
+    media: { draw: media, loop: 13, still: 11.9, steps: [[0, 3.2, 1], [3.2, 6.4, 0], [6.4, 9.6, 2], [9.6, 13, 3]] },
+    social: { draw: social, defs: socialDefs, loop: 12, still: 11, steps: [[0, 3.6, 0], [3.6, 7.4, 1], [7.4, 12, 2]] },
+    pr: { draw: pr, loop: 15, still: 14, steps: [[0, 3, 0], [3, 6, 1], [6, 9, 2], [9, 12, 3], [12, 15, 4]] },
+    content: { draw: content, loop: 13, still: 11.9, steps: [[0, 3.2, 2], [3.2, 6.2, 1], [6.2, 9.2, 0], [9.2, 13, 3]] },
+    coverage: { draw: coverage, loop: 13, still: 11.9, steps: [[0, 3.4, 1], [3.4, 6.4, 0], [6.4, 9.4, 2], [9.4, 13, 3]] },
+    campaigns: { draw: campaigns, loop: 12, still: 11, steps: [[0, 4, 0], [4, 8, 1], [8, 12, 2]] },
+    analytics: { draw: analytics, loop: 13, still: 11.9, steps: [[0, 3.2, 1], [3.2, 6.4, 2], [6.4, 9.6, 0], [9.6, 13, 3]] },
+    creative: { draw: creative, loop: 15, still: 14, steps: [[0, 3, 0], [3, 6, 1], [6, 9, 2], [9, 12, 3], [12, 15, 4]] },
+  };
   const RM = matchMedia("(prefers-reduced-motion: reduce)");
   const SVGNS = "http://www.w3.org/2000/svg";
 
   /* ------------------------- drawings (anywhere on the page) ------------------------- */
   let cards = [], raf = 0, last = 0, uid = 0;
   const io = new IntersectionObserver((es) => es.forEach((e) => { const c = cards.find((k) => k.svg === e.target); if (c) c.on = e.isIntersecting; }), { rootMargin: "60px" });
+  /* older pages (motion-lab.html) still number the scenes in the original five-service order */
+  const LEGACY = ["social", "content", "coverage", "campaigns", "analytics"];
   const sceneOf = (art) => {
     const n = art.getAttribute("data-ss-scene");
-    if (n !== null && n !== "") return +n;
+    if (n && SCENES[n]) return n;
+    if (n && /^\d+$/.test(n)) return LEGACY[+n];
+    if (n) return "";
     const root = art.closest("[data-ss-root]");
-    return root ? Array.from(root.querySelectorAll("[data-ss-art]")).indexOf(art) : -1;
+    return root ? LEGACY[Array.from(root.querySelectorAll("[data-ss-art]")).indexOf(art)] || "" : "";
   };
   function syncArts() {
     cards = cards.filter((c) => (c.svg.isConnected && c.art.contains(c.svg)) || (io.unobserve(c.svg), false));
     document.querySelectorAll("[data-ss-art]").forEach((art) => {
-      const k = sceneOf(art), sc = SCENES[k];
+      const sc = SCENES[sceneOf(art)];
       if (!sc) return;
       let svg = art.querySelector(":scope > svg");
       if (!svg) {
