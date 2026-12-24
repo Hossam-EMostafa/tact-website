@@ -7,6 +7,9 @@
    Texts (titles, briefs, sub-service names) come from the page template in both languages; this file only
    builds the drawings and the motion. Prototype: services-stack-lab.html. */
 (() => {
+  /* the site runtime can evaluate script tags twice; a second copy would draw every card again */
+  if (window.__ssLoaded) return;
+  window.__ssLoaded = true;
   let AR = true;
   const INK = "#282829", AC = "#f15d2a", TAU = Math.PI * 2;
   const FONT = "Readex Pro, system-ui, sans-serif";
@@ -400,10 +403,13 @@
       if (cap) { cap.classList.add("swap"); setTimeout(() => { cap.textContent = c.name; cap.classList.remove("swap"); }, 160); }
     } else if (cap && name !== c.name) { c.name = name; cap.textContent = name; }
   }
+  /* ~30fps is plenty for line drawings; a card hidden under the next stacked panel is not drawn at all */
+  const hidden = (c) => { const h = c.hold === undefined ? (c.hold = c.art.closest(".ss-hold")) : c.hold; return !!h && parseFloat(h.style.opacity || "1") < 0.04; };
   function tick(now) {
+    if (last && now - last < 31) { raf = requestAnimationFrame(tick); return; }
     const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
     last = now;
-    cards.forEach((c) => { if (!c.on || RM.matches || !c.svg.isConnected) return; c.t = (c.t + dt) % c.sc.loop; render(c); });
+    cards.forEach((c) => { if (!c.on || RM.matches || !c.svg.isConnected || hidden(c)) return; c.t = (c.t + dt) % c.sc.loop; render(c); });
     raf = cards.length ? requestAnimationFrame(tick) : 0;
     if (!raf) last = 0;
   }
@@ -415,10 +421,12 @@
     root._ss = true;
     let active = -1, ups = 0, dead = false;
     const panels = () => Array.from(root.querySelectorAll("[data-panel]"));
-    /* a panel taller than the screen sticks by its bottom edge; the card under the incoming one shrinks and fades */
+    /* a panel sticks centred on the screen (by its bottom edge when taller than the screen), so the next card
+       already peeks in from below and each step takes about one card of scrolling, not a full screen;
+       the card under the incoming one shrinks and fades */
     function fit() {
       const vh = innerHeight;
-      panels().forEach((p) => { p.style.top = Math.min(0, vh - p.offsetHeight) + "px"; });
+      panels().forEach((p) => { const d = vh - p.offsetHeight; p.style.top = Math.round(d < 0 ? d : Math.min(d, d / 2 + 28)) + "px"; });
     }
     function setActive(i) {
       root.querySelectorAll(".ss-titles > span").forEach((s, j) => s.classList.toggle("on", j === i));
@@ -435,7 +443,8 @@
         if (panel.getBoundingClientRect().top <= vh * 0.5) idx = i;
         const next = ps[i + 1], hold = panel.querySelector(".ss-hold");
         if (!hold) return;
-        const covered = next ? clamp(1 - next.getBoundingClientRect().top / vh) : 0;
+        const top = parseFloat(panel.style.top) || 0;
+        const covered = next ? clamp(1 - (next.getBoundingClientRect().top - top) / panel.offsetHeight) : 0;
         hold.style.opacity = String(Math.max(0, 1 - covered * 1.4));
         hold.style.transform = RM.matches ? "" : `scale(${(1 - covered * 0.06).toFixed(4)}) translateY(${(-covered * 40).toFixed(1)}px)`;
       });
