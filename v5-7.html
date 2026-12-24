@@ -289,14 +289,18 @@
   .ct3 { background: var(--paper,#ffffff); }
   .ct3-in { max-width: 1320px; margin: 0 auto; padding: clamp(130px, 15vw, 170px) 28px clamp(80px, 9vw, 120px); }
   .ct3-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px 40px; flex-wrap: wrap; margin-bottom: 48px; }
-  .ct3-soc { display: flex; flex-direction: column; gap: 14px; align-items: flex-end; }
+  .ct3-soc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 14px; row-gap: 12px; margin-top: 26px; }
+  .ct3-soc > * { grid-column: 4; }
   .ct3-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  .ct3-card { font-family: inherit; text-align: start; border: 1px solid rgba(var(--ink-rgb,40,40,41),.16); background: var(--paper,#ffffff); color: var(--ink,#282829); border-radius: 14px; padding: 24px 22px; cursor: pointer; display: flex; flex-direction: column; gap: 22px; transition: border-color .25s, background .25s, color .25s, transform .4s cubic-bezier(.23,1,.32,1); }
-  .ct3-card:hover { border-color: var(--ink,#282829); transform: translateY(-3px); }
+  .ct3-card { position: relative; isolation: isolate; overflow: hidden; font-family: inherit; text-align: start; border: 1px solid rgba(var(--ink-rgb,40,40,41),.16); background: var(--paper,#ffffff); color: var(--ink,#282829); border-radius: 14px; padding: 18px 20px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; transition: border-color .35s, color .35s, transform .4s cubic-bezier(.23,1,.32,1); }
+  /* orange fill sweeps in from the reading start on hover / when the department is picked */
+  .ct3-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #f15d2a; transform: scaleX(0); transform-origin: left center; transition: transform .55s cubic-bezier(.23,1,.32,1); }
+  [dir="rtl"] .ct3-card::before { transform-origin: right center; }
+  .ct3-card:hover, .ct3-card[aria-pressed="true"] { border-color: #f15d2a; color: #ffffff; }
+  .ct3-card:hover { transform: translateY(-3px); }
+  .ct3-card:hover::before, .ct3-card[aria-pressed="true"]::before { transform: scaleX(1); }
+  .ct3-card:hover .ct3-m, .ct3-card[aria-pressed="true"] .ct3-m { opacity: .9; }
   .ct3-card:focus-visible { outline: 3px solid rgba(76,192,175,.6); outline-offset: 2px; }
-  .ct3-card[aria-pressed="true"] { background: #282829; color: #ffffff; border-color: var(--ink,#282829); }
-  .ct3-n { font-size: 12px; color: rgba(var(--ink-rgb,40,40,41),.45); font-variant-numeric: tabular-nums; }
-  .ct3-card[aria-pressed="true"] .ct3-n { color: #f15d2a; }
   .ct3-t { font-size: clamp(19px, 1.7vw, 23px); font-weight: 700; letter-spacing: -.02em; }
   .ct3-m { font-size: 15px; opacity: .75; direction: ltr; unicode-bidi: isolate; color: inherit; }
   [dir="rtl"] .ct3-card .ct3-m { align-self: flex-start; }
@@ -313,9 +317,9 @@
   .ct3-input { width: 100%; font-family: inherit; font-size: 16px; padding: 14px 16px; border: 1px solid rgba(var(--ink-rgb,40,40,41),.18); border-radius: 10px; background: var(--paper,#fff); color: var(--ink,#282829); transition: border-color .2s, box-shadow .2s; }
   .ct3-input:focus { outline: none; border-color: #4cc0af; box-shadow: 0 0 0 3px rgba(76,192,175,.3); }
   [dir="rtl"] .ct3-input[dir="ltr"] { text-align: right; }
-  @media (max-width: 900px) { .ct3-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ct3-soc { align-items: flex-start; } }
-  @media (max-width: 680px) { .ct3-form { grid-template-columns: minmax(0, 1fr); } .ct3-card { padding: 20px 18px; gap: 16px; } .ct3-in { padding-inline: 20px; } }
-  @media (prefers-reduced-motion: reduce) { .ct3-card, .ct3-reveal { transition: none; } }
+  @media (max-width: 900px) { .ct3-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ct3-soc { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ct3-soc > * { grid-column: 2; } }
+  @media (max-width: 680px) { .ct3-form { grid-template-columns: minmax(0, 1fr); } .ct3-card { padding: 16px 16px; } .ct3-in { padding-inline: 20px; } .ct3-soc { display: flex; flex-direction: column; } }
+  @media (prefers-reduced-motion: reduce) { .ct3-card, .ct3-card::before, .ct3-reveal { transition: none; } }
   [dir="rtl"] h1:not([data-lines]) { font-size: clamp(34px, 4.8vw, 76px) !important; line-height: 1.1 !important; padding-bottom: .06em; }
   [dir="rtl"] [data-ab-intro] { max-width: 95ch !important; font-size: clamp(19px, 1.5vw, 23px) !important; line-height: 1.85 !important; }
   [dir="rtl"] [data-ab-words] p { font-size: clamp(17px, 1.65vw, 24px) !important; line-height: 1.9 !important; text-align: start !important; }
@@ -711,7 +715,6 @@
       </nav>
 
       <div dir="ltr" style="display: flex; align-items: center; gap: 14px; flex: 0 0 auto;">
-        <span aria-hidden="true" style="display: {{ navDisplay }}; width: 1px; height: 18px; background: rgba(255,255,255,.16);"></span>
         <a class="cal-btn" dir="{{ navDir }}" href="https://www.nowakib.com/" target="_blank" rel="noopener" onMouseEnter="{{ logoHoverOn }}" onMouseLeave="{{ logoHoverOff }}" onFocus="{{ logoHoverOn }}" onBlur="{{ logoHoverOff }}" aria-label="{{ calLabel }}" style="display: {{ navDisplay }}; align-items: center; gap: 8px; flex: 0 0 auto; padding: 7px 14px; border-radius: 6px; border: 1px solid {{ calBd }}; background: {{ calBg }}; color: {{ calInk }}; font-size: 13px; font-weight: 500; white-space: nowrap; transition: background .25s, border-color .25s, color .25s;" style-hover="background: #f15d2a; border-color: #f15d2a; color: #ffffff;">
           <svg data-draw="" viewBox="0 0 24 24" aria-hidden="true" style="width: 15px; height: 15px; display: block; flex: 0 0 15px; overflow: visible;"><path d="M5 4.5h14A2.5 2.5 0 0121.5 7v12a2.5 2.5 0 01-2.5 2.5H5A2.5 2.5 0 012.5 19V7A2.5 2.5 0 015 4.5zM4.5 10v9a.5.5 0 00.5.5h14a.5.5 0 00.5-.5v-9z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M7.5 2.25a1 1 0 011 1v3a1 1 0 01-2 0v-3a1 1 0 011-1z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M16.5 2.25a1 1 0 011 1v3a1 1 0 01-2 0v-3a1 1 0 011-1z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M6.75 12h2.5v2.25h-2.5z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M10.75 12h2.5v2.25h-2.5z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M14.75 12h2.5v2.25h-2.5z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M6.75 15.75h2.5V18h-2.5z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path><path d="M10.75 15.75h2.5V18h-2.5z" fill="currentColor" fill-rule="evenodd" style="stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path></svg>
           <span style="display: block;">{{ calLabel }}</span>
@@ -1594,7 +1597,16 @@
           <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #2f7d72; margin: 0;">{{ tx.k62 }}</p>
           <h1 id="ct-title" data-reveal="" style="font-size: clamp(40px, 5.8vw, 84px); line-height: 1.06; letter-spacing: -.045em; font-weight: 600; margin: 0; max-width: 12ch; color: var(--ink,#282829);">{{ tx.k63 }}</h1>
         </div>
-        <div class="ct3-soc">
+      </div>
+      <div class="ct3-cards" role="group" aria-label="{{ tx.k64 }}">
+        <sc-for list="{{ contactDepts }}" as="d" hint-placeholder-count="4">
+          <button type="button" class="ct3-card" aria-pressed="{{ d.on }}" onClick="{{ d.pick }}">
+            <span class="ct3-t">{{ d.t }}</span>
+            <span class="ct3-m">{{ d.m }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div class="ct3-soc">
           <span style="font-size: 14px; color: rgba(var(--ink-rgb,40,40,41),.62);">{{ tx.k71 }}</span>
           <div style="display: flex; gap: 10px; flex-wrap: wrap;">
             <a href="https://www.instagram.com/tactsa/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(var(--ink-rgb,40,40,41),.28); border-radius: 99px; color: var(--ink,#282829); transition: all .25s;" style-hover="background: #f15d2a; border-color: #f15d2a; color: #fff; transform: translateY(-3px);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="width: 18px; height: 18px; display: block; flex: 0 0 18px;"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"></circle></svg></a>
@@ -1604,16 +1616,6 @@
             <a href="https://www.youtube.com/@tactsa" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(var(--ink-rgb,40,40,41),.28); border-radius: 99px; color: var(--ink,#282829); transition: all .25s;" style-hover="background: #f15d2a; border-color: #f15d2a; color: #fff; transform: translateY(-3px);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="width: 18px; height: 18px; display: block; flex: 0 0 18px;"><rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect><path d="M10 9.3v5.4l4.6-2.7z"></path></svg></a>
           </div>
         </div>
-      </div>
-      <div class="ct3-cards" role="group" aria-label="{{ tx.k64 }}">
-        <sc-for list="{{ contactDepts }}" as="d" hint-placeholder-count="4">
-          <button type="button" class="ct3-card" aria-pressed="{{ d.on }}" onClick="{{ d.pick }}">
-            <span class="ct3-n">{{ d.n }}</span>
-            <span class="ct3-t">{{ d.t }}</span>
-            <span class="ct3-m">{{ d.m }}</span>
-          </button>
-        </sc-for>
-      </div>
       <div class="ct3-reveal" data-open="{{ ctOpen }}">
         <div>
           <div class="ct3-form">
@@ -1983,7 +1985,7 @@ const CASES_EN = [
     metrics: [{ value: "265.6M", label: "Impressions" }, { value: "36K", label: "Views" }, { value: "8.2K", label: "Engagements" }, { value: "116", label: "Posts" }],
     services: ["Project management", "Copywriting", "Weekly, monthly, and final reporting", "Graphic design and presentations", "Video editing", "Influencer engagement"],
     img: "assets/web/riyadh-marathon-new.webp", shotLabel: "" },
-  { tab: "Wrth", logo: "assets/partners/wrth.webp", role: "Sponsor", event: "Wrth Ramadan Nights 2026",
+  { tab: "Wrth", logo: "assets/partners/wrth.webp", role: "Media & Digital Presence Partner", event: "Wrth Ramadan Nights 2026",
     year: "2026, Wrth Ramadan Nights", name: "Wrth Ramadan Nights 2026",
     body: "Tact sponsored Wrth Ramadan Nights, a cultural program organized by the Royal Institute of Traditional Arts (Wrth) to celebrate Saudi heritage. Hands-on crafts, creative activities, and live experiences brought traditional arts into the Ramadan evenings.",
     metrics: [{ value: "5.2M", label: "Impressions" }, { value: "1.2M", label: "Views" }, { value: "43K", label: "Engagements" }, { value: "155", label: "Posts" }],
@@ -2719,7 +2721,7 @@ const CASES_AR = [
     metrics: [{ value: "265,646", label: "الظهور" }, { value: "36,463+", label: "المشاهدات" }, { value: "8,228", label: "التفاعلات" }, { value: "116", label: "المنشورات" }],
     services: ["إدارة مشروع", "كتابة محتوى", "تقارير أسبوعية وشهرية وختامية", "تصاميم وعروض تقديمية", "مونتاج فيديوهات", "التفاعل مع المؤثرين"],
     img: "assets/web/riyadh-marathon-new.webp", shotLabel: "" },
-  { tab: "المعهد الملكي للفنون التقليدية - ورث", logo: "assets/partners/wrth.webp", role: "الراعي", event: "ليالي وِرث الرمضانية 2026",
+  { tab: "المعهد الملكي للفنون التقليدية - ورث", logo: "assets/partners/wrth.webp", role: "شريك الظهور الإعلامي والرقمي", event: "ليالي وِرث الرمضانية 2026",
     year: "2026، المعهد الملكي للفنون التقليدية - ورث", name: "المعهد الملكي للفنون التقليدية - ورث 2026",
     body: "جاءت شراكة tact بوصفها راعيًا لليالي وِرث الرمضانية ممثلة فعالية ثقافية ينظمها المعهد الملكي للفنون التقليدية للاحتفاء بالإرث السعودي. وتتضمن الفعالية أنشطة متنوعة مثل: الحرف اليدوية، المسارات الإبداعية، والتجارب الحية التي تُقام لإحياء الأجواء الرمضانية.",
     metrics: [{ value: "5.2M", label: "الظهور" }, { value: "1.2M", label: "المشاهدات" }, { value: "43K", label: "التفاعلات" }, { value: "155", label: "قطعة محتوى إبداعي" }],
