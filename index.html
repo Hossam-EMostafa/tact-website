@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("tact-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <script src="./support-v5-7.js"></script>
 </head>
 <body>
@@ -17,9 +18,25 @@
 <style>
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: #ffffff; color: #282829; font-family: "Readex Pro", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background: var(--paper,#ffffff); color: var(--ink,#282829); font-family: "Readex Pro", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: #f15d2a; text-decoration: none; }
-  a:hover { color: #282829; }
+  a:hover { color: var(--ink,#282829); }
+  /* Theme: every flipping colour is var(--token, light value); dark mode only defines the tokens. .th-keep resets them (logo tiles, always-dark blocks). */
+  html[data-theme="dark"] { --ink: #ececeb; --ink-rgb: 236,236,235; --paper: #121213; --paper-rgb: 18,18,19; --p2: #1b1b1c; --p3: #19191a; --inv: #ececeb; --inv-fg: #121213; --p4: #1f1f21; --rb: #222223; --rb2: #252526; --rb-bd: #77736f; --logo-inv: invert(1); --aw-sh: .55; --ld-ph: #343436; color-scheme: dark; }
+  .th-keep { --ink: initial; --ink-rgb: initial; --paper: initial; --paper-rgb: initial; --p2: initial; --p3: initial; --inv: initial; --inv-fg: initial; --p4: initial; --rb: initial; --rb2: initial; --rb-bd: initial; --logo-inv: initial; --aw-sh: initial; --ld-ph: initial; color-scheme: light; }
+  .theme-sw { display: inline-flex; align-items: center; gap: 8px; border: 0; background: transparent; color: rgba(255,255,255,.6); font-family: inherit; font-size: 12.5px; padding: 0; cursor: pointer; transition: color .25s; }
+  .theme-sw:hover, .theme-sw:focus-visible { color: #f15d2a; }
+  .theme-sw-track { position: relative; width: 26px; height: 14px; border-radius: 99px; border: 1px solid rgba(255,255,255,.32); flex: 0 0 26px; transition: border-color .25s, background .25s; }
+  .theme-sw-track::after { content: ""; position: absolute; top: 2px; inset-inline-start: 2px; width: 8px; height: 8px; border-radius: 50%; background: currentColor; transition: inset-inline-start .3s cubic-bezier(.2,.75,.2,1); }
+  html[data-theme="dark"] .theme-sw-track { border-color: #f15d2a; background: rgba(241,93,42,.18); }
+  html[data-theme="dark"] .theme-sw-track::after { inset-inline-start: 14px; background: #f15d2a; }
+  html[data-theme="dark"] [data-ss-art] svg { filter: invert(.93) hue-rotate(180deg); }
+  html[data-theme="dark"] .wk-img, html[data-theme="dark"] .wk-logo { filter: invert(.9) hue-rotate(180deg); }
+  html[data-theme="dark"] [data-wk-panel] { background: #1b1b1c !important; }
+  html[data-theme="dark"] .wk-logo { background-color: transparent !important; border-inline-end-color: rgba(40,40,41,.5) !important; }
+  .st-logo { filter: brightness(0) var(--logo-inv,); }
+  html[data-theme="dark"] .sec-logo { filter: invert(.9) hue-rotate(180deg) !important; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }
   @media (max-width: 900px) { .cal-strip { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
   @media (max-width: 600px) { .cal-strip { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
   @keyframes tact-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -127,13 +144,13 @@
   .nav-caret { transition: transform .3s cubic-bezier(.2,.75,.2,1); }
   .nav-item:hover .nav-caret { transform: rotate(180deg); }
   @keyframes tact-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  .leadership-page { background: #282829; color: #ffffff; padding: clamp(124px, 13vw, 170px) clamp(20px, 4vw, 56px) clamp(72px, 9vw, 120px); }
+  .leadership-page { background: var(--paper,#ffffff); color: var(--ink,#282829); padding: clamp(124px, 13vw, 170px) clamp(20px, 4vw, 56px) clamp(72px, 9vw, 120px); }
   .leadership-inner { max-width: 1320px; margin-inline: auto; }
   .leadership-title { margin: 0 0 clamp(36px, 5vw, 72px); font-size: clamp(44px, 7.4vw, 112px); line-height: 1.05; font-weight: 600; }
   .leadership-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(36px, 4vw, 56px) clamp(16px, 2vw, 28px); }
   .ld-profile { display: flex; flex-direction: column; min-width: 0; }
   .ld-profile--principal { grid-column: span 2; }
-  .ld-portrait { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 14px; background: #343436; transform-style: preserve-3d; will-change: transform; }
+  .ld-portrait { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 14px; background: var(--ld-ph,#efeeec); transform-style: preserve-3d; will-change: transform; }
   .ld-profile--principal .ld-portrait { aspect-ratio: 5 / 4.4; }
   .ld-portrait img { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; object-position: center 16%; filter: grayscale(1) contrast(1.04); transition: filter .6s ease; will-change: transform; }
   .ld-profile:hover .ld-portrait img { filter: none; }
@@ -145,14 +162,14 @@
   .ld-profile-name::after { content: ""; position: absolute; inset-inline-start: 0; bottom: -.34em; width: 100%; height: 1px; background: #f15d2a; transform: scaleX(0); transform-origin: right; transition: transform .5s cubic-bezier(.23,1,.32,1); }
   [dir="ltr"] .ld-profile-name::after { transform-origin: left; }
   .ld-profile:hover .ld-profile-name::after { transform: scaleX(1); }
-  .ld-profile-link { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-top: 6px; color: rgba(255,255,255,.72); font-size: 13px; font-weight: 600; transition: color .25s ease; }
+  .ld-profile-link { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-top: 6px; color: rgba(var(--ink-rgb,40,40,41),.72); font-size: 13px; font-weight: 600; transition: color .25s ease; }
   .ld-profile-link svg { width: 16px; height: 16px; flex: none; }
   .ld-profile-link:hover { color: #f15d2a; }
   .ld-profile-link:focus-visible, .leadership-stories-link:focus-visible { outline: 2px solid #f15d2a; outline-offset: 3px; }
-  .leadership-stories { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-top: clamp(56px, 7vw, 96px); padding-top: clamp(22px, 3vw, 34px); border-top: 1px solid rgba(255,255,255,.16); }
+  .leadership-stories { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-top: clamp(56px, 7vw, 96px); padding-top: clamp(22px, 3vw, 34px); border-top: 1px solid rgba(var(--ink-rgb,40,40,41),.16); }
   .leadership-stories h2 { margin: 0; font-size: clamp(20px, 2.4vw, 32px); line-height: 1.3; font-weight: 600; }
   .leadership-stories-link { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: #f15d2a; font-size: 14px; font-weight: 600; }
-  .leadership-stories-link:hover { color: #ffffff; }
+  .leadership-stories-link:hover { color: var(--ink,#282829); }
   @media (max-width: 960px) { .leadership-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ld-profile--principal { grid-column: span 1; } .ld-profile--principal .ld-portrait { aspect-ratio: 3 / 4; } }
   @media (max-width: 520px) { .leadership-grid { grid-template-columns: minmax(0, 1fr); } }
   .stat-row .stat-accent { width: 28px; height: 2px; background: #f15d2a; opacity: .7; transition: width .35s ease, opacity .35s ease; }
@@ -191,8 +208,8 @@
   [dir="rtl"] [style*="text-align: right"] { text-align: left !important; }
   [dir="rtl"] [style*="margin-left: auto"] { margin-left: 0 !important; margin-right: auto !important; }
   [dir="rtl"] [style*="border-left: 3px solid #4cc0af"] { border-left-width: 0 !important; border-right: 3px solid #4cc0af !important; padding-left: 0 !important; padding-right: 44px !important; }
-  [dir="rtl"] [style*="border-left: 1px solid rgba(40,40,41,.14)"] { border-left-width: 0 !important; border-right: 1px solid rgba(40,40,41,.14) !important; }
-  [dir="rtl"] [style*="border-right: 1px solid rgba(40,40,41,.12)"] { border-right-width: 0 !important; border-left: 1px solid rgba(40,40,41,.12) !important; }
+  [dir="rtl"] [style*="border-left: 1px solid rgba(var(--ink-rgb,40,40,41),.14)"] { border-left-width: 0 !important; border-right: 1px solid rgba(var(--ink-rgb,40,40,41),.14) !important; }
+  [dir="rtl"] [style*="border-right: 1px solid rgba(var(--ink-rgb,40,40,41),.12)"] { border-right-width: 0 !important; border-left: 1px solid rgba(var(--ink-rgb,40,40,41),.12) !important; }
   [dir="rtl"] [style*="background-position: left center"] { background-position: right center !important; }
   [dir="rtl"] .sec-rule { transform-origin: right !important; }
   @keyframes slat-enter { from { translate: 0 18px; opacity: 0; clip-path: inset(0 3px); } to { translate: 0 0; opacity: 1; clip-path: inset(0 0); } }
@@ -269,21 +286,21 @@
   @keyframes hs-blink { 50% { opacity: 0; } }
 
   /* Contact: pick the department first, its form opens under the cards (option 03) */
-  .ct3 { background: #ffffff; }
+  .ct3 { background: var(--paper,#ffffff); }
   .ct3-in { max-width: 1320px; margin: 0 auto; padding: clamp(130px, 15vw, 170px) 28px clamp(80px, 9vw, 120px); }
   .ct3-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px 40px; flex-wrap: wrap; margin-bottom: 48px; }
   .ct3-soc { display: flex; flex-direction: column; gap: 14px; align-items: flex-end; }
   .ct3-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  .ct3-card { font-family: inherit; text-align: start; border: 1px solid rgba(40,40,41,.16); background: #ffffff; color: #282829; border-radius: 14px; padding: 24px 22px; cursor: pointer; display: flex; flex-direction: column; gap: 22px; transition: border-color .25s, background .25s, color .25s, transform .4s cubic-bezier(.23,1,.32,1); }
-  .ct3-card:hover { border-color: #282829; transform: translateY(-3px); }
+  .ct3-card { font-family: inherit; text-align: start; border: 1px solid rgba(var(--ink-rgb,40,40,41),.16); background: var(--paper,#ffffff); color: var(--ink,#282829); border-radius: 14px; padding: 24px 22px; cursor: pointer; display: flex; flex-direction: column; gap: 22px; transition: border-color .25s, background .25s, color .25s, transform .4s cubic-bezier(.23,1,.32,1); }
+  .ct3-card:hover { border-color: var(--ink,#282829); transform: translateY(-3px); }
   .ct3-card:focus-visible { outline: 3px solid rgba(76,192,175,.6); outline-offset: 2px; }
-  .ct3-card[aria-pressed="true"] { background: #282829; color: #ffffff; border-color: #282829; }
-  .ct3-n { font-size: 12px; color: rgba(40,40,41,.45); font-variant-numeric: tabular-nums; }
+  .ct3-card[aria-pressed="true"] { background: #282829; color: #ffffff; border-color: var(--ink,#282829); }
+  .ct3-n { font-size: 12px; color: rgba(var(--ink-rgb,40,40,41),.45); font-variant-numeric: tabular-nums; }
   .ct3-card[aria-pressed="true"] .ct3-n { color: #f15d2a; }
   .ct3-t { font-size: clamp(19px, 1.7vw, 23px); font-weight: 700; letter-spacing: -.02em; }
   .ct3-m { font-size: 15px; opacity: .75; direction: ltr; unicode-bidi: isolate; color: inherit; }
   [dir="rtl"] .ct3-card .ct3-m { align-self: flex-start; }
-  a.ct3-m { color: rgba(40,40,41,.55); opacity: 1; transition: color .2s; }
+  a.ct3-m { color: rgba(var(--ink-rgb,40,40,41),.55); opacity: 1; transition: color .2s; }
   a.ct3-m:hover { color: #f15d2a; }
   .ct3-reveal { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .7s cubic-bezier(.23,1,.32,1), visibility 0s .7s; }
   .ct3-reveal[data-open="true"] { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .7s cubic-bezier(.23,1,.32,1), visibility 0s; }
@@ -292,8 +309,8 @@
   .ct3-full { grid-column: 1 / -1; }
   .ct3-head { font-size: 22px; font-weight: 700; letter-spacing: -.02em; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
   .ct3-field { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
-  .ct3-lab { font-size: 13px; font-weight: 500; color: rgba(40,40,41,.62); }
-  .ct3-input { width: 100%; font-family: inherit; font-size: 16px; padding: 14px 16px; border: 1px solid rgba(40,40,41,.18); border-radius: 10px; background: #fff; color: #282829; transition: border-color .2s, box-shadow .2s; }
+  .ct3-lab { font-size: 13px; font-weight: 500; color: rgba(var(--ink-rgb,40,40,41),.62); }
+  .ct3-input { width: 100%; font-family: inherit; font-size: 16px; padding: 14px 16px; border: 1px solid rgba(var(--ink-rgb,40,40,41),.18); border-radius: 10px; background: var(--paper,#fff); color: var(--ink,#282829); transition: border-color .2s, box-shadow .2s; }
   .ct3-input:focus { outline: none; border-color: #4cc0af; box-shadow: 0 0 0 3px rgba(76,192,175,.3); }
   [dir="rtl"] .ct3-input[dir="ltr"] { text-align: right; }
   @media (max-width: 900px) { .ct3-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ct3-soc { align-items: flex-start; } }
@@ -333,7 +350,7 @@
   @keyframes tact-hop { 0% { transform: none; } 45% { transform: translateY(-120%); } 46% { transform: translateY(120%); } 100% { transform: none; } }
   @keyframes tact-fade { from { opacity: 0; } to { opacity: 1; } }
   :focus-visible { outline: 2px solid #4cc0af; outline-offset: 3px; }
-  section[style*="background: #f15d2a"] :focus-visible { outline-color: #282829; }
+  section[style*="background: #f15d2a"] :focus-visible { outline-color: var(--ink,#282829); }
   input:focus-visible, textarea:focus-visible { outline: none; }
   .skip-link { position: fixed; top: 10px; inset-inline-start: 10px; z-index: 100; background: #282829; color: #ffffff; padding: 10px 16px; border-radius: 99px; font-size: 13px; font-weight: 600; transform: translateY(-160%); transition: transform .25s var(--ease-out); }
   .skip-link:focus { transform: none; color: #ffffff; }
@@ -403,12 +420,12 @@
   [dir="rtl"] .h-line > span { transform-origin: 100% 100%; }
   [dir="rtl"] .tact-progress { transform-origin: 100% 50%; }
   [dir="rtl"] .nav-item:hover .nav-panel a { animation-name: tact-fade; }
-  .stories-index { background: #282829; color: #fff; padding: clamp(124px, 12vw, 150px) 0 clamp(56px, 7vw, 92px); }
+  .stories-index { background: var(--paper,#ffffff); color: var(--ink,#282829); padding: clamp(124px, 12vw, 150px) 0 clamp(56px, 7vw, 92px); }
   .stories-index-intro { max-width: 1320px; margin-inline: auto; padding-inline: 28px; }
   .stories-logo-nav { margin-top: clamp(24px, 4vw, 58px); position: relative; }
   .stories-cross { display: grid; gap: 10px; isolation: isolate; padding-inline: 28px; }
-  .stories-ribbon { border-block: 1px solid #77736f; background: #222223; }
-  .stories-ribbon--front { border-color: #e9633e; background: #252526; z-index: 1; }
+  .stories-ribbon { border-block: 1px solid var(--rb-bd,rgba(40,40,41,.22)); background: var(--rb,#f4f3f1); }
+  .stories-ribbon--front { border-color: #e9633e; background: var(--rb2,#ffffff); z-index: 1; }
   .stories-ribbon-track { display: flex; }
   .stories-ribbon-group { display: grid; grid-template-columns: repeat(4, minmax(0, 190px)); justify-content: center; width: 100%; flex: none; }
   .stories-ribbon-repeat { display: none; }
@@ -420,7 +437,7 @@
     padding: 10px clamp(9px, 2vw, 26px);
     border: 0;
     background: transparent;
-    color: #fff;
+    color: var(--ink,#282829);
     font: inherit;
     text-align: center;
     cursor: pointer;
@@ -430,7 +447,7 @@
     max-width: min(100%, 190px);
     max-height: clamp(37px, 5.6vw, 76px);
     object-fit: contain;
-    filter: brightness(0) invert(1);
+    filter: brightness(0) var(--logo-inv,);
     opacity: .82;
   }
   .story-logo-link:hover img, .story-logo-link:focus-visible img { opacity: 1; }
@@ -553,15 +570,15 @@
     html { scroll-behavior: auto; }
   }
   /* Home services: sticky stacked panels, one line drawing per service (assets/services-stack.js) */
-  .ss { position: relative; isolation: isolate; background: #ffffff; color: #282829; }
+  .ss { position: relative; isolation: isolate; background: var(--paper,#ffffff); color: var(--ink,#282829); }
   .ss-panel { position: sticky; top: 0; max-width: 1320px; margin: 0 auto; padding: 28px 18px; display: grid; align-content: center; pointer-events: none; }
   .ss-hold { width: 100%; max-width: 640px; margin: 0 auto; transform-origin: top center; will-change: transform, opacity; pointer-events: auto; }
-  .ss-mtitle { color: #282829; margin: 0 0 18px; font-size: 24px; line-height: 1.3; font-weight: 600; }
+  .ss-mtitle { color: var(--ink,#282829); margin: 0 0 18px; font-size: 24px; line-height: 1.3; font-weight: 600; }
   .ss-mtitle .ss-mk { display: block; font-size: 13px; font-weight: 500; color: #f15d2a; margin-bottom: 4px; }
-  .ss-card { background: linear-gradient(180deg, #f1f1f2 0%, #f9f9fa 100%); border: 1px solid rgba(40,40,41,.08); border-radius: 18px; overflow: hidden; box-shadow: 0 34px 70px -40px rgba(40,40,41,.38); }
+  .ss-card { background: linear-gradient(180deg, var(--p3,#f1f1f2) 0%, var(--p2,#f9f9fa) 100%); border: 1px solid rgba(var(--ink-rgb,40,40,41),.08); border-radius: 18px; overflow: hidden; box-shadow: 0 34px 70px -40px rgba(40,40,41,.38); }
   .ss-art { padding: 22px 14px 0; aspect-ratio: 1280 / 470; box-sizing: content-box; }
   .ss-art svg { display: block; width: 100%; height: auto; }
-  .ss-cap { display: flex; align-items: center; min-height: 22px; margin: 6px 26px 0; font-size: 13px; color: rgba(40,40,41,.6); }
+  .ss-cap { display: flex; align-items: center; min-height: 22px; margin: 6px 26px 0; font-size: 13px; color: rgba(var(--ink-rgb,40,40,41),.6); }
   .ss-cap > span { transition: opacity .3s, transform .3s; }
   .ss-cap > span.swap { opacity: 0; transform: translateY(5px); }
   .ss-body { padding: 18px 26px 30px; }
@@ -579,17 +596,17 @@
     .ss-panel { grid-template-columns: 5fr 7fr; padding: 70px 36px; }
     .ss-hold { grid-column: 2; max-width: 680px; margin: 0; }
     .ss-mtitle { display: none; }
-    .ss-side { position: relative; z-index: 1; display: grid; grid-template-columns: 5fr 7fr; max-width: 1320px; height: 100%; margin: 0 auto; padding: 0 36px; color: #282829; }
+    .ss-side { position: relative; z-index: 1; display: grid; grid-template-columns: 5fr 7fr; max-width: 1320px; height: 100%; margin: 0 auto; padding: 0 36px; color: var(--ink,#282829); }
     .ss-side-in { display: flex; flex-direction: column; justify-content: center; padding-inline-end: 48px; }
     .ss-eyebrow { font-size: clamp(26px, 2.3vw, 34px); font-weight: 500; color: #f15d2a; margin: 0 0 6px; letter-spacing: -.02em; }
     .ss-titles { position: relative; height: 2.5em; font-size: clamp(30px, 2.9vw, 44px); line-height: 1.2; font-weight: 600; letter-spacing: -.03em; }
     .ss-titles > span { position: absolute; inset: 0; opacity: 0; transform: translateY(26px); transition: opacity .35s ease, transform .35s ease; }
     .ss-titles > span.on, .ss-titles:not(:has(> .on)) > span:first-child { opacity: 1; transform: none; }
     .ss-index { list-style: none; margin: 34px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; pointer-events: auto; }
-    .ss-index button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 0; padding: 6px 0; font-size: 14px; color: rgba(40,40,41,.45); transition: color .3s; }
+    .ss-index button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 0; padding: 6px 0; font-size: 14px; color: rgba(var(--ink-rgb,40,40,41),.45); transition: color .3s; }
     .ss-index button::before { content: ""; height: 2px; width: 0; margin-inline-end: 0; background: #f15d2a; transition: width .4s ease, margin .4s ease; }
-    .ss-index button:hover { color: rgba(40,40,41,.8); }
-    .ss-index button[aria-current="true"] { color: #282829; font-weight: 500; }
+    .ss-index button:hover { color: rgba(var(--ink-rgb,40,40,41),.8); }
+    .ss-index button[aria-current="true"] { color: var(--ink,#282829); font-weight: 500; }
     .ss-index button[aria-current="true"]::before { width: 26px; margin-inline-end: 12px; }
     .ss-index button:focus-visible { outline: 2px solid #f15d2a; outline-offset: 4px; border-radius: 4px; }
   }
@@ -663,8 +680,8 @@
   <a class="skip-link" href="#main-content" onClick="{{ skipToMain }}">{{ skipLabel }}</a>
 
   <sc-if value="{{ introOn }}" hint-placeholder-val="{{ true }}">
-    <div ref="{{ introRef }}" dir="ltr" aria-hidden="true" style="position: fixed; inset: 0; z-index: 95; background: #ffffff; overflow: hidden; pointer-events: none; display: flex; align-items: center; justify-content: center;">
-      <svg data-intro-logo="" viewBox="0 0 157 41" style="width: clamp(220px, 26vw, 380px); height: auto; display: block; overflow: visible; color: #282829;"><sc-for list="{{ logoPaths }}" as="p" hint-placeholder-count="18"><path d="{{ p.d }}" fill="{{ p.f }}" style="stroke: {{ p.s }}; stroke-width: .6; stroke-opacity: 0;"></path></sc-for></svg>
+    <div ref="{{ introRef }}" dir="ltr" aria-hidden="true" style="position: fixed; inset: 0; z-index: 95; background: var(--paper,#ffffff); overflow: hidden; pointer-events: none; display: flex; align-items: center; justify-content: center;">
+      <svg data-intro-logo="" viewBox="0 0 157 41" style="width: clamp(220px, 26vw, 380px); height: auto; display: block; overflow: visible; color: var(--ink,#282829);"><sc-for list="{{ logoPaths }}" as="p" hint-placeholder-count="18"><path d="{{ p.d }}" fill="{{ p.f }}" style="stroke: {{ p.s }}; stroke-width: .6; stroke-opacity: 0;"></path></sc-for></svg>
     </div>
   </sc-if>
 
@@ -852,20 +869,20 @@
       </div>
     </section>
 
-    <section data-screen-label="Home sectors" style="position: relative; overflow: hidden; background: #ffffff; color: #282829; padding: 110px 28px 120px;">
+    <section data-screen-label="Home sectors" style="position: relative; overflow: hidden; background: var(--paper,#ffffff); color: var(--ink,#282829); padding: 110px 28px 120px;">
       <div style="position: relative; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px;">
         <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;">
           <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ t.sectorsKicker }}</p>
           <sc-if value="{{ t.sectorsHead }}">
-            <h2 data-reveal="" style="font-size: clamp(34px, 4.6vw, 62px); line-height: 1.06; letter-spacing: -.04em; font-weight: 600; margin: 0; color: #282829;">{{ t.sectorsHead }}</h2>
+            <h2 data-reveal="" style="font-size: clamp(34px, 4.6vw, 62px); line-height: 1.06; letter-spacing: -.04em; font-weight: 600; margin: 0; color: var(--ink,#282829);">{{ t.sectorsHead }}</h2>
           </sc-if>
           <sc-if value="{{ t.sectorsIntro }}">
-            <p style="margin: 0; max-width: 54ch; font-size: 16px; line-height: 1.7; color: rgba(40,40,41,.7);">{{ t.sectorsIntro }}</p>
+            <p style="margin: 0; max-width: 54ch; font-size: 16px; line-height: 1.7; color: rgba(var(--ink-rgb,40,40,41),.7);">{{ t.sectorsIntro }}</p>
           </sc-if>
         </div>
 
         <!-- Desktop Expanding Columns Accordion (Reference Layout: Dark Columns + Large Pure Logos) -->
-        <div class="sectors-accordion-desktop" style="display: flex; gap: 0; width: 100%; min-height: 580px; align-items: stretch; border-radius: 22px; overflow: hidden; background: #282829; border: 1px solid rgba(40,40,41,.14); box-shadow: 0 28px 60px -30px rgba(40,40,41,.28);">
+        <div class="sectors-accordion-desktop" style="display: flex; gap: 0; width: 100%; min-height: 580px; align-items: stretch; border-radius: 22px; overflow: hidden; background: #282829; border: 1px solid rgba(var(--ink-rgb,40,40,41),.14); box-shadow: 0 28px 60px -30px rgba(40,40,41,.28);">
           <sc-for list="{{ homeSectors }}" as="sec">
             <div onClick="{{ sec.colClick }}" class="sector-accordion-col" style="position: relative; flex: {{ sec.flex }}; min-width: {{ sec.minW }}; background: {{ sec.bg }}; color: {{ sec.fg }}; overflow: hidden; cursor: pointer;" style-hover="background: {{ sec.hovBg }};">
 
@@ -911,7 +928,7 @@
         <!-- Mobile Stacked Accordion (< 900px) -->
         <div class="sectors-accordion-mobile" style="display: none; flex-direction: column; gap: 10px; width: 100%;">
           <sc-for list="{{ homeSectors }}" as="sec">
-            <div style="background: {{ sec.mBg }}; color: #ffffff; border-radius: 16px; border: 1px solid rgba(40,40,41,.12); overflow: hidden; transition: background .3s;">
+            <div style="background: {{ sec.mBg }}; color: #ffffff; border-radius: 16px; border: 1px solid rgba(var(--ink-rgb,40,40,41),.12); overflow: hidden; transition: background .3s;">
               <button type="button" onClick="{{ sec.onClick }}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 20px 22px; background: transparent; border: none; color: inherit; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; text-align: start;">
                 <span>{{ sec.name }}</span>
                 <span style="color: #f15d2a; font-size: 20px; transition: transform .3s; transform: {{ sec.mIconRot }};">+</span>
@@ -951,23 +968,25 @@
       </div>
       <div style="position: relative; border-top: 1px solid rgba(255,255,255,.16); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1px; background: rgba(255,255,255,.14);">
         <sc-for list="{{ valueList }}" as="v" hint-placeholder-count="5">
-          <div class="val-card" data-g="rise" style="background: #282829; color: #ffffff; padding: 34px 28px 36px; display: flex; flex-direction: column; gap: 14px;">
-            <div class="val-ic" style="display: flex; align-items: center; color: #f15d2a;">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width: 30px; height: 30px;"><path d="{{ v.iconD }}"></path><sc-if value="{{ v.iconD2 }}"><path d="{{ v.iconD2 }}"></path></sc-if></svg>
+          <div class="val-card" style="background: #282829; color: #ffffff; padding: 34px 28px 36px;">
+            <div data-g="rise" style="display: flex; flex-direction: column; gap: 14px;">
+              <div class="val-ic" style="display: flex; align-items: center; color: #f15d2a;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width: 30px; height: 30px;"><path d="{{ v.iconD }}"></path><sc-if value="{{ v.iconD2 }}"><path d="{{ v.iconD2 }}"></path></sc-if></svg>
+              </div>
+              <h3 style="margin: 0; font-size: 21px; line-height: 1.2; letter-spacing: -.025em; font-weight: 600; color: inherit;">{{ v.title }}</h3>
+              <p style="margin: 0; font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.78);">{{ v.body }}</p>
             </div>
-            <h3 style="margin: 0; font-size: 21px; line-height: 1.2; letter-spacing: -.025em; font-weight: 600; color: inherit;">{{ v.title }}</h3>
-            <p style="margin: 0; font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.78);">{{ v.body }}</p>
           </div>
         </sc-for>
       </div>
     </section>
 
-    <section style="position: relative; background: #ffffff; color: #282829; padding: 110px 28px; overflow: hidden;">
+    <section style="position: relative; background: var(--paper,#ffffff); color: var(--ink,#282829); padding: 110px 28px; overflow: hidden;">
       <div style="position: relative; max-width: 1320px; margin: 0 auto;">
         <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; margin-bottom: 48px;">
           <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ t.partnersKicker }}</p>
           <h2 data-reveal="" style="font-size: clamp(34px, 4.6vw, 60px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600; margin: 0;">{{ t.partnersHead }}</h2>
-          <p style="margin: 0; font-size: 16.5px; line-height: 1.75; color: rgba(40,40,41,.7); max-width: 58ch;">
+          <p style="margin: 0; font-size: 16.5px; line-height: 1.75; color: rgba(var(--ink-rgb,40,40,41),.7); max-width: 58ch;">
             <sc-for list="{{ partnersIntroTokens }}" as="tk" hint-placeholder-count="6"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: 1.05em; width: auto; vertical-align: -.2em; margin-inline: .18em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for>
           </p>
         </div>
@@ -990,7 +1009,7 @@
                 <sc-for list="{{ activeCase.bodyTokens }}" as="tk" hint-placeholder-count="6"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: 1.02em; width: auto; vertical-align: -.2em; margin-inline: .16em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for>
               </p>
               <div data-swap="" style="--sd: 3; margin-top: 6px;">
-                <a href="#/work" onClick="{{ goWork }}" style="display: inline-flex; align-items: center; gap: 10px; padding: 13px 28px; border-radius: 99px; background: #f15d2a; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background .25s ease, transform .25s ease, box-shadow .25s ease;" style-hover="background: #ffffff; color: #282829; transform: translateY(-2px);">
+                <a href="#/work" onClick="{{ goWork }}" style="display: inline-flex; align-items: center; gap: 10px; padding: 13px 28px; border-radius: 99px; background: #f15d2a; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background .25s ease, transform .25s ease, box-shadow .25s ease;" style-hover="background: var(--paper,#ffffff); color: var(--ink,#282829); transform: translateY(-2px);">
                   <span>{{ t.learnMoreWork }}</span>
                   <span style="font-size: 15px; display: inline-block;">{{ arrow }}</span>
                 </a>
@@ -1022,20 +1041,20 @@
       </div>
       <div aria-hidden="true" data-ar-mq="" style="position: relative; margin-top: clamp(28px, 5vh, 58px); padding-bottom: 28px; display: flex; flex-direction: column; gap: 4px; overflow: hidden; white-space: nowrap; font-size: clamp(56px, 9vw, 150px); font-weight: 600; letter-spacing: -.05em; line-height: 1.06;">
         <div data-mq="1" style="will-change: transform;"><sc-for list="{{ svMarqueeTokens }}" as="mq" hint-placeholder-count="15"><span>{{ mq.t }}</span><i class="mq-sep" style="background: #f15d2a;"></i></sc-for></div>
-        <div data-mq="-1" style="will-change: transform; color: #f15d2a;"><sc-for list="{{ svMarqueeTokens }}" as="mq" hint-placeholder-count="15"><span>{{ mq.t }}</span><i class="mq-sep" style="background: #ffffff;"></i></sc-for></div>
+        <div data-mq="-1" style="will-change: transform; color: #f15d2a;"><sc-for list="{{ svMarqueeTokens }}" as="mq" hint-placeholder-count="15"><span>{{ mq.t }}</span><i class="mq-sep" style="background: var(--paper,#ffffff);"></i></sc-for></div>
       </div>
     </section>
-    <section data-sv="0" data-ss-scope="" data-screen-label="Service 01" style="position: relative; height: {{ svH }}; background: #ffffff; color: #282829;">
+    <section data-sv="0" data-ss-scope="" data-screen-label="Service 01" style="position: relative; height: {{ svH }}; background: var(--paper,#ffffff); color: var(--ink,#282829);">
       <div data-lines="" style="position: {{ svPos }}; top: 0; min-height: {{ svInnerH }}; box-sizing: border-box; padding: clamp(84px, 11vh, 120px) 28px clamp(40px, 6vh, 64px); display: flex; align-items: center;">
         <div style="max-width: 1320px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 40px 56px; align-items: center;">
           <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0;">
             <h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600; text-wrap: balance;">{{ sv0.title }}</h2>
-            <p style="margin: 0; font-size: clamp(14.5px, 1.25vw, 16.5px); line-height: 1.65; color: rgba(40,40,41,.74); max-width: 54ch; text-wrap: pretty;">{{ sv0.body }}</p>
+            <p style="margin: 0; font-size: clamp(14.5px, 1.25vw, 16.5px); line-height: 1.65; color: rgba(var(--ink-rgb,40,40,41),.74); max-width: 54ch; text-wrap: pretty;">{{ sv0.body }}</p>
             <div data-ss-list="" style="display: flex; flex-direction: column; gap: 0; margin-top: 14px;">
               <sc-for list="{{ sv0.subServices }}" as="sub" hint-placeholder-count="3">
-                <div style="border-top: 1px solid rgba(40,40,41,.14); padding: 14px 0 12px; transition: border-color .25s ease, padding-inline-start .25s ease;" style-hover="border-color: #f15d2a; padding-inline-start: 8px;">
-                  <h3 style="margin: 0 0 5px; font-size: 15px; font-weight: 600; color: #282829; letter-spacing: -.01em;">{{ sub.title }}</h3>
-                  <p style="margin: 0; font-size: 13px; line-height: 1.6; color: rgba(40,40,41,.72); text-wrap: pretty;">{{ sub.desc }}</p>
+                <div style="border-top: 1px solid rgba(var(--ink-rgb,40,40,41),.14); padding: 14px 0 12px; transition: border-color .25s ease, padding-inline-start .25s ease;" style-hover="border-color: #f15d2a; padding-inline-start: 8px;">
+                  <h3 style="margin: 0 0 5px; font-size: 15px; font-weight: 600; color: var(--ink,#282829); letter-spacing: -.01em;">{{ sub.title }}</h3>
+                  <p style="margin: 0; font-size: 13px; line-height: 1.6; color: rgba(var(--ink-rgb,40,40,41),.72); text-wrap: pretty;">{{ sub.desc }}</p>
                 </div>
               </sc-for>
             </div>
@@ -1073,17 +1092,17 @@
         </div>
       </div>
     </section>
-    <section data-sv="2" data-ss-scope="" data-screen-label="Service 03" style="position: relative; height: {{ svH }}; background: #ffffff; color: #282829;">
+    <section data-sv="2" data-ss-scope="" data-screen-label="Service 03" style="position: relative; height: {{ svH }}; background: var(--paper,#ffffff); color: var(--ink,#282829);">
       <div data-lines="" style="position: {{ svPos }}; top: 0; min-height: {{ svInnerH }}; box-sizing: border-box; padding: clamp(84px, 11vh, 120px) 28px clamp(40px, 6vh, 64px); display: flex; align-items: center;">
         <div style="max-width: 1320px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 40px 56px; align-items: center;">
           <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0;">
             <h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600; text-wrap: balance;">{{ sv2.title }}</h2>
-            <p style="margin: 0; font-size: clamp(14.5px, 1.25vw, 16.5px); line-height: 1.65; color: rgba(40,40,41,.74); max-width: 54ch; text-wrap: pretty;">{{ sv2.body }}</p>
+            <p style="margin: 0; font-size: clamp(14.5px, 1.25vw, 16.5px); line-height: 1.65; color: rgba(var(--ink-rgb,40,40,41),.74); max-width: 54ch; text-wrap: pretty;">{{ sv2.body }}</p>
             <div data-ss-list="" style="display: flex; flex-direction: column; gap: 0; margin-top: 14px;">
               <sc-for list="{{ sv2.subServices }}" as="sub" hint-placeholder-count="3">
-                <div style="border-top: 1px solid rgba(40,40,41,.14); padding: 14px 0 12px; transition: border-color .25s ease, padding-inline-start .25s ease;" style-hover="border-color: #f15d2a; padding-inline-start: 8px;">
-                  <h3 style="margin: 0 0 5px; font-size: 15px; font-weight: 600; color: #282829; letter-spacing: -.01em;">{{ sub.title }}</h3>
-                  <p style="margin: 0; font-size: 13px; line-height: 1.6; color: rgba(40,40,41,.72); text-wrap: pretty;">{{ sub.desc }}</p>
+                <div style="border-top: 1px solid rgba(var(--ink-rgb,40,40,41),.14); padding: 14px 0 12px; transition: border-color .25s ease, padding-inline-start .25s ease;" style-hover="border-color: #f15d2a; padding-inline-start: 8px;">
+                  <h3 style="margin: 0 0 5px; font-size: 15px; font-weight: 600; color: var(--ink,#282829); letter-spacing: -.01em;">{{ sub.title }}</h3>
+                  <p style="margin: 0; font-size: 13px; line-height: 1.6; color: rgba(var(--ink-rgb,40,40,41),.72); text-wrap: pretty;">{{ sub.desc }}</p>
                 </div>
               </sc-for>
             </div>
@@ -1121,17 +1140,17 @@
         </div>
       </div>
     </section>
-    <section data-sv="4" data-ss-scope="" data-screen-label="Service 05" style="position: relative; height: {{ svH }}; background: #ffffff; color: #282829;">
+    <section data-sv="4" data-ss-scope="" data-screen-label="Service 05" style="position: relative; height: {{ svH }}; background: var(--paper,#ffffff); color: var(--ink,#282829);">
       <div data-lines="" style="position: {{ svPos }}; top: 0; min-height: {{ svInnerH }}; box-sizing: border-box; padding: clamp(84px, 11vh, 120px) 28px clamp(40px, 6vh, 64px); display: flex; align-items: center;">
         <div style="max-width: 1320px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 40px 56px; align-items: center;">
           <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0;">
             <h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600; text-wrap: balance;">{{ sv4.title }}</h2>
-            <p style="margin: 0; font-size: clamp(14.5px, 1.25vw, 16.5px); line-height: 1.65; color: rgba(40,40,41,.74); max-width: 54ch; text-wrap: pretty;">{{ sv4.body }}</p>
+            <p style="margin: 0; font-size: clamp(14.5px, 1.25vw, 16.5px); line-height: 1.65; color: rgba(var(--ink-rgb,40,40,41),.74); max-width: 54ch; text-wrap: pretty;">{{ sv4.body }}</p>
             <div data-ss-list="" style="display: flex; flex-direction: column; gap: 0; margin-top: 14px;">
               <sc-for list="{{ sv4.subServices }}" as="sub" hint-placeholder-count="3">
-                <div style="border-top: 1px solid rgba(40,40,41,.14); padding: 14px 0 12px; transition: border-color .25s ease, padding-inline-start .25s ease;" style-hover="border-color: #f15d2a; padding-inline-start: 8px;">
-                  <h3 style="margin: 0 0 5px; font-size: 15px; font-weight: 600; color: #282829; letter-spacing: -.01em;">{{ sub.title }}</h3>
-                  <p style="margin: 0; font-size: 13px; line-height: 1.6; color: rgba(40,40,41,.72); text-wrap: pretty;">{{ sub.desc }}</p>
+                <div style="border-top: 1px solid rgba(var(--ink-rgb,40,40,41),.14); padding: 14px 0 12px; transition: border-color .25s ease, padding-inline-start .25s ease;" style-hover="border-color: #f15d2a; padding-inline-start: 8px;">
+                  <h3 style="margin: 0 0 5px; font-size: 15px; font-weight: 600; color: var(--ink,#282829); letter-spacing: -.01em;">{{ sub.title }}</h3>
+                  <p style="margin: 0; font-size: 13px; line-height: 1.6; color: rgba(var(--ink-rgb,40,40,41),.72); text-wrap: pretty;">{{ sub.desc }}</p>
                 </div>
               </sc-for>
             </div>
@@ -1169,17 +1188,17 @@
         </div>
       </div>
     </section>
-    <section data-sv="6" data-ss-scope="" data-screen-label="Service 07" style="position: relative; height: {{ svH }}; background: #ffffff; color: #282829;">
+    <section data-sv="6" data-ss-scope="" data-screen-label="Service 07" style="position: relative; height: {{ svH }}; background: var(--paper,#ffffff); color: var(--ink,#282829);">
       <div data-lines="" style="position: {{ svPos }}; top: 0; min-height: {{ svInnerH }}; box-sizing: border-box; padding: clamp(84px, 11vh, 120px) 28px clamp(40px, 6vh, 64px); display: flex; align-items: center;">
         <div style="max-width: 1320px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 40px 56px; align-items: center;">
           <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0;">
             <h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600; text-wrap: balance;">{{ sv6.title }}</h2>
-            <p style="margin: 0; font-size: clamp(14.5px, 1.25vw, 16.5px); line-height: 1.65; color: rgba(40,40,41,.74); max-width: 54ch; text-wrap: pretty;">{{ sv6.body }}</p>
+            <p style="margin: 0; font-size: clamp(14.5px, 1.25vw, 16.5px); line-height: 1.65; color: rgba(var(--ink-rgb,40,40,41),.74); max-width: 54ch; text-wrap: pretty;">{{ sv6.body }}</p>
             <div data-ss-list="" style="display: flex; flex-direction: column; gap: 0; margin-top: 14px;">
               <sc-for list="{{ sv6.subServices }}" as="sub" hint-placeholder-count="3">
-                <div style="border-top: 1px solid rgba(40,40,41,.14); padding: 14px 0 12px; transition: border-color .25s ease, padding-inline-start .25s ease;" style-hover="border-color: #f15d2a; padding-inline-start: 8px;">
-                  <h3 style="margin: 0 0 5px; font-size: 15px; font-weight: 600; color: #282829; letter-spacing: -.01em;">{{ sub.title }}</h3>
-                  <p style="margin: 0; font-size: 13px; line-height: 1.6; color: rgba(40,40,41,.72); text-wrap: pretty;">{{ sub.desc }}</p>
+                <div style="border-top: 1px solid rgba(var(--ink-rgb,40,40,41),.14); padding: 14px 0 12px; transition: border-color .25s ease, padding-inline-start .25s ease;" style-hover="border-color: #f15d2a; padding-inline-start: 8px;">
+                  <h3 style="margin: 0 0 5px; font-size: 15px; font-weight: 600; color: var(--ink,#282829); letter-spacing: -.01em;">{{ sub.title }}</h3>
+                  <p style="margin: 0; font-size: 13px; line-height: 1.6; color: rgba(var(--ink-rgb,40,40,41),.72); text-wrap: pretty;">{{ sub.desc }}</p>
                 </div>
               </sc-for>
             </div>
@@ -1231,14 +1250,14 @@
         <div style="container-type: inline-size; width: 100%;"><h1 style="margin: 0; font-size: min(clamp(42px, 7vw, 116px), 10cqi); line-height: 1.06; letter-spacing: -.05em; font-weight: 600; max-width: 14ch; text-wrap: balance;">{{ tx.k21 }}</h1></div>
       </div>
     </section>
-    <section data-screen-label="Sectors intro" style="background: #ffffff; color: #282829; padding: clamp(70px, 10vh, 110px) 28px clamp(40px, 6vh, 64px);">
+    <section data-screen-label="Sectors intro" style="background: var(--paper,#ffffff); color: var(--ink,#282829); padding: clamp(70px, 10vh, 110px) 28px clamp(40px, 6vh, 64px);">
       <div style="max-width: 1320px; margin: 0 auto;">
-        <p class="tx-even" style="margin: 0; font-size: clamp(17px, 1.6vw, 22px); line-height: 1.7; letter-spacing: -.01em; font-weight: 500; max-width: none; text-wrap: wrap; color: #282829;">{{ tx.k24 }}</p>
+        <p class="tx-even" style="margin: 0; font-size: clamp(17px, 1.6vw, 22px); line-height: 1.7; letter-spacing: -.01em; font-weight: 500; max-width: none; text-wrap: wrap; color: var(--ink,#282829);">{{ tx.k24 }}</p>
       </div>
     </section>
-    <section data-screen-label="Sector rows" style="position: relative; background: #ffffff; color: #282829; padding: clamp(28px, 4vh, 48px) 0 clamp(72px, 10vh, 110px);">
+    <section data-screen-label="Sector rows" style="position: relative; background: var(--paper,#ffffff); color: var(--ink,#282829); padding: clamp(28px, 4vh, 48px) 0 clamp(72px, 10vh, 110px);">
       <sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
-        <div data-sector-name="{{ r.name }}" onMouseEnter="{{ r.on }}" onMouseLeave="{{ r.off }}" onClick="{{ r.tap }}" style="display: grid; grid-template-columns: {{ r.cols }}; align-items: center; border-top: 1px solid rgba(40,40,41,.1); background: {{ r.bgc }}; transition: background .35s ease; padding: 22px 0;">
+        <div data-sector-name="{{ r.name }}" onMouseEnter="{{ r.on }}" onMouseLeave="{{ r.off }}" onClick="{{ r.tap }}" style="display: grid; grid-template-columns: {{ r.cols }}; align-items: center; border-top: 1px solid rgba(var(--ink-rgb,40,40,41),.1); background: {{ r.bgc }}; transition: background .35s ease; padding: 22px 0;">
           <div style="padding: 12px clamp(20px, 3vw, 40px) 12px clamp(20px, 5.5vw, 80px); display: flex; flex-direction: column; gap: 8px; min-width: 0;">
             <h2 style="margin: 0; font-size: clamp(22px, 2vw, 26px); line-height: 1.2; font-weight: 600; letter-spacing: -.03em; color: {{ r.ink }}; transition: color .3s;">{{ r.name }}</h2>
             <p style="margin: 0; font-size: 14.5px; line-height: 1.65; color: {{ r.bodyInk }}; max-width: 48ch;">{{ r.body }}</p>
@@ -1248,7 +1267,7 @@
             <div data-orb="" style="position: absolute; top: 0; bottom: 0; left: 0; direction: ltr; display: flex; align-items: center; gap: {{ r.gap }}; padding-right: {{ r.gap }}; width: max-content; animation: {{ r.anim }}; animation-play-state: {{ r.play }}; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);">
               <sc-for list="{{ r.loop }}" as="c" hint-placeholder-count="6">
                 <div style="flex: 0 0 auto; background: transparent; border: none; box-shadow: none; height: {{ r.itemH }}; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">
-                  <div role="img" aria-label="{{ c.name }}" style="width: {{ c.w }}px; height: {{ c.h }}px; background: {{ c.bg }}; filter: {{ c.f }}; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; white-space: nowrap; color: #282829;">{{ c.txt }}</div>
+                  <div class="sec-logo" role="img" aria-label="{{ c.name }}" style="width: {{ c.w }}px; height: {{ c.h }}px; background: {{ c.bg }}; filter: {{ c.f }}; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; white-space: nowrap; color: var(--ink,#282829);">{{ c.txt }}</div>
                 </div>
               </sc-for>
             </div>
@@ -1276,7 +1295,7 @@
             <label style="position: relative; display: flex; align-items: center;">
               <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">{{ tx.k2 }}</span>
               <select onChange="{{ wkSvcChange }}" value="{{ wkSvc }}" style="appearance: none; -webkit-appearance: none; min-height: 40px; padding-block: 0; padding-inline: 16px 40px; border-radius: 99px; border: 1px solid {{ wkSvcBd }}; background: {{ wkSvcBg }}; color: {{ wkSvcFg }}; font: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer; max-width: min(320px, 80vw);">
-                <sc-for list="{{ wkSvcOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}" style="color: #282829; background: #ffffff;">{{ o.label }}</option></sc-for>
+                <sc-for list="{{ wkSvcOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}" style="color: var(--ink,#282829); background: var(--paper,#ffffff);">{{ o.label }}</option></sc-for>
               </select>
               <span aria-hidden="true" style="position: absolute; inset-inline-end: 16px; pointer-events: none; font-size: 12px; color: {{ wkSvcFg }};">▾</span>
             </label>
@@ -1288,13 +1307,13 @@
     <section data-screen-label="Work gallery" data-reveal-early="" style="background: #282829; padding: 0 28px 110px;">
       <div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(280px, min(34vw, calc(100svh - 454px)), 500px); gap: 14px;">
         <sc-for list="{{ wkTiles }}" as="c" hint-placeholder-count="6">
-          <button type="button" class="wk-tile" onClick="{{ c.open }}" aria-label="Open {{ c.name }}" style="grid-column: span {{ c.span }}; position: relative; overflow: hidden; border: 0; padding: 0; border-radius: 22px; background: #ffffff; color: #282829; font: inherit; text-align: start; cursor: pointer;">
+          <button type="button" class="wk-tile" onClick="{{ c.open }}" aria-label="Open {{ c.name }}" style="grid-column: span {{ c.span }}; position: relative; overflow: hidden; border: 0; padding: 0; border-radius: 22px; background: var(--paper,#ffffff); color: var(--ink,#282829); font: inherit; text-align: start; cursor: pointer;">
             <span class="wk-img" style="position: absolute; inset: 21% 22% 32%; display: block; background-image: url({{ c.logo }}); background-size: contain; background-repeat: no-repeat; background-position: center;"></span>
-            <span style="position: absolute; top: 20px; inset-inline: 20px; display: flex; justify-content: space-between; align-items: center; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase;"><span>{{ c.meta }}</span><span class="wk-go" style="width: 40px; height: 40px; border-radius: 99px; background: rgba(40,40,41,.08); display: flex; align-items: center; justify-content: center; font-size: 16px; letter-spacing: 0;">↗</span></span>
+            <span style="position: absolute; top: 20px; inset-inline: 20px; display: flex; justify-content: space-between; align-items: center; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase;"><span>{{ c.meta }}</span><span class="wk-go" style="width: 40px; height: 40px; border-radius: 99px; background: rgba(var(--ink-rgb,40,40,41),.08); display: flex; align-items: center; justify-content: center; font-size: 16px; letter-spacing: 0;">↗</span></span>
             <span style="position: absolute; bottom: 22px; inset-inline: 22px; display: flex; flex-direction: column; gap: 12px;">
               <span style="font-size: clamp(22px, 2.2vw, 32px); font-weight: 600; letter-spacing: -.035em; line-height: 1.1;">{{ c.name }}</span>
               <span class="wk-meta" style="display: flex; flex-wrap: wrap; gap: 8px 22px;">
-                <sc-for list="{{ c.top }}" as="m" hint-placeholder-count="2"><span style="display: flex; align-items: baseline; gap: 8px;"><b style="font-size: 20px; font-weight: 600; letter-spacing: -.03em; color: #f15d2a;">{{ m.value }}</b><span style="font-size: 12.5px; color: rgba(40,40,41,.66);">{{ m.label }}</span></span></sc-for>
+                <sc-for list="{{ c.top }}" as="m" hint-placeholder-count="2"><span style="display: flex; align-items: baseline; gap: 8px;"><b style="font-size: 20px; font-weight: 600; letter-spacing: -.03em; color: #f15d2a;">{{ m.value }}</b><span style="font-size: 12.5px; color: rgba(var(--ink-rgb,40,40,41),.66);">{{ m.label }}</span></span></sc-for>
               </span>
             </span>
           </button>
@@ -1306,29 +1325,29 @@
     </section>
     <sc-if value="{{ wkIsOpen }}" hint-placeholder-val="{{ false }}">
     <div role="dialog" aria-modal="true" aria-label="{{ wkCur.name }}" style="position: fixed; inset: 0; z-index: 200; background: rgba(20,20,21,.86); display: flex; align-items: center; justify-content: center; padding: clamp(12px, 3vw, 36px); animation: wk-in .35s ease both;" onClick="{{ wkBackdrop }}">
-      <div data-wk-panel="" style="position: relative; width: min(1240px, 100%); max-height: 100%; overflow: auto; border-radius: 26px; background: #ffffff; color: #282829; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); animation: wk-up .55s cubic-bezier(.23,1,.32,1) both;">
-        <div style="position: relative; min-height: 320px; background-color: #ffffff; border-inline-end: 1px solid rgba(40,40,41,.1); background-image: url({{ wkCur.logo }}); background-size: min(62%, 360px) auto; background-repeat: no-repeat; background-position: center;">
+      <div data-wk-panel="" style="position: relative; width: min(1240px, 100%); max-height: 100%; overflow: auto; border-radius: 26px; background: var(--paper,#ffffff); color: var(--ink,#282829); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); animation: wk-up .55s cubic-bezier(.23,1,.32,1) both;">
+        <div class="wk-logo" style="position: relative; min-height: 320px; background-color: var(--paper,#ffffff); border-inline-end: 1px solid rgba(var(--ink-rgb,40,40,41),.1); background-image: url({{ wkCur.logo }}); background-size: min(62%, 360px) auto; background-repeat: no-repeat; background-position: center;">
         </div>
         <div style="padding: clamp(24px, 3.4vw, 48px); display: flex; flex-direction: column; gap: 20px; min-width: 0;">
           <div style="display: flex; justify-content: flex-end; align-items: center; gap: 12px;">
-            <button type="button" aria-label="{{ tx.k84 }}" onClick="{{ wkClose }}" style="width: 44px; height: 44px; border-radius: 99px; border: 1px solid rgba(40,40,41,.2); background: transparent; color: #282829; font: inherit; font-size: 18px; cursor: pointer; transition: background .25s ease, color .25s ease, border-color .25s ease;" style-hover="background: #282829; color: #ffffff; border-color: #282829;">✕</button>
+            <button type="button" aria-label="{{ tx.k84 }}" onClick="{{ wkClose }}" style="width: 44px; height: 44px; border-radius: 99px; border: 1px solid rgba(var(--ink-rgb,40,40,41),.2); background: transparent; color: var(--ink,#282829); font: inherit; font-size: 18px; cursor: pointer; transition: background .25s ease, color .25s ease, border-color .25s ease;" style-hover="background: var(--inv,#282829); color: var(--inv-fg,#ffffff); border-color: var(--ink,#282829);">✕</button>
           </div>
           <div data-wk-sw="" style="display: flex; flex-direction: column; gap: 18px;">
-            <p style="margin: 0; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .12em; line-height: 1.6; color: rgba(40,40,41,.62);">{{ wkCur.role }}</p>
+            <p style="margin: 0; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .12em; line-height: 1.6; color: rgba(var(--ink-rgb,40,40,41),.62);">{{ wkCur.role }}</p>
             <h2 style="margin: 0; font-size: clamp(28px, 2.8vw, 42px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600;">{{ wkCur.name }}</h2>
-            <p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: rgba(40,40,41,.76); max-width: 60ch; text-align: justify; text-justify: inter-word;">{{ wkCur.body }}</p>
+            <p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: rgba(var(--ink-rgb,40,40,41),.76); max-width: 60ch; text-align: justify; text-justify: inter-word;">{{ wkCur.body }}</p>
             <sc-if value="{{ wkCur.hasMetrics }}">
-            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: rgba(40,40,41,.14); border-radius: 14px; overflow: hidden;">
-              <sc-for list="{{ wkCur.metrics }}" as="m" hint-placeholder-count="4"><div style="background: #fff; padding: 16px 18px;"><div style="font-size: clamp(22px, 2vw, 28px); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; color: #f15d2a; font-variant-numeric: tabular-nums;">{{ m.value }}</div><div style="margin-top: 6px; font-size: 12.5px; color: rgba(40,40,41,.62);">{{ m.label }}</div></div></sc-for>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: rgba(var(--ink-rgb,40,40,41),.14); border-radius: 14px; overflow: hidden;">
+              <sc-for list="{{ wkCur.metrics }}" as="m" hint-placeholder-count="4"><div style="background: var(--paper,#fff); padding: 16px 18px;"><div style="font-size: clamp(22px, 2vw, 28px); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; color: #f15d2a; font-variant-numeric: tabular-nums;">{{ m.value }}</div><div style="margin-top: 6px; font-size: 12.5px; color: rgba(var(--ink-rgb,40,40,41),.62);">{{ m.label }}</div></div></sc-for>
             </div>
             </sc-if>
             <div style="display: flex; flex-wrap: wrap; gap: 7px;">
-              <sc-for list="{{ wkCur.services }}" as="sv" hint-placeholder-count="4"><span style="border: 1px solid rgba(40,40,41,.2); border-radius: 99px; padding: 7px 12px; font-size: 12.5px; font-weight: 500;">{{ sv }}</span></sc-for>
+              <sc-for list="{{ wkCur.services }}" as="sv" hint-placeholder-count="4"><span style="border: 1px solid rgba(var(--ink-rgb,40,40,41),.2); border-radius: 99px; padding: 7px 12px; font-size: 12.5px; font-weight: 500;">{{ sv }}</span></sc-for>
             </div>
           </div>
-          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid rgba(40,40,41,.12); padding-top: 18px;">
-            <button type="button" onClick="{{ wkPrev }}" style="min-height: 44px; padding: 0 18px; border-radius: 99px; border: 1px solid rgba(40,40,41,.2); background: transparent; color: #282829; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: background .25s ease, color .25s ease;" style-hover="background: #282829; color: #ffffff;">{{ wkPrevGlyph }} {{ tx.k93 }}</button>
-            <button type="button" onClick="{{ wkNext }}" style="min-height: 44px; padding: 0 18px; border-radius: 99px; border: 0; background: #f15d2a; color: #fff; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: background .25s ease;" style-hover="background: #282829;">{{ tx.k94 }} {{ wkNextGlyph }}</button>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid rgba(var(--ink-rgb,40,40,41),.12); padding-top: 18px;">
+            <button type="button" onClick="{{ wkPrev }}" style="min-height: 44px; padding: 0 18px; border-radius: 99px; border: 1px solid rgba(var(--ink-rgb,40,40,41),.2); background: transparent; color: var(--ink,#282829); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: background .25s ease, color .25s ease;" style-hover="background: var(--inv,#282829); color: var(--inv-fg,#ffffff);">{{ wkPrevGlyph }} {{ tx.k93 }}</button>
+            <button type="button" onClick="{{ wkNext }}" style="min-height: 44px; padding: 0 18px; border-radius: 99px; border: 0; background: #f15d2a; color: #fff; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: background .25s ease;" style-hover="background: var(--inv,#282829); color: var(--inv-fg,#ffffff);">{{ tx.k94 }} {{ wkNextGlyph }}</button>
           </div>
         </div>
       </div>
@@ -1351,7 +1370,7 @@
         <h1 style="margin: 0; max-width: 14ch; font-size: clamp(40px, 6.4vw, 98px); line-height: 1.08; letter-spacing: -.045em; font-weight: 600; text-wrap: balance;">{{ tx.k31 }}</h1>
       </div>
     </section>
-    <section data-ab-words="" style="position: relative; background: #ffffff; color: #282829; padding: clamp(72px, 9vh, 108px) 28px;">
+    <section data-ab-words="" style="position: relative; background: var(--paper,#ffffff); color: var(--ink,#282829); padding: clamp(72px, 9vh, 108px) 28px;">
       <div style="margin: 0 auto; max-width: 1060px; width: 100%; box-sizing: border-box;">
         <sc-for list="{{ abParagraphs }}" as="para" hint-placeholder-count="3">
           <p style="margin: 0 0 26px; font-size: clamp(18px, 1.75vw, 25px); line-height: 1.85; letter-spacing: -.015em; font-weight: 500; text-align: start; text-wrap: pretty;">
@@ -1378,7 +1397,7 @@
         </ul>
       </div>
     </section>
-    <section id="about-history" data-a="" data-screen-label="History timeline" style="position: relative; overflow: hidden; background: #ffffff; color: #282829; padding: 100px 0 90px;">
+    <section id="about-history" data-a="" data-screen-label="History timeline" style="position: relative; overflow: hidden; background: var(--paper,#ffffff); color: var(--ink,#282829); padding: 100px 0 90px;">
       <svg data-a-svg="" aria-hidden="true" style="position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none;">
         <defs>
           <filter id="a-feather" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"></feGaussianBlur></filter>
@@ -1394,24 +1413,24 @@
       <div style="position: relative; z-index: 2; max-width: 1000px; margin: 0 auto 12vh; padding: 0 28px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px;">
         <p style="margin: 0; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #f15d2a;">{{ tx.k53 }}</p>
         <div style="container-type: inline-size; width: 100%;"><h2 style="margin: 0 auto; max-width: 18ch; font-size: clamp(32px, 4.4vw, 60px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600; text-wrap: balance;">{{ tx.k55 }}</h2></div>
-        <p style="margin: 0; max-width: 56ch; font-size: 16.5px; line-height: 1.75; color: rgba(40,40,41,.72); text-wrap: pretty;">
+        <p style="margin: 0; max-width: 56ch; font-size: 16.5px; line-height: 1.75; color: rgba(var(--ink-rgb,40,40,41),.72); text-wrap: pretty;">
           <sc-for list="{{ abHistoryBriefTokens }}" as="tk" hint-placeholder-count="6"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: 1.05em; width: auto; vertical-align: -.2em; margin-inline: .18em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for>
         </p>
-        <span data-a-node="" style="margin-top: 12px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #f15d2a; background: #ffffff;"></span>
+        <span data-a-node="" style="margin-top: 12px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #f15d2a; background: var(--paper,#ffffff);"></span>
       </div>
       <div style="position: relative; max-width: 1320px; margin: 0 auto; padding: 0 28px; display: flex; flex-direction: column; gap: 18vh;">
         <sc-for list="{{ timeline }}" as="m" hint-placeholder-count="8">
           <div data-a-mile="" style="position: relative; z-index: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 40px 72px; align-items: center;">
             <div data-a-txt="" style="display: flex; flex-direction: column; gap: 16px; opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform 1s cubic-bezier(.23,1,.32,1);">
               <div style="display: flex; align-items: center; gap: 18px;">
-                <span data-a-node="" style="flex: 0 0 auto; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #f15d2a; background: #ffffff;"></span>
-                <span style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: rgba(40,40,41,.6);">{{ tx.kChapter }} {{ m.num }}</span>
+                <span data-a-node="" style="flex: 0 0 auto; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #f15d2a; background: var(--paper,#ffffff);"></span>
+                <span style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: rgba(var(--ink-rgb,40,40,41),.6);">{{ tx.kChapter }} {{ m.num }}</span>
               </div>
               <span style="font-size: clamp(72px, 10vw, 150px); font-weight: 600; letter-spacing: -.055em; line-height: 1.06; color: #f15d2a; font-variant-numeric: tabular-nums;">{{ m.year }}</span>
               <h2 style="margin: 0; font-size: clamp(26px, 2.6vw, 40px); font-weight: 600; letter-spacing: -.035em; line-height: 1.15; max-width: 18ch;">
                 <sc-for list="{{ m.titleTokens }}" as="tk" hint-placeholder-count="4"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: .92em; width: auto; vertical-align: -.16em; margin-inline: .14em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for>
               </h2>
-              <p style="margin: 0; max-width: 100%; font-size: 16px; line-height: 1.75; color: rgba(40,40,41,.74);">
+              <p style="margin: 0; max-width: 100%; font-size: 16px; line-height: 1.75; color: rgba(var(--ink-rgb,40,40,41),.74);">
                 <sc-for list="{{ m.bodyTokens }}" as="tk" hint-placeholder-count="4"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: 1.05em; width: auto; vertical-align: -.2em; margin-inline: .16em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for>
               </p>
             </div>
@@ -1422,7 +1441,7 @@
         </sc-for>
       </div>
       <div style="position: relative; z-index: 2; max-width: 900px; margin: 90px auto 0; padding: 0 28px; display: flex; justify-content: center;">
-        <a href="#/leadership" onClick="{{ goLeadership }}" style="display: inline-flex; align-items: center; gap: 12px; background: #282829; color: #ffffff; font-size: 15px; font-weight: 600; padding: 16px 28px; border-radius: 99px; text-decoration: none; transition: background .3s ease, transform .35s ease;" style-hover="background: #f15d2a; color: #fff; transform: translateY(-3px);">
+        <a href="#/leadership" onClick="{{ goLeadership }}" style="display: inline-flex; align-items: center; gap: 12px; background: var(--inv,#282829); color: var(--inv-fg,#ffffff); font-size: 15px; font-weight: 600; padding: 16px 28px; border-radius: 99px; text-decoration: none; transition: background .3s ease, transform .35s ease;" style-hover="background: #f15d2a; color: #fff; transform: translateY(-3px);">
           <span>{{ tx.k58 }}</span>
           <span>{{ arrow }}</span>
         </a>
@@ -1441,7 +1460,7 @@
             <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0 0 24px;">{{ tx.k42 }}</p>
             <h1 style="font-size: clamp(40px, 6.2vw, 96px); line-height: 1.06; letter-spacing: -.045em; font-weight: 600; margin: 0; max-width: 14ch; text-wrap: balance;">{{ tx.k43 }}</h1>
           </div>
-          <p class="tx-even" style="margin: 0; font-size: 16.5px; line-height: 1.85; color: rgba(255,255,255,.78); max-width: 60ch;">
+          <p class="tx-even" style="margin: 0; font-size: 16.5px; line-height: 1.85; color: rgba(var(--ink-rgb,40,40,41),.78); max-width: 60ch;">
             <sc-for list="{{ storiesIntroTokens }}" as="tk" hint-placeholder-count="6"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: 1.05em; width: auto; vertical-align: -.2em; margin-inline: .18em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for>
           </p>
         </div>
@@ -1470,31 +1489,31 @@
       </nav>
     </section>
     <sc-for list="{{ stories }}" as="st" hint-placeholder-count="2">
-      <section data-st="" tabindex="-1" aria-label="{{ st.client }}" data-screen-label="Story {{ st.client }}" style="position: relative; background: #282829; color: #ffffff; padding: clamp(72px, 11vh, 120px) 28px; border-top: 1px solid rgba(255,255,255,.12);">
+      <section data-st="" tabindex="-1" aria-label="{{ st.client }}" data-screen-label="Story {{ st.client }}" style="position: relative; background: var(--paper,#ffffff); color: var(--ink,#282829); padding: clamp(72px, 11vh, 120px) 28px; border-top: 1px solid rgba(var(--ink-rgb,40,40,41),.12);">
         <div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 40px 72px; align-items: start;">
           <div data-g="rise" style="position: sticky; top: 108px; display: flex; flex-direction: column; gap: 22px;">
             <sc-if value="{{ st.logo }}">
-              <img src="{{ st.logo }}" alt="" width="{{ st.lw }}" height="{{ st.lh }}" style="max-width: 100%; height: auto; object-fit: contain; display: block; align-self: flex-start; filter: brightness(0) invert(1); opacity: .92;" loading="lazy">
+              <img class="st-logo" src="{{ st.logo }}" alt="" width="{{ st.lw }}" height="{{ st.lh }}" style="max-width: 100%; height: auto; object-fit: contain; display: block; align-self: flex-start; opacity: .92;" loading="lazy">
             </sc-if>
-            <p style="margin: 0; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; line-height: 1.6; color: rgba(255,255,255,.6);">{{ st.client }}</p>
+            <p style="margin: 0; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; line-height: 1.6; color: rgba(var(--ink-rgb,40,40,41),.6);">{{ st.client }}</p>
             <div>
               <div style="display: flex; align-items: baseline; font-size: clamp(72px, 10vw, 148px); font-weight: 600; letter-spacing: -.055em; line-height: 1; color: #f15d2a; font-variant-numeric: tabular-nums;"><span data-st-num="" data-to="{{ st.to }}" data-from="{{ st.from }}"></span><span>{{ st.suf }}</span></div>
-              <p style="margin: 10px 0 0; font-size: 16.5px; line-height: 1.5; color: rgba(255,255,255,.78); max-width: 28ch;">{{ st.statLabel }}</p>
+              <p style="margin: 10px 0 0; font-size: 16.5px; line-height: 1.5; color: rgba(var(--ink-rgb,40,40,41),.78); max-width: 28ch;">{{ st.statLabel }}</p>
             </div>
           </div>
           <div data-g="rise" style="display: flex; flex-direction: column; gap: 28px; min-width: 0;">
-            <h2 style="margin: 0; font-size: clamp(26px, 2.8vw, 42px); line-height: 1.25; letter-spacing: -.025em; font-weight: 600; text-wrap: balance; color: #ffffff;">{{ st.title }}</h2>
-            <p style="margin: 0; font-size: clamp(18px, 1.75vw, 23px); line-height: 1.65; letter-spacing: -.015em; font-weight: 500; text-wrap: pretty; color: #ffffff;">
+            <h2 style="margin: 0; font-size: clamp(26px, 2.8vw, 42px); line-height: 1.25; letter-spacing: -.025em; font-weight: 600; text-wrap: balance; color: var(--ink,#282829);">{{ st.title }}</h2>
+            <p style="margin: 0; font-size: clamp(18px, 1.75vw, 23px); line-height: 1.65; letter-spacing: -.015em; font-weight: 500; text-wrap: pretty; color: var(--ink,#282829);">
               <sc-for list="{{ st.leadTokens }}" as="tk" hint-placeholder-count="4"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: 1em; width: auto; vertical-align: -.18em; margin-inline: .15em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for>
             </p>
-            <p style="margin: 0; font-size: 16px; line-height: 1.85; color: rgba(255,255,255,.74); max-width: 62ch; text-wrap: pretty;">
+            <p style="margin: 0; font-size: 16px; line-height: 1.85; color: rgba(var(--ink-rgb,40,40,41),.74); max-width: 62ch; text-wrap: pretty;">
               <sc-for list="{{ st.restTokens }}" as="tk" hint-placeholder-count="4"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: 1.05em; width: auto; vertical-align: -.2em; margin-inline: .15em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for>
             </p>
             <div style="padding-top: 8px;">
-              <p style="margin: 0 0 14px; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.55);">{{ tx.k45 }}</p>
+              <p style="margin: 0 0 14px; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: rgba(var(--ink-rgb,40,40,41),.55);">{{ tx.k45 }}</p>
               <div style="display: flex; flex-wrap: wrap; gap: 10px;">
                 <sc-for list="{{ st.svc }}" as="sv" hint-placeholder-count="6">
-                  <span style="padding: 9px 16px; border: 1px solid rgba(255,255,255,.2); border-radius: 99px; background: transparent; font-size: 14px; font-weight: 500; color: #ffffff; transition: border-color .25s ease, color .25s ease;" style-hover="border-color: #f15d2a; color: #f15d2a;">{{ sv.t }}</span>
+                  <span style="padding: 9px 16px; border: 1px solid rgba(var(--ink-rgb,40,40,41),.2); border-radius: 99px; background: transparent; font-size: 14px; font-weight: 500; color: var(--ink,#282829); transition: border-color .25s ease, color .25s ease;" style-hover="border-color: #f15d2a; color: #f15d2a;">{{ sv.t }}</span>
                 </sc-for>
               </div>
             </div>
@@ -1502,7 +1521,7 @@
         </div>
       </section>
     </sc-for>
-    <section id="stories-awards" data-screen-label="Stories Awards" style="background: #282829; color: #ffffff; padding: clamp(80px, 12vh, 130px) 28px;">
+    <section id="stories-awards" data-screen-label="Stories Awards" style="background: var(--paper,#ffffff); color: var(--ink,#282829); padding: clamp(80px, 12vh, 130px) 28px;">
       <div style="max-width: 1320px; margin: 0 auto;">
         <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; margin-bottom: 52px;">
           <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ t.awardsKicker }}</p>
@@ -1510,13 +1529,13 @@
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px;">
           <sc-for list="{{ awardRows }}" as="a" hint-placeholder-count="4">
-            <article style="background: #1f1f21; border: 1px solid rgba(255,255,255,.1); border-radius: 22px; padding: 34px 26px 30px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; transition: transform .35s ease, border-color .35s ease;" style-hover="transform: translateY(-6px); border-color: #f15d2a;">
+            <article style="background: var(--p4,#f6f5f3); border: 1px solid rgba(var(--ink-rgb,40,40,41),.1); border-radius: 22px; padding: 34px 26px 30px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; transition: transform .35s ease, border-color .35s ease;" style-hover="transform: translateY(-6px); border-color: #f15d2a;">
               <div style="width: 130px; height: 156px; display: flex; align-items: center; justify-content: center;">
-                <img src="{{ a.img }}" alt="{{ a.title }}" loading="lazy" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; filter: drop-shadow(0 18px 26px rgba(0,0,0,.55));">
+                <img src="{{ a.img }}" alt="{{ a.title }}" loading="lazy" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; filter: drop-shadow(0 18px 26px rgba(0,0,0,var(--aw-sh,.22)));">
               </div>
               <span style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: #f15d2a; font-weight: 600;">{{ a.subtitle }}</span>
-              <h3 style="margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600; color: #ffffff;">{{ a.title }}</h3>
-              <p style="margin: 0; font-size: 14px; line-height: 1.65; color: rgba(255,255,255,.72);">{{ a.body }}</p>
+              <h3 style="margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600; color: var(--ink,#282829);">{{ a.title }}</h3>
+              <p style="margin: 0; font-size: 14px; line-height: 1.65; color: rgba(var(--ink-rgb,40,40,41),.72);">{{ a.body }}</p>
             </article>
           </sc-for>
         </div>
@@ -1573,16 +1592,16 @@
       <div class="ct3-top">
         <div style="display: flex; flex-direction: column; gap: 20px;">
           <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #2f7d72; margin: 0;">{{ tx.k62 }}</p>
-          <h1 id="ct-title" data-reveal="" style="font-size: clamp(40px, 5.8vw, 84px); line-height: 1.06; letter-spacing: -.045em; font-weight: 600; margin: 0; max-width: 12ch; color: #282829;">{{ tx.k63 }}</h1>
+          <h1 id="ct-title" data-reveal="" style="font-size: clamp(40px, 5.8vw, 84px); line-height: 1.06; letter-spacing: -.045em; font-weight: 600; margin: 0; max-width: 12ch; color: var(--ink,#282829);">{{ tx.k63 }}</h1>
         </div>
         <div class="ct3-soc">
-          <span style="font-size: 14px; color: rgba(40,40,41,.62);">{{ tx.k71 }}</span>
+          <span style="font-size: 14px; color: rgba(var(--ink-rgb,40,40,41),.62);">{{ tx.k71 }}</span>
           <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <a href="https://www.instagram.com/tactsa/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(40,40,41,.28); border-radius: 99px; color: #282829; transition: all .25s;" style-hover="background: #f15d2a; border-color: #f15d2a; color: #fff; transform: translateY(-3px);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="width: 18px; height: 18px; display: block; flex: 0 0 18px;"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"></circle></svg></a>
-            <a href="https://www.linkedin.com/company/tact-digital-communication/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(40,40,41,.28); border-radius: 99px; color: #282829; transition: all .25s;" style-hover="background: #f15d2a; border-color: #f15d2a; color: #fff; transform: translateY(-3px);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="width: 18px; height: 18px; display: block; flex: 0 0 18px;"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M7.3 10.4v6.3M7.3 7.6v.1"></path><path d="M11.4 16.7v-6.3M11.4 13.2c0-1.6 1-2.6 2.4-2.6s2.5 1 2.5 2.7v3.4"></path></svg></a>
-            <a href="https://x.com/tactSA" target="_blank" rel="noopener" aria-label="X" title="X" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(40,40,41,.28); border-radius: 99px; color: #282829; transition: all .25s;" style-hover="background: #f15d2a; border-color: #f15d2a; color: #fff; transform: translateY(-3px);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="width: 18px; height: 18px; display: block; flex: 0 0 18px;"><path d="M4 4l16 16M20 4L4 20"></path></svg></a>
-            <a href="https://www.tiktok.com/@tactsa" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(40,40,41,.28); border-radius: 99px; color: #282829; transition: all .25s;" style-hover="background: #f15d2a; border-color: #f15d2a; color: #fff; transform: translateY(-3px);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="width: 18px; height: 18px; display: block; flex: 0 0 18px;"><path d="M13.5 3v10.8a3.6 3.6 0 11-3.6-3.6"></path><path d="M13.5 3c.4 2.6 2 4.2 4.6 4.4"></path></svg></a>
-            <a href="https://www.youtube.com/@tactsa" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(40,40,41,.28); border-radius: 99px; color: #282829; transition: all .25s;" style-hover="background: #f15d2a; border-color: #f15d2a; color: #fff; transform: translateY(-3px);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="width: 18px; height: 18px; display: block; flex: 0 0 18px;"><rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect><path d="M10 9.3v5.4l4.6-2.7z"></path></svg></a>
+            <a href="https://www.instagram.com/tactsa/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(var(--ink-rgb,40,40,41),.28); border-radius: 99px; color: var(--ink,#282829); transition: all .25s;" style-hover="background: #f15d2a; border-color: #f15d2a; color: #fff; transform: translateY(-3px);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="width: 18px; height: 18px; display: block; flex: 0 0 18px;"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"></circle></svg></a>
+            <a href="https://www.linkedin.com/company/tact-digital-communication/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(var(--ink-rgb,40,40,41),.28); border-radius: 99px; color: var(--ink,#282829); transition: all .25s;" style-hover="background: #f15d2a; border-color: #f15d2a; color: #fff; transform: translateY(-3px);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="width: 18px; height: 18px; display: block; flex: 0 0 18px;"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M7.3 10.4v6.3M7.3 7.6v.1"></path><path d="M11.4 16.7v-6.3M11.4 13.2c0-1.6 1-2.6 2.4-2.6s2.5 1 2.5 2.7v3.4"></path></svg></a>
+            <a href="https://x.com/tactSA" target="_blank" rel="noopener" aria-label="X" title="X" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(var(--ink-rgb,40,40,41),.28); border-radius: 99px; color: var(--ink,#282829); transition: all .25s;" style-hover="background: #f15d2a; border-color: #f15d2a; color: #fff; transform: translateY(-3px);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="width: 18px; height: 18px; display: block; flex: 0 0 18px;"><path d="M4 4l16 16M20 4L4 20"></path></svg></a>
+            <a href="https://www.tiktok.com/@tactsa" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(var(--ink-rgb,40,40,41),.28); border-radius: 99px; color: var(--ink,#282829); transition: all .25s;" style-hover="background: #f15d2a; border-color: #f15d2a; color: #fff; transform: translateY(-3px);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="width: 18px; height: 18px; display: block; flex: 0 0 18px;"><path d="M13.5 3v10.8a3.6 3.6 0 11-3.6-3.6"></path><path d="M13.5 3c.4 2.6 2 4.2 4.6 4.4"></path></svg></a>
+            <a href="https://www.youtube.com/@tactsa" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(var(--ink-rgb,40,40,41),.28); border-radius: 99px; color: var(--ink,#282829); transition: all .25s;" style-hover="background: #f15d2a; border-color: #f15d2a; color: #fff; transform: translateY(-3px);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="width: 18px; height: 18px; display: block; flex: 0 0 18px;"><rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect><path d="M10 9.3v5.4l4.6-2.7z"></path></svg></a>
           </div>
         </div>
       </div>
@@ -1610,7 +1629,7 @@
               <textarea class="ct3-input" rows="5" placeholder="{{ tx.k91 }}" style="resize: vertical; min-height: 132px; line-height: 1.7;"></textarea>
             </label>
             <div class="ct3-full">
-              <button type="button" style="border: 0; background: #282829; color: #ffffff; font-family: inherit; font-size: 15px; font-weight: 600; padding: 16px 28px; border-radius: 99px; cursor: pointer; transition: background .2s, transform .2s;" style-hover="background: #f15d2a; transform: translateY(-2px);">{{ tx.k67 }}</button>
+              <button type="button" style="border: 0; background: var(--inv,#282829); color: var(--inv-fg,#ffffff); font-family: inherit; font-size: 15px; font-weight: 600; padding: 16px 28px; border-radius: 99px; cursor: pointer; transition: background .2s, transform .2s;" style-hover="background: #f15d2a; transform: translateY(-2px);">{{ tx.k67 }}</button>
             </div>
           </div>
         </div>
@@ -1633,30 +1652,30 @@
 
     <section style="max-width: 1320px; margin: 0 auto; padding: 56px 28px 90px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 56px; align-items: start;">
       <nav style="display: flex; flex-direction: column;">
-        <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: rgba(40,40,41,.62); margin: 0 0 16px;">{{ tx.k72 }}</p>
+        <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: rgba(var(--ink-rgb,40,40,41),.62); margin: 0 0 16px;">{{ tx.k72 }}</p>
         <sc-for list="{{ legalNav }}" as="d" hint-placeholder-count="9">
           <button onClick="{{ d.go }}" style="border: 0; border-top: 1px solid {{ d.rule }}; background: transparent; color: {{ d.ink }}; opacity: {{ d.op }}; font-family: inherit; text-align: start; cursor: pointer; padding: 14px 0; padding-inline-start: {{ d.pad }}; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: baseline; transition: opacity .3s, color .3s, padding-inline-start .3s, border-color .3s;" style-hover="opacity: 1; padding-inline-start: 12px;">
             <span style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; opacity: .65;">{{ d.num }}</span>
             <span style="font-size: 15.5px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3;">{{ d.title }}</span>
           </button>
         </sc-for>
-        <div style="margin-top: 30px; border: 1px solid rgba(40,40,41,.18); border-radius: 12px; padding: 22px;">
+        <div style="margin-top: 30px; border: 1px solid rgba(var(--ink-rgb,40,40,41),.18); border-radius: 12px; padding: 22px;">
           <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #2f7d72; margin: 0 0 12px;">{{ tx.k73 }}</p>
-          <p style="margin: 0 0 14px; font-size: 13.5px; line-height: 1.7; color: rgba(40,40,41,.75);">{{ tx.k74 }}</p>
+          <p style="margin: 0 0 14px; font-size: 13.5px; line-height: 1.7; color: rgba(var(--ink-rgb,40,40,41),.75);">{{ tx.k74 }}</p>
           <a href="mailto:info@tact.sa" style="font-size: 16px; font-weight: 600; letter-spacing: -.01em;">info@tact.sa</a>
         </div>
       </nav>
 
       <article style="border-left: 3px solid #f15d2a; padding: 0 0 0 34px;">
-        <div style="background: #fff; border: 1px solid rgba(40,40,41,.16); border-radius: 12px; padding: 22px 24px; margin-bottom: 38px;">
+        <div style="background: var(--paper,#fff); border: 1px solid rgba(var(--ink-rgb,40,40,41),.16); border-radius: 12px; padding: 22px 24px; margin-bottom: 38px;">
           <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #2f7d72; margin: 0 0 10px;">{{ tx.k75 }}</p>
-          <p style="margin: 0; font-size: 15px; line-height: 1.7; color: rgba(40,40,41,.82);">{{ legalDoc.note }}</p>
+          <p style="margin: 0; font-size: 15px; line-height: 1.7; color: rgba(var(--ink-rgb,40,40,41),.82);">{{ legalDoc.note }}</p>
         </div>
         <div style="display: flex; flex-direction: column;">
           <sc-for list="{{ legalDoc.sections }}" as="s" hint-placeholder-count="8">
-            <div style="border-top: 1px solid rgba(40,40,41,.16); padding: 26px 0;">
+            <div style="border-top: 1px solid rgba(var(--ink-rgb,40,40,41),.16); padding: 26px 0;">
               <h2 style="margin: 0 0 12px; font-size: clamp(19px, 2vw, 24px); font-weight: 600; letter-spacing: -.025em; line-height: 1.25;">{{ s.h }}</h2>
-              <p style="margin: 0; font-size: 15.5px; line-height: 1.8; color: rgba(40,40,41,.78); max-width: 68ch;">{{ s.b }}</p>
+              <p style="margin: 0; font-size: 15.5px; line-height: 1.8; color: rgba(var(--ink-rgb,40,40,41),.78); max-width: 68ch;">{{ s.b }}</p>
             </div>
           </sc-for>
         </div>
@@ -1666,11 +1685,11 @@
   </sc-if>
 
 
-  <footer style="position: relative; background: #282829; color: rgba(255,255,255,.75); border-top: 4px solid #f15d2a; overflow: hidden;">
+  <footer class="th-keep" style="position: relative; background: #282829; color: rgba(255,255,255,.75); border-top: 4px solid #f15d2a; overflow: hidden;">
     <div onMouseMove="{{ magMove }}" onMouseLeave="{{ magLeave }}" style="position: relative; max-width: 1320px; margin: 0 auto; padding: clamp(72px, 10vw, 120px) 28px clamp(48px, 6vw, 72px); display: flex; flex-direction: column; gap: 40px; cursor: default;">
       <div dir="ltr" style="display: flex; justify-content: flex-start; width: 100%;"><svg ref="{{ ftrLogoRef }}" onMouseEnter="{{ logoHoverOn }}" onMouseLeave="{{ logoHoverOff }}" viewBox="0 0 157 41" role="img" aria-label="{{ tx.k76 }}" style="height: 44px; width: auto; display: block; overflow: visible; aspect-ratio: 157 / 41; color: #FFFFFF; transition: color .4s ease;"><sc-for list="{{ logoPaths }}" as="p" hint-placeholder-count="18"><path data-lw="{{ p.w }}" d="{{ p.d }}" fill="{{ p.f }}" style="stroke: {{ p.s }}; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-opacity: 0; stroke-linejoin: round;"></path></sc-for></svg></div>
       <h2 aria-label="{{ magLabel }}" style="margin: 0; font-size: clamp(48px, 7vw, 96px); line-height: 1.05; letter-spacing: -.05em; font-weight: 600; color: #ffffff; display: flex; flex-wrap: wrap; gap: 0 .26em;"><sc-for list="{{ magWords }}" as="w" hint-placeholder-count="4"><span style="display: inline-flex; white-space: nowrap;"><sc-for list="{{ w.chars }}" as="c" hint-placeholder-count="4"><span data-mag="" aria-hidden="true" style="display: inline-block; color: {{ c.ink }}; transition: transform .6s cubic-bezier(.34,1.4,.64,1);">{{ c.ch }}</span></sc-for></span></sc-for></h2>
-      <a href="#/contact" onClick="{{ goContact }}" style="align-self: flex-start; display: inline-flex; gap: 12px; background: #f15d2a; color: #fff; font-size: 15px; font-weight: 600; padding: 16px 26px; border-radius: 99px; transition: background .3s, color .3s;" style-hover="background: #ffffff; color: #282829;">{{ magCta }} <span>{{ arrow }}</span></a>
+      <a href="#/contact" onClick="{{ goContact }}" style="align-self: flex-start; display: inline-flex; gap: 12px; background: #f15d2a; color: #fff; font-size: 15px; font-weight: 600; padding: 16px 26px; border-radius: 99px; transition: background .3s, color .3s;" style-hover="background: var(--paper,#ffffff); color: var(--ink,#282829);">{{ magCta }} <span>{{ arrow }}</span></a>
     </div>
     <div style="position: relative; max-width: 1320px; margin: 0 auto; padding: 0 28px;">
       <nav aria-label="{{ t.pages }}" style="display: flex; flex-wrap: wrap; gap: 10px 0; align-items: center; border-top: 1px solid rgba(255,255,255,.16); border-bottom: 1px solid rgba(255,255,255,.16); padding: 22px 0;">
@@ -1709,6 +1728,7 @@
           <sc-for list="{{ legalQuick }}" as="q" hint-placeholder-count="3">
             <button onClick="{{ q.go }}" style="border: 0; background: transparent; color: rgba(255,255,255,.72); font-family: inherit; font-size: 12.5px; padding: 0; cursor: pointer; transition: color .25s;" style-hover="color: #f15d2a;">{{ q.title }}</button>
           </sc-for>
+          <button type="button" class="theme-sw" role="switch" aria-checked="{{ themeDarkOn }}" onClick="{{ toggleTheme }}"><span class="theme-sw-track" aria-hidden="true"></span><span>{{ themeDarkLabel }}</span></button>
           <button onClick="{{ backToTop }}" style="display: flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,.28); background: transparent; color: #ffffff; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; padding: 10px 16px; border-radius: 99px; cursor: pointer; transition: all .25s;" style-hover="background: #f15d2a; border-color: #f15d2a; color: #fff;">{{ t.top }} <span class="up-arw" style="font-size: 13px;"><i>↑</i></span></button>
         </div>
       </div>
@@ -3790,7 +3810,7 @@ class Component extends DCLogic {
     const kind = dv.getAttribute("data-dev");
     if (kind === "cal") {
       const cells = dv.querySelectorAll("[data-cal]"), k = Math.floor(p * cells.length); let n = 0;
-      cells.forEach((c, i) => { const t = c.getAttribute("data-t"), o = +(c.getAttribute("data-o") || i), on = o < k && t; if (on) n++; c.style.background = on ? (t === "p" ? "#f15d2a" : "#4cc0af") : "rgba(255,255,255,.06)"; c.style.color = on ? (t === "p" ? "#fff" : "#282829") : "transparent"; c.style.transform = on ? "scale(1)" : "scale(.86)"; });
+      cells.forEach((c, i) => { const t = c.getAttribute("data-t"), o = +(c.getAttribute("data-o") || i), on = o < k && t; if (on) n++; c.style.background = on ? (t === "p" ? "#f15d2a" : "#4cc0af") : "rgba(255,255,255,.06)"; c.style.color = on ? (t === "p" ? "#fff" : "var(--ink,#282829)") : "transparent"; c.style.transform = on ? "scale(1)" : "scale(.86)"; });
       const cn = dv.querySelector("[data-cal-n]"); if (cn) cn.textContent = n;
     } else if (kind === "type") {
       const pEl = dv.querySelector("[data-full]"), full = pEl.getAttribute("data-full") || "";
@@ -3807,7 +3827,7 @@ class Component extends DCLogic {
     } else if (kind === "chart") {
       dv.querySelector("[data-ch-reach]").style.strokeDashoffset = (1 - cl(p / .85)).toFixed(4);
       dv.querySelector("[data-ch-cost]").style.strokeDashoffset = (1 - cl(p / .85)).toFixed(4);
-      dv.querySelectorAll("[data-opt]").forEach((o, j) => { const on = p > .3 + j * .2; o.style.background = on ? "#4cc0af" : "rgba(255,255,255,.08)"; o.style.color = on ? "#282829" : "rgba(255,255,255,.5)"; });
+      dv.querySelectorAll("[data-opt]").forEach((o, j) => { const on = p > .3 + j * .2; o.style.background = on ? "#4cc0af" : "rgba(255,255,255,.08)"; o.style.color = on ? "var(--ink,#282829)" : "rgba(255,255,255,.5)"; });
     } else if (kind === "rep") {
       dv.querySelectorAll("[data-bar]").forEach((b, j) => { b.style.width = (+b.getAttribute("data-w") * cl((p - j * .08) / .6)).toFixed(1) + "%"; });
       const rc = dv.querySelector("[data-rec]"), on = p > .8;
@@ -4207,7 +4227,7 @@ class Component extends DCLogic {
         const hit = ev.some((k) => k[1] === d), fri = (off + d - 1) % 7 === 5;
         cells.push({ d, bg: hit ? "#f15d2a" : "transparent", ink: hit ? "#fff" : (fri ? "rgba(128,128,128,.9)" : "inherit"), fw: hit ? "600" : "400" });
       }
-      const cellsB = cells.map((c) => ({ ...c, bg: c.bg === "transparent" && c.d ? "#ffffff" : c.bg }));
+      const cellsB = cells.map((c) => ({ ...c, bg: c.bg === "transparent" && c.d ? "var(--paper,#ffffff)" : c.bg }));
       return { num: String(i + 1).padStart(2, "0"), name: M[i][0], hijri: M[i][2], cells, cellsB, events: ev.map((k) => ({ day: k[1] + " " + M[i][1], title: k[2] })), none: !ev.length };
     };
     return {
@@ -4267,9 +4287,9 @@ class Component extends DCLogic {
       aShift: (ar ? (Math.min(a, 9) * 396) : (-Math.min(a, 9) * 396)) + "px",
       aPrev: () => this.setState({ cpA: mod(a - 1) }), aNext: () => this.setState({ cpA: mod(a + 1) }),
       toApp: (e) => { if (e && e.preventDefault) e.preventDefault(); const el = document.getElementById("cal-app-a"); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" }); },
-      monthsA: M.map((_, i) => { const on = i === a; return { ...build(i), bg: on ? "#ffffff" : "#323234", ink: on ? "#282829" : "#ffffff", op: on ? "1" : ".82", rule: on ? "rgba(40,40,41,.14)" : "rgba(255,255,255,.14)", pick: () => this.setState({ cpA: i }) }; }),
+      monthsA: M.map((_, i) => { const on = i === a; return { ...build(i), bg: on ? "var(--paper,#ffffff)" : "#323234", ink: on ? "var(--ink,#282829)" : "#ffffff", op: on ? "1" : ".82", rule: on ? "rgba(var(--ink-rgb,40,40,41),.14)" : "rgba(255,255,255,.14)", pick: () => this.setState({ cpA: i }) }; }),
       ticksA: M.map((m, i) => ({ label: m[0], bg: i <= a ? "#f15d2a" : "rgba(255,255,255,.16)", pick: () => this.setState({ cpA: i }) })),
-      ticksB: M.map((m, i) => { const on = i === b; return { num: String(i + 1).padStart(2, "0"), short: m[0], bg: on ? "#282829" : "transparent", ink: on ? "#fff" : "#282829", bd: on ? "#282829" : "rgba(40,40,41,.16)", pick: () => this.setState({ b: i }) }; }),
+      ticksB: M.map((m, i) => { const on = i === b; return { num: String(i + 1).padStart(2, "0"), short: m[0], bg: on ? "#282829" : "transparent", ink: on ? "#fff" : "var(--ink,#282829)", bd: on ? "var(--ink,#282829)" : "rgba(var(--ink-rgb,40,40,41),.16)", pick: () => this.setState({ b: i }) }; }),
       pageB: [{ ...build(b), key: "m" + b, prevName: M[mod(b - 1)][0], nextName: M[mod(b + 1)][0] }],
       bPrev: () => this.setState((s) => ({ b: mod(s.b - 1) })), bNext: () => this.setState((s) => ({ b: mod(s.b + 1) })),
       rings: Array.from({ length: 16 }, (_, i) => i),
@@ -4281,7 +4301,7 @@ class Component extends DCLogic {
         let hijri = "";
         try { hijri = new Intl.DateTimeFormat(ar ? "ar-SA-u-ca-islamic-umalqura" : "en-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }).format(t).replace(/ AH$/, "").replace(/ هـ$/, "") + (ar ? " هـ" : ""); } catch (e) {}
         const cells = []; for (let j = 0; j < off; j++) cells.push({ d: "", bg: "transparent", ink: "inherit", fw: "400" });
-        for (let d = 1; d <= len; d++) cells.push({ d, bg: d === dd ? "#f15d2a" : "transparent", ink: d === dd ? "#fff" : (d < dd ? "rgba(40,40,41,.35)" : "#282829"), fw: d === dd ? "600" : "400" });
+        for (let d = 1; d <= len; d++) cells.push({ d, bg: d === dd ? "#f15d2a" : "transparent", ink: d === dd ? "#fff" : (d < dd ? "rgba(var(--ink-rgb,40,40,41),.35)" : "var(--ink,#282829)"), fw: d === dd ? "600" : "400" });
         return {
           day: String(dd).padStart(2, "0"),
           month: M[mi][0],
@@ -4487,7 +4507,7 @@ class Component extends DCLogic {
       goStoriesAwards: this.go("stories-awards"),
       goStories: this.go("stories"),
       calPieces: CAL_PIECES, calLetters: CAL_LETTERS, replayCal: () => this.replayCal(),
-      calMonths: CAL_MONTHS.map((m, i) => { const cur = new Date().getFullYear() === 2026 && new Date().getMonth() === i, sh = CAL_SHAPES[i], ring = sh[0] === "ring", hv = this.state.calHov === i; const base = { num: String(i + 1).padStart(2, "0"), name: ar ? m[1] : m[0], hijri: ar ? m[3] : m[2], day: ar ? m[5] : m[4], hasDay: !!m[4], bg: cur ? "#282829" : "#f15d2a", ink: "#fff", r: sh[2], br: ring ? "50%" : sh[0], sbg: ring ? "transparent" : (cur && sh[1] === "#282829" ? "#f15d2a" : sh[1]), bd: ring ? "3px solid " + (cur && sh[1] === "#282829" ? "#f15d2a" : sh[1]) : "0px solid transparent", enter: () => this.setState({ calHov: i }), leave: () => this.setState((st) => (st.calHov === i ? { calHov: null } : null)) }; return hv ? { ...base, bg: sh[1], ink: sh[1] === "#282829" ? "#fff" : "#282829", sbg: ring ? "transparent" : "#f15d2a", bd: ring ? "3px solid #f15d2a" : "0px solid transparent" } : base; }),
+      calMonths: CAL_MONTHS.map((m, i) => { const cur = new Date().getFullYear() === 2026 && new Date().getMonth() === i, sh = CAL_SHAPES[i], ring = sh[0] === "ring", hv = this.state.calHov === i; const base = { num: String(i + 1).padStart(2, "0"), name: ar ? m[1] : m[0], hijri: ar ? m[3] : m[2], day: ar ? m[5] : m[4], hasDay: !!m[4], bg: cur ? "#282829" : "#f15d2a", ink: "#fff", r: sh[2], br: ring ? "50%" : sh[0], sbg: ring ? "transparent" : (cur && sh[1] === "#282829" ? "#f15d2a" : sh[1]), bd: ring ? "3px solid " + (cur && sh[1] === "var(--ink,#282829)" ? "#f15d2a" : sh[1]) : "0px solid transparent", enter: () => this.setState({ calHov: i }), leave: () => this.setState((st) => (st.calHov === i ? { calHov: null } : null)) }; return hv ? { ...base, bg: sh[1], ink: sh[1] === "var(--ink,#282829)" ? "#fff" : "var(--ink,#282829)", sbg: ring ? "transparent" : "#f15d2a", bd: ring ? "3px solid #f15d2a" : "0px solid transparent" } : base; }),
       arrow: ar ? "←" : "→",
       setEn: this.setLang("en"), setAr: this.setLang("ar"),
       enBg: ar ? "transparent" : "#f15d2a",
@@ -4525,7 +4545,7 @@ class Component extends DCLogic {
       enPressed: ar ? "false" : "true",
       arPressed: ar ? "true" : "false",
       heroDelay: (this._introAtLoad === undefined ? (this._introAtLoad = !!this.state.intro) : this._introAtLoad) ? "1.2s" : "0s",
-      barBorder: this.state.barStuck ? "rgba(40,40,41,.1)" : "transparent",
+      barBorder: this.state.barStuck ? "rgba(var(--ink-rgb,40,40,41),.1)" : "transparent",
       menuLabel: menuOpen ? TX.close : TX.menu,
       overlayOpen: compact && menuOpen,
       menuOpen: compact && menuOpen,
@@ -4548,7 +4568,7 @@ class Component extends DCLogic {
         railW: p === page ? "100%" : "0%",
         dotOp: p === page ? "1" : "0",
         bg: p === page ? "rgba(241,93,42,.12)" : "transparent",
-        fg: p === page ? "#f15d2a" : "rgba(40,40,41,.62)" }; })()
+        fg: p === page ? "#f15d2a" : "rgba(var(--ink-rgb,40,40,41),.62)" }; })()
       })),
       companyNav: COMPANY.map((c, i) => ({ label: LABELS[c], num: "0" + (i + 1), go: this.go(c), href: "#/" + c })),
       footerNav: NAV.map((n) => ({
@@ -4582,7 +4602,7 @@ class Component extends DCLogic {
           order: i % 2 ? -1 : 0,
           isLogo,
           photoBg: isLogo ? "#f0ede8" : "#282829",
-          photoBorder: isLogo ? "1px solid rgba(40,40,41,.08)" : "none",
+          photoBorder: isLogo ? "1px solid rgba(var(--ink-rgb,40,40,41),.08)" : "none",
           photoShadow: isLogo ? "0 20px 40px -20px rgba(40,40,41,.12)" : "none",
           imgFit: isLogo ? "contain" : "cover",
           imgPos: i === 0 ? "8% center" : "center center",
@@ -4640,7 +4660,7 @@ class Component extends DCLogic {
         return { abParagraphs, abVals };
       })(),
       whyItems: WHY,
-      whyPanels: WHY.map((w, i) => { const dark = i % 2 === 1; return { ...w, bg: dark ? "#282829" : "#ffffff", fg: dark ? "#ffffff" : "#282829", sub: dark ? "rgba(255,255,255,.72)" : "rgba(40,40,41,.72)", stroke: dark ? "rgba(255,255,255,.35)" : "rgba(40,40,41,.25)", go: (e) => this.goWhy(i, e) }; }),
+      whyPanels: WHY.map((w, i) => { const dark = i % 2 === 1; return { ...w, bg: dark ? "#282829" : "var(--paper,#ffffff)", fg: dark ? "#ffffff" : "var(--ink,#282829)", sub: dark ? "rgba(255,255,255,.72)" : "rgba(var(--ink-rgb,40,40,41),.72)", stroke: dark ? "rgba(255,255,255,.35)" : "rgba(var(--ink-rgb,40,40,41),.25)", go: (e) => this.goWhy(i, e) }; }),
       roles: ROLES.map((r, i) => ({ ...r, num: String(i + 1).padStart(2, "0"), mailto: "mailto:Jobs@tact.sa?subject=" + encodeURIComponent((this.state.lang === "ar" ? "طلب توظيف · " : "Application, ") + (this.state.lang === "ar" ? (x) => ((window.TACT_AR || {})[x] ?? x) : (x) => x)(r.title)) })),
       hiring: HIRING,
       _navOld: PAGES.map((p, i) => ({
@@ -4650,7 +4670,7 @@ class Component extends DCLogic {
         railW: p === page ? "100%" : "0%",
         dotOp: p === page ? "1" : "0",
         bg: p === page ? "rgba(241,93,42,.12)" : "transparent",
-        fg: p === page ? "#f15d2a" : "rgba(40,40,41,.62)"
+        fg: p === page ? "#f15d2a" : "rgba(var(--ink-rgb,40,40,41),.62)"
       })),
       riyadhTime: this.state.clock || "--",
       logoPaths: LOGO_PATHS, logoHoverOn: this.logoHoverOn, logoHoverOff: this.logoHoverOff, hdrLogoRef: this.hdrLogoRef, ftrLogoRef: this.ftrLogoRef,
@@ -4658,16 +4678,18 @@ class Component extends DCLogic {
       introTiles: this.state.intro ? (this._iTiles || (this._iTiles = (() => { const W = window.innerWidth || 1280, H = window.innerHeight || 800; const cell = W < 640 ? 54 : Math.max(55, Math.round(W / 24)); return introTiles(W, H, cell, 7); })())) : [],
       flyVars: this.state.fly ? "--dx: " + this.state.fly.dx + "px; --dy: " + this.state.fly.dy + "px; --s: " + this.state.fly.s + ";" : "--dx: 0px; --dy: 0px; --s: .85;",
       backToTop: () => window.scrollTo({ top: 0, behavior: "smooth" }),
+      toggleTheme: () => { const d = document.documentElement, dark = d.getAttribute("data-theme") !== "dark"; const flip = () => { if (dark) d.setAttribute("data-theme", "dark"); else d.removeAttribute("data-theme"); document.querySelectorAll(".theme-sw").forEach((b) => b.setAttribute("aria-checked", dark ? "true" : "false")); }; try { localStorage.setItem("tact-theme", dark ? "dark" : "light"); } catch (e) {} const rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; if (document.startViewTransition && !rm) document.startViewTransition(flip); else flip(); },
+      themeDarkLabel: ar ? "الوضع الداكن" : "Dark mode", themeDarkOn: typeof document !== "undefined" && document.documentElement.getAttribute("data-theme") === "dark" ? "true" : "false",
       isLegal: page === "legal",
       ctaDisplay: page === "legal" ? "none" : "block",
       legalDoc: LEGAL[this.state.legalIdx || 0],
       legalNav: LEGAL.map((d, i) => ({
         title: d.title, num: "0" + (i + 1),
         go: () => { this.setState({ page: "legal", legalIdx: i }); this.jumpTop(); },
-        ink: i === (this.state.legalIdx || 0) ? "#f15d2a" : "#282829",
+        ink: i === (this.state.legalIdx || 0) ? "#f15d2a" : "var(--ink,#282829)",
         op: i === (this.state.legalIdx || 0) ? "1" : ".55",
         pad: i === (this.state.legalIdx || 0) ? "12px" : "0px",
-        rule: i === (this.state.legalIdx || 0) ? "#f15d2a" : "rgba(40,40,41,.16)"
+        rule: i === (this.state.legalIdx || 0) ? "#f15d2a" : "rgba(var(--ink-rgb,40,40,41),.16)"
       })),
       legalQuick: [0, 1, 2].map((i) => ({
         title: LEGAL[i].title,
@@ -4692,7 +4714,7 @@ class Component extends DCLogic {
             lead: body.slice(0, cut), rest: body.slice(cut + 1),
             leadTokens: tokTact(body.slice(0, cut)), restTokens: tokTact(body.slice(cut + 1)),
             svc: st.services.map((t, j) => ({ t, n: pad(j + 1) })),
-            bg: dark ? "#282829" : "#ffffff", fg: dark ? "#ffffff" : "#282829", sub: dark ? "rgba(255,255,255,.72)" : "rgba(40,40,41,.74)", line: dark ? "rgba(255,255,255,.16)" : "rgba(40,40,41,.14)",
+            bg: dark ? "#282829" : "var(--paper,#ffffff)", fg: dark ? "#ffffff" : "var(--ink,#282829)", sub: dark ? "rgba(255,255,255,.72)" : "rgba(var(--ink-rgb,40,40,41),.74)", line: dark ? "rgba(255,255,255,.16)" : "rgba(var(--ink-rgb,40,40,41),.14)",
             go: (e) => this.goStory(i, e) };
         });
         const ribbon = (items, className) => ({
@@ -4744,12 +4766,12 @@ class Component extends DCLogic {
           title: s.title, num: s.num,
           pressed: on ? "true" : "false",
           go: () => this.setState({ serviceIdx: i, showSvcSub: true }),
-          color: on ? "#ffffff" : "#282829",
+          color: on ? "#ffffff" : "var(--ink,#282829)",
           numColor: on ? "rgba(255,255,255,.85)" : "#f15d2a",
-          cardBg: on ? "#282829" : "#ffffff",
+          cardBg: on ? "#282829" : "var(--paper,#ffffff)",
           opacity: on ? "1" : ".85",
           pad: "18px",
-          rule: on ? "#f15d2a" : "rgba(40,40,41,.14)"
+          rule: on ? "#f15d2a" : "rgba(var(--ink-rgb,40,40,41),.14)"
         };
       }),
       ...Object.fromEntries([0, 1, 2, 3, 4].flatMap((k) => { const on = (this.state.serviceIdx || 0) === k; return [["hdVis" + k, on ? "visible" : "hidden"], ["hdHid" + k, on ? "false" : "true"]]; })),
@@ -4766,8 +4788,8 @@ class Component extends DCLogic {
           label: s.num,
           go: () => this.setState({ slide: target }),
           bg: active ? "#f15d2a" : "transparent",
-          fg: active ? "#ffffff" : "rgba(40,40,41,.6)",
-          border: active ? "#f15d2a" : "rgba(40,40,41,.2)"
+          fg: active ? "#ffffff" : "rgba(var(--ink-rgb,40,40,41),.6)",
+          border: active ? "#f15d2a" : "rgba(var(--ink-rgb,40,40,41),.2)"
         };
       }),
       ...(() => {
@@ -4844,11 +4866,11 @@ class Component extends DCLogic {
               return { name: n, w: sz.w, h: sz.h, bg: logoItem(n, id).svgBg + " center / contain no-repeat", txt: "", f: "none" };
             });
             let loop = base; while (has && loop.length < 8) loop = loop.concat(base);
-            return { name: x.name, body: x.body, bodyInk: "rgba(40,40,41,.72)", hasTrack: has, noTrack: !has && wide, inlineBody: !wide, overlayBody: wide,
+            return { name: x.name, body: x.body, bodyInk: "rgba(var(--ink-rgb,40,40,41),.72)", hasTrack: has, noTrack: !has && wide, inlineBody: !wide, overlayBody: wide,
               cols: wide ? "minmax(0, 420px) minmax(0, 1fr)" : "minmax(0, 1fr)", trackH: wide ? "112px" : "88px", itemH: wide ? "80px" : "62px", gap: wide ? "52px" : "40px",
               loop: loop.concat(loop), anim: (i % 2 ? "tact-mq-r " : "tact-mq-l ") + (28 + loop.length * 2) + "s linear infinite",
               play: "running", trackOp: 1, bodyOp: 1, bodyTf: "none",
-              bgc: on ? "rgba(241,93,42,.05)" : "transparent", ink: on ? "#f15d2a" : "#282829",
+              bgc: on ? "rgba(241,93,42,.05)" : "transparent", ink: on ? "#f15d2a" : "var(--ink,#282829)",
               on: () => { if (wide) this.setState({ rowHov: i }); }, off: () => { if (wide) this.setState({ rowHov: -1 }); }, tap: () => { if (wide) this.setState({ rowHov: on ? -1 : i }); } };
           })
         };
@@ -4865,7 +4887,7 @@ class Component extends DCLogic {
           },
           clientCount: s.clients.length ? (ar ? (s.clients.length === 1 ? "عميل واحد" : s.clients.length + " عملاء") : s.clients.length + (s.clients.length === 1 ? " client" : " clients")) : "",
           rowBg: open ? "rgba(241,93,42,.05)" : "transparent",
-          numInk: open ? "#f15d2a" : "rgba(40,40,41,.62)",
+          numInk: open ? "#f15d2a" : "rgba(var(--ink-rgb,40,40,41),.62)",
           iconTf: open ? "rotate(45deg)" : "rotate(0deg)",
           panelH: open ? "620px" : "0px",
           emptyWins: s.wins.length ? "none" : "block",
@@ -4923,9 +4945,9 @@ class Component extends DCLogic {
           logos: s.clients.map((c) => logoItem(c, clientLogoId(c))),
           count: ar ? (s.clients.length === 1 ? "عميل واحد" : s.clients.length + " عملاء") : s.clients.length + (s.clients.length === 1 ? " client" : " clients"),
           plus: open ? "#4cc0af" : "#2f7d72",
-          bg: open ? "#282829" : "#ffffff",
-          fg: open ? "#ffffff" : "#282829",
-          chip: open ? "rgba(255,255,255,.4)" : "rgba(40,40,41,.2)",
+          bg: open ? "#282829" : "var(--paper,#ffffff)",
+          fg: open ? "#ffffff" : "var(--ink,#282829)",
+          chip: open ? "rgba(255,255,255,.4)" : "rgba(var(--ink-rgb,40,40,41),.2)",
           panelH: open ? "360px" : "0px",
           rot: open ? "rotate(45deg)" : "rotate(0deg)",
           toggle: () => this.setState({ openSector: open ? -1 : i })
@@ -4949,7 +4971,7 @@ class Component extends DCLogic {
         const list = CASES.map((c, i) => ({ c, i })).filter((x) => (sel === "all" || yrOf(x.c) === sel) && (svc === "all" || x.c.services.includes(svc)));
         this._wkN = CASES.length; const nar = (w || window.innerWidth) < 900, pat = [7, 5, 5, 7, 6, 6], pad = (n) => String(n).padStart(2, "0");
         const oi = this.state.wkOpen ?? -1, cur = CASES[Math.max(0, oi)];
-        const chip = (key, label, count) => { const on = sel === key; return { label, count, on: on ? "true" : "false", bg: on ? "#ffffff" : "transparent", fg: on ? "#282829" : "#ffffff", bd: on ? "#ffffff" : "rgba(255,255,255,.28)", go: () => this.setState({ wkYear: key }) }; };
+        const chip = (key, label, count) => { const on = sel === key; return { label, count, on: on ? "true" : "false", bg: on ? "var(--paper,#ffffff)" : "transparent", fg: on ? "var(--ink,#282829)" : "#ffffff", bd: on ? "#ffffff" : "rgba(255,255,255,.28)", go: () => this.setState({ wkYear: key }) }; };
         return {
           wkFilters: [chip("all", ar ? "الكل" : "All", CASES.length)],
           wkTiles: list.map((x, k) => {

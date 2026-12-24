@@ -59,6 +59,7 @@
 
   function initEl(el) {
     var kind = el.getAttribute("data-g");
+    el._gInit = true;
     el.setAttribute("data-g-ready", "");
     var idx = siblingsIndex(el, kind);
     if (RM) {
@@ -129,6 +130,7 @@
   }
 
   function initTilt(el) {
+    el._gTilt = true;
     el.setAttribute("data-g-tilt-ready", "");
     if (RM || !FINE) return;
     var rx = gsap.quickTo(el, "rotationX", { duration: 0.6, ease: "power3.out" });
@@ -146,8 +148,10 @@
     queued = false;
     var fresh = 0;
     ScrollTrigger.getAll().forEach(function (st) { if (st.trigger && !document.body.contains(st.trigger)) st.kill(); });
-    document.querySelectorAll("[data-g]:not([data-g-ready])").forEach(function (el) { initEl(el); fresh++; });
-    document.querySelectorAll("[data-g-tilt]:not([data-g-tilt-ready])").forEach(initTilt);
+    // A node can arrive already marked data-g-ready (the runtime may rebuild the tree from a copy of the DOM),
+    // so the JS flag, which copies never carry, decides whether it still needs its animation.
+    document.querySelectorAll("[data-g]").forEach(function (el) { if (!el._gInit) { initEl(el); fresh++; } });
+    document.querySelectorAll("[data-g-tilt]").forEach(function (el) { if (!el._gTilt) initTilt(el); });
     document.querySelectorAll(".odo").forEach(function (el) {
       if (el._odoVal !== undefined && el._odoVal !== el.getAttribute("data-odo")) settleOdo(el);
       else if (el._odoVal === undefined && !el.closest("[data-g]")) settleOdo(el);
