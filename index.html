@@ -444,8 +444,6 @@
   .arw-d { display: inline-block; transition: transform .35s var(--ease-out); }
   .svc-row .svc-t, .svc-row .svc-n { display: inline-block; transition: transform .45s var(--ease-out), color .3s, opacity .3s; }
   .stat-row .stat-n { transition: color .3s ease, transform .5s var(--ease-out); }
-  .val-card { position: relative; isolation: isolate; }
-  .val-card .val-n { display: inline-block; transition: transform .5s var(--ease-out); }
   .award-row { position: relative; }
   .award-row::before { content: ""; position: absolute; inset-inline-start: 0; top: -1px; bottom: -1px; width: 3px; background: #f15d2a; transform: scaleY(0); transform-origin: 50% 0; transition: transform .5s var(--ease-out); }
   .award-row .award-m { transform-origin: 100% 50%; transition: transform .5s var(--ease-out); }
@@ -472,7 +470,6 @@
     .stat-row:hover { background: rgba(255,255,255,.08) !important; border-color: rgba(241,93,42,.45) !important; transform: translateY(-2px); }
     .stat-row:hover .stat-n { color: #f15d2a !important; }
     .sec-dark:hover::after, .sec-card:hover::after { opacity: 1; }
-    .val-card:hover .val-n { transform: translateX(8px); }
     .award-row:hover::before { transform: scaleY(1); }
     .award-row:hover .award-m { transform: scale(1.06); }
     .iso-card:hover .iso-bar { transform: scaleX(2.2); }
@@ -482,7 +479,6 @@
   [dir="rtl"] .btn-x:hover .arw > i:first-child { transform: translateX(-130%); }
   [dir="rtl"] .btn-x:hover .arw > i + i { transform: none; }
   [dir="rtl"] .svc-row:hover .svc-t { transform: translateX(-6px); }
-  [dir="rtl"] .val-card:hover .val-n { transform: translateX(-8px); }
   [dir="rtl"] .award-row .award-m { transform-origin: 0 50%; }
   [dir="rtl"] .h-line > span { transform-origin: 100% 100%; }
   [dir="rtl"] .tact-progress { transform-origin: 100% 50%; }
@@ -614,6 +610,32 @@
     .tact-logo-hov:hover .tact-ink, .tact-logo-hov:hover .tact-bars i, button:hover > .up-arw > i { animation: none !important; }
     html { scroll-behavior: auto; }
   }
+  /* Home values: five cards dealt from one pile into a row while the section is pinned (assets/values-deal.js).
+     Under 1100px the top card is pushed aside to show the next. Colours run orange, white, grey, white, orange. */
+  .vd { position: relative; height: 260vh; }
+  .vd-stage { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; }
+  .vd-cards { position: relative; width: min(1264px, calc(100vw - 56px)); height: 400px; }
+  .vd-card { position: absolute; left: 50%; top: 0; width: calc((100% - 64px) / 5); height: 400px; translate: -50% 0; display: flex; flex-direction: column; gap: 12px; padding: 24px 22px 26px; border-radius: 20px; background: #3d3d3f; color: #fff; box-shadow: 0 24px 50px -30px rgba(0,0,0,.7); will-change: transform; }
+  .vd-n { font-size: 14px; font-weight: 500; opacity: .72; }
+  .vd-card h3 { margin: auto 0 0; font-size: clamp(22px, 1.75vw, 28px); line-height: 1.2; letter-spacing: -.02em; font-weight: 600; color: inherit; }
+  .vd-card p { margin: 0; font-size: 14.5px; line-height: 1.75; color: rgba(255,255,255,.84); }
+  .vd-card:nth-of-type(1), .vd-card:nth-of-type(5) { background: #f15d2a; }
+  .vd-card:nth-of-type(1) p, .vd-card:nth-of-type(5) p { color: #fff; }
+  .vd-card:nth-of-type(2), .vd-card:nth-of-type(4) { background: #fff; color: #282829; }
+  .vd-card:nth-of-type(2) p, .vd-card:nth-of-type(4) p { color: rgba(40,40,41,.78); }
+  @media (max-width: 1099px) {
+    .vd { height: 420vh; }
+    .vd-cards { width: min(86vw, 380px); height: 440px; }
+    .vd-card { width: 100%; height: 440px; padding: 26px 26px 28px; }
+    .vd-card h3 { font-size: 28px; }
+    .vd-card p { font-size: 15.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vd { height: auto; padding: 0 28px 110px; }
+    .vd-stage { position: static; height: auto; display: block; }
+    .vd-cards { width: auto; max-width: 1264px; height: auto; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .vd-card { position: static; width: auto; height: auto; min-height: 340px; translate: none; }
+  }
   /* Home services: sticky stacked panels, one line drawing per service (assets/services-stack.js) */
   .ss { position: relative; isolation: isolate; background: var(--paper,#ffffff); color: var(--ink,#282829); }
   .ss-panel { position: sticky; top: 0; max-width: 1320px; margin: 0 auto; padding: 28px 18px; display: grid; align-content: center; pointer-events: none; }
@@ -668,6 +690,32 @@
   [data-ss-list] > div { transition: border-color .35s ease, padding-inline-start .35s ease; }
   [data-ss-list] > [data-on] { border-top-color: #f15d2a !important; padding-inline-start: 8px !important; }
   [data-ss-list] > [data-on] h3 { color: #f15d2a !important; transition: color .35s ease; }
+  /* Home services: no card, the drawing stands on the page and the text sits under a thin rule. The hold is painted
+     in the page colour so the next panel covers the previous one cleanly. Lines are thicker and the pale greys darker
+     so the moving parts read clearly (the animated fades are untouched). */
+  .ss .ss-card { background: transparent; border: 0; box-shadow: none; border-radius: 0; overflow: visible; }
+  .ss .ss-hold { max-width: 760px; background: var(--paper,#ffffff); padding-block: 18px; }
+  .ss .ss-art { padding: 0; }
+  .ss .ss-cap { margin: 14px 0 0; font-size: 14px; font-weight: 500; color: #f15d2a; }
+  .ss .ss-body { padding: 18px 0 0; margin-top: 16px; border-top: 1px solid rgba(var(--ink-rgb,40,40,41),.14); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 22px; }
+  .ss .ss-more { margin-top: 0; justify-self: start; }
+  html[data-theme="dark"] .ss .ss-more { background: #ffffff; color: #282829; }
+  html[data-theme="dark"] .ss .ss-more:hover { background: #f15d2a; color: #ffffff; }
+  @media (max-width: 700px) { .ss .ss-body { grid-template-columns: 1fr; } }
+  .ss .ss-art svg [stroke-width="2"] { stroke-width: 2.7; }
+  .ss .ss-art svg [stroke-width="2.5"] { stroke-width: 3.2; }
+  .ss .ss-art svg [stroke-width="3"] { stroke-width: 3.6; }
+  .ss .ss-art svg [stroke-opacity="0.08"] { stroke-opacity: .22; }
+  .ss .ss-art svg [stroke-opacity="0.12"], .ss .ss-art svg [stroke-opacity="0.14"], .ss .ss-art svg [stroke-opacity="0.15"] { stroke-opacity: .3; }
+  .ss .ss-art svg [stroke-opacity="0.22"] { stroke-opacity: .45; }
+  .ss .ss-art svg [stroke-opacity="0.3"], .ss .ss-art svg [stroke-opacity=".3"] { stroke-opacity: .55; }
+  .ss .ss-art svg [stroke-opacity="0.35"], .ss .ss-art svg [stroke-opacity=".35"] { stroke-opacity: .6; }
+  .ss .ss-art svg [stroke-opacity="0.4"], .ss .ss-art svg [stroke-opacity="0.45"], .ss .ss-art svg [stroke-opacity=".45"] { stroke-opacity: .68; }
+  .ss .ss-art svg [stroke-opacity="0.5"], .ss .ss-art svg [stroke-opacity=".5"] { stroke-opacity: .75; }
+  .ss .ss-art svg [fill-opacity="0.55"], .ss .ss-art svg [fill-opacity=".35"] { fill-opacity: .85; }
+  .ss .ss-art svg [opacity=".3"] { opacity: .55; }
+  /* dark theme inverts the drawing; this white inverts to the page grey instead of near black */
+  html[data-theme="dark"] .ss .ss-art svg [fill="#fff"] { fill: #e4e4e3; }
   /* Home partnerships: logo tabs with a 7 s progress bar, the texts, and the active logo drawn in particles (assets/partners-dots.js) */
   .pd-stage { --pd-ease: cubic-bezier(.23,1,.32,1); background: #282829; color: #f7f5f2; border-radius: 28px; overflow: hidden; box-shadow: 0 36px 80px -30px rgba(40,40,41,.35); }
   .pd-tabs { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border-bottom: 1px solid rgba(247,245,242,.08); }
@@ -718,6 +766,7 @@
 <script src="./assets/partners-dots.js" defer></script>
 <script src="./assets/services-stack.js" defer></script>
 <script src="./assets/vr-glitch.js" defer></script>
+<script src="./assets/values-deal.js" defer></script>
 </helmet>
 
 
@@ -999,7 +1048,7 @@
       </div>
     </section>
 
-    <section style="position: relative; background: #282829; color: #ffffff; padding: 110px 0 0; overflow: hidden;">
+    <section style="position: relative; background: #282829; color: #ffffff; padding: 110px 0 0; overflow-x: clip;">
       <div style="position: relative; max-width: 1320px; margin: 0 auto; padding: 0 28px 52px;">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 40px; align-items: end;">
           <div>
@@ -1011,18 +1060,14 @@
           </sc-if>
         </div>
       </div>
-      <div style="position: relative; border-top: 1px solid rgba(255,255,255,.16); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1px; background: rgba(255,255,255,.14);">
-        <sc-for list="{{ valueList }}" as="v" hint-placeholder-count="5">
-          <div class="val-card" style="background: #282829; color: #ffffff; padding: 34px 28px 36px;">
-            <div data-g="rise" style="display: flex; flex-direction: column; gap: 14px;">
-              <div class="val-ic" style="display: flex; align-items: center; color: #f15d2a;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width: 30px; height: 30px;"><path d="{{ v.iconD }}"></path><sc-if value="{{ v.iconD2 }}"><path d="{{ v.iconD2 }}"></path></sc-if></svg>
-              </div>
-              <h3 style="margin: 0; font-size: 21px; line-height: 1.2; letter-spacing: -.025em; font-weight: 600; color: inherit;">{{ v.title }}</h3>
-              <p style="margin: 0; font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.78);">{{ v.body }}</p>
-            </div>
+      <div class="vd" data-vd-root="">
+        <div class="vd-stage">
+          <div class="vd-cards">
+            <sc-for list="{{ valueList }}" as="v" hint-placeholder-count="5">
+              <article class="vd-card"><span class="vd-n">{{ v.num }}</span><h3>{{ v.title }}</h3><p>{{ v.body }}</p></article>
+            </sc-for>
           </div>
-        </sc-for>
+        </div>
       </div>
     </section>
 
