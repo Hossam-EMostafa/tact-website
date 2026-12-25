@@ -24,7 +24,11 @@
   /* About history: a simple horizontal timeline, each year in a box standing on the line; the orange line draws in as it scrolls into view */
   .tl-sec { position: relative; overflow: clip; background: var(--paper,#ffffff); color: var(--ink,#282829); padding: clamp(80px, 10vw, 120px) 28px clamp(80px, 9vw, 110px); }
   .tl-head { max-width: 1000px; margin: 0 auto clamp(48px, 6vw, 80px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; }
-  .tl-kicker { margin: 0; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #f15d2a; }
+  .tl-kicker { margin: 0; color: #f15d2a; }
+  /* section labels: same size as the home «خدماتنا» label, always bigger than the description under the heading */
+  .kick { font-family: inherit; font-size: clamp(26px, 2.3vw, 34px); font-weight: 500; line-height: 1.25; letter-spacing: -.02em; text-transform: none; }
+  .tl-sd { position: relative; }
+  .tl-sd:not([data-m=""])::after { content: attr(data-m); position: absolute; inset-inline: 0; top: -.2em; text-align: center; }
   .tl-h { margin: 0; font-size: clamp(32px, 4.4vw, 60px); line-height: 1.1; letter-spacing: -.04em; font-weight: 600; text-wrap: balance; }
   .tl { --tl-y: 30px; position: relative; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(28px, 4vw, 64px); }
   .tl::before, .tl::after { content: ""; position: absolute; inset-inline: 0; top: calc(var(--tl-y) - 1px); height: 2px; border-radius: 2px; pointer-events: none; }
@@ -75,17 +79,23 @@
   .tl-sec[data-hs-on] .tl-body { font-size: 17px; max-width: 44ch; }
   .tl-sec[data-hs-on] .tl-pin > div:last-child { margin-top: clamp(36px, 6vh, 64px) !important; }
   /* Theme: every flipping colour is var(--token, light value); dark mode only defines the tokens. .th-keep resets them (logo tiles, always-dark blocks). */
-  html[data-theme="dark"] { --ink: #ececeb; --ink-rgb: 236,236,235; --paper: #121213; --paper-rgb: 18,18,19; --p2: #1b1b1c; --p3: #19191a; --inv: #ececeb; --inv-fg: #121213; --p4: #1f1f21; --rb: #222223; --rb2: #252526; --rb-bd: #77736f; --logo-inv: invert(1); --aw-sh: .55; --ld-ph: #343436; color-scheme: dark; }
+  html[data-theme="dark"] { --ink: #ececeb; --ink-rgb: 236,236,235; --paper: #282829; --paper-rgb: 40,40,41; --p2: #323233; --p3: #2f2f30; --inv: #ececeb; --inv-fg: #282829; --p4: #363638; --rb: #333334; --rb2: #38383a; --rb-bd: #77736f; --logo-inv: invert(1); --aw-sh: .55; --ld-ph: #3d3d3f; color-scheme: dark; }
   .th-keep { --ink: initial; --ink-rgb: initial; --paper: initial; --paper-rgb: initial; --p2: initial; --p3: initial; --inv: initial; --inv-fg: initial; --p4: initial; --rb: initial; --rb2: initial; --rb-bd: initial; --logo-inv: initial; --aw-sh: initial; --ld-ph: initial; color-scheme: light; }
   .theme-sw { display: inline-flex; align-items: center; gap: 8px; border: 0; background: transparent; color: rgba(255,255,255,.6); font-family: inherit; font-size: 12.5px; padding: 0; cursor: pointer; transition: color .25s; }
   .theme-sw:hover, .theme-sw:focus-visible { color: #f15d2a; }
   .theme-sw-track { position: relative; width: 26px; height: 14px; border-radius: 99px; border: 1px solid rgba(255,255,255,.32); flex: 0 0 26px; transition: border-color .25s, background .25s; }
   .theme-sw-track::after { content: ""; position: absolute; top: 2px; inset-inline-start: 2px; width: 8px; height: 8px; border-radius: 50%; background: currentColor; transition: inset-inline-start .3s cubic-bezier(.2,.75,.2,1); }
+  /* header switch (same toggle as the footer one): moon in light mode, sun in dark mode */
+  .theme-sw.hd-theme { justify-content: center; gap: 0; width: 34px; height: 32px; flex: 0 0 34px; border: 1px solid rgba(255,255,255,.3); border-radius: 6px; color: rgba(255,255,255,.85); transition: color .25s, border-color .25s; }
+  .theme-sw.hd-theme:hover, .theme-sw.hd-theme:focus-visible { color: #f15d2a; border-color: #f15d2a; }
+  .hd-theme svg { width: 16px; height: 16px; display: block; }
+  .hd-theme .i-sun, html[data-theme="dark"] .hd-theme .i-moon { display: none; }
+  html[data-theme="dark"] .hd-theme .i-sun { display: block; }
   html[data-theme="dark"] .theme-sw-track { border-color: #f15d2a; background: rgba(241,93,42,.18); }
   html[data-theme="dark"] .theme-sw-track::after { inset-inline-start: 14px; background: #f15d2a; }
   html[data-theme="dark"] [data-ss-art] svg { filter: invert(.93) hue-rotate(180deg); }
   html[data-theme="dark"] .wk-img, html[data-theme="dark"] .wk-logo { filter: invert(.9) hue-rotate(180deg); }
-  html[data-theme="dark"] [data-wk-panel] { background: #1b1b1c !important; }
+  html[data-theme="dark"] [data-wk-panel] { background: #323233 !important; }
   html[data-theme="dark"] .wk-logo { background-color: transparent !important; border-inline-end-color: rgba(40,40,41,.5) !important; }
   .st-logo { filter: brightness(0) var(--logo-inv,); }
   html[data-theme="dark"] .sec-logo { filter: invert(.9) hue-rotate(180deg) !important; }
@@ -516,23 +526,12 @@
     .stories-ribbon-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (prefers-reduced-motion: no-preference) {
+    /* Two level ribbons, one above the other, sliding in opposite directions (no X crossing). */
     .stories-cross:not(:has(.story-logo-link:focus-visible)) {
-      display: block;
-      position: relative;
-      --stories-tilt: 5.5deg;
-      height: clamp(140px, 19vw, 285px);
+      gap: 12px;
       padding: 0;
       overflow: clip;
-      & .stories-ribbon {
-        position: absolute;
-        direction: ltr;
-        inset-inline-start: -28px;
-        inset-inline-end: -28px;
-        top: 50%;
-        overflow: hidden;
-        transform: translateY(-50%) rotate(calc(-1 * var(--stories-tilt)));
-      }
-      & .stories-ribbon--front { transform: translateY(-50%) rotate(var(--stories-tilt)); }
+      & .stories-ribbon { direction: ltr; overflow: hidden; }
       & .stories-ribbon-track { width: max-content; animation: tact-mq-r 36s linear infinite -8s; }
       & .stories-ribbon--front .stories-ribbon-track { animation: tact-mq-l 36s linear infinite; }
       & .stories-ribbon-group {
@@ -544,8 +543,6 @@
       }
       & .story-logo-link { flex: none; padding-inline: clamp(22px, 3.5vw, 58px); }
       @media (max-width: 580px) {
-        --stories-tilt: 14deg;
-        height: clamp(148px, calc(26vw + 62px), 215px);
         & .story-logo-link { min-height: 58px; padding-block: 7px; }
       }
     }
@@ -554,26 +551,17 @@
     .stories-cross:hover .stories-ribbon-track { animation-play-state: paused !important; }
   }
 
-  .about-values { background: #282829; color: #fff; padding: clamp(60px, 8vw, 104px) 28px; }
+  /* About: founders (replaces the values list), leadership-style cards on the dark band */
+  .about-founders { background: #282829; color: #fff; padding: clamp(60px, 8vw, 104px) 28px; }
+  .founders-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(36px, 4vw, 56px) clamp(16px, 2.4vw, 36px); }
+  .about-founders .ld-portrait { aspect-ratio: 4 / 5; background: #333334; }
+  .about-founders .ld-portrait img { object-position: center top; }
+  .about-founders .ld-profile-name { font-size: clamp(22px, 2.2vw, 32px); }
+  .about-founders .ld-profile-link { color: rgba(255,255,255,.72); }
+  .about-founders .ld-profile-link:hover { color: #f15d2a; }
+  @media (max-width: 760px) { .about-founders { padding-inline: 24px; } .founders-grid { grid-template-columns: minmax(0, 1fr); max-width: 420px; } }
   .about-values-inner { max-width: 1160px; margin-inline: auto; }
   .about-values-heading { margin: 0 0 clamp(24px, 4vw, 44px); font-size: clamp(32px, 4.2vw, 58px); line-height: 1.08; font-weight: 600; }
-  .about-values-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(255,255,255,.18); }
-  .about-value {
-    display: grid;
-    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
-    align-items: start;
-    gap: clamp(28px, 4vw, 64px);
-    padding-block: clamp(18px, 2vw, 25px);
-    border-bottom: 1px solid rgba(255,255,255,.18);
-  }
-  .about-value-title { display: flex; align-items: center; gap: 12px; margin: 0; font-size: clamp(18px, 2vw, 24px); line-height: 1.35; font-weight: 600; }
-  .about-value-icon { width: 30px; height: 30px; flex: 0 0 auto; display: grid; place-items: center; color: #f15d2a; }
-  .about-value-icon svg { width: 28px; height: 28px; }
-  .about-value-body { align-self: center; margin: 0; font-size: clamp(15px, 1.45vw, 18px); line-height: 1.75; color: rgba(255,255,255,.82); }
-  @media (max-width: 640px) {
-    .about-values { padding-inline: 24px; }
-    .about-value { grid-template-columns: minmax(0, 1fr); gap: 9px; }
-  }
 
   .footer-accreditations {
     display: flex;
@@ -773,6 +761,7 @@
           <span style="display: block;">{{ calLabel }}</span>
         </a>
 
+        <button type="button" class="theme-sw hd-theme" role="switch" aria-checked="{{ themeDarkOn }}" aria-label="{{ themeDarkLabel }}" title="{{ themeDarkLabel }}" onClick="{{ toggleTheme }}" style="display: {{ langDisplay }};"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 019.8 3.5a8.5 8.5 0 1010.7 10.7z"></path></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg></button>
         <sc-if value="{{ showLang }}" hint-placeholder-val="{{ true }}">
           <div data-lang-switcher="" dir="ltr" style="position: relative; display: {{ langDisplay }}; align-items: center; border: 1px solid {{ langBorder }}; border-radius: 6px; padding: 3px; font-size: 12px; font-weight: 600; transition: border-color .35s;">
             <span class="lang-thumb" style="border-radius: 4px; background: {{ thumbBg }}; transform: translateX({{ langX }});"></span>
@@ -928,12 +917,12 @@
     <section data-screen-label="Home sectors" style="position: relative; overflow: hidden; background: var(--paper,#ffffff); color: var(--ink,#282829); padding: 110px 28px 120px;">
       <div style="position: relative; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px;">
         <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;">
-          <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ t.sectorsKicker }}</p>
+          <p class="kick" style="color: #f15d2a; margin: 0;">{{ t.sectorsKicker }}</p>
           <sc-if value="{{ t.sectorsHead }}">
             <h2 data-reveal="" style="font-size: clamp(34px, 4.6vw, 62px); line-height: 1.06; letter-spacing: -.04em; font-weight: 600; margin: 0; color: var(--ink,#282829);">{{ t.sectorsHead }}</h2>
           </sc-if>
           <sc-if value="{{ t.sectorsIntro }}">
-            <p style="margin: 0; max-width: 54ch; font-size: 16px; line-height: 1.7; color: rgba(var(--ink-rgb,40,40,41),.7);">{{ t.sectorsIntro }}</p>
+            <p style="margin: 0; max-width: 54ch; font-size: 14.5px; line-height: 1.7; color: rgba(var(--ink-rgb,40,40,41),.7);">{{ t.sectorsIntro }}</p>
           </sc-if>
         </div>
 
@@ -1014,7 +1003,7 @@
       <div style="position: relative; max-width: 1320px; margin: 0 auto; padding: 0 28px 52px;">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 40px; align-items: end;">
           <div>
-            <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0 0 20px;">{{ t.valuesKicker }}</p>
+            <p class="kick" style="color: #f15d2a; margin: 0 0 20px;">{{ t.valuesKicker }}</p>
             <h2 data-reveal="" style="font-size: clamp(32px, 4.4vw, 60px); line-height: 1.06; letter-spacing: -.04em; font-weight: 600; margin: 0;">{{ t.valuesHead }}</h2>
           </div>
           <sc-if value="{{ t.valuesIntro }}">
@@ -1040,9 +1029,9 @@
     <section style="position: relative; background: var(--paper,#ffffff); color: var(--ink,#282829); padding: 110px 28px; overflow: hidden;">
       <div style="position: relative; max-width: 1320px; margin: 0 auto;">
         <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; margin-bottom: 48px;">
-          <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ t.partnersKicker }}</p>
+          <p class="kick" style="color: #f15d2a; margin: 0;">{{ t.partnersKicker }}</p>
           <h2 data-reveal="" style="font-size: clamp(34px, 4.6vw, 60px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600; margin: 0;">{{ t.partnersHead }}</h2>
-          <p style="margin: 0; font-size: 16.5px; line-height: 1.75; color: rgba(var(--ink-rgb,40,40,41),.7); max-width: 58ch;">
+          <p style="margin: 0; font-size: 14.5px; line-height: 1.75; color: rgba(var(--ink-rgb,40,40,41),.7); max-width: 58ch;">
             <sc-for list="{{ partnersIntroTokens }}" as="tk" hint-placeholder-count="6"><sc-if value="{{ tk.isLogo }}"><svg viewBox="0 0 106 41" role="img" aria-label="tact" style="display: inline-block; height: 1.05em; width: auto; vertical-align: -.2em; margin-inline: .18em;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg></sc-if><sc-if value="{{ !tk.isLogo }}"><span>{{ tk.t }}</span></sc-if></sc-for>
           </p>
         </div>
@@ -1418,9 +1407,9 @@
     <section data-ab-hero="" data-screen-label="About hero" style="position: relative; min-height: 560px; padding: 150px 0 88px; background: #282829; color: #ffffff; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;">
       <div style="position: relative; width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 28px; display: flex; flex-direction: column; gap: 26px;">
         <div style="display: flex; align-items: center; gap: 14px;">
-          <p style="margin: 0; display: inline-flex; align-items: center; gap: 8px; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: #f15d2a;">
+          <p class="kick" style="margin: 0; display: inline-flex; align-items: center; gap: .3em; color: #f15d2a;">
             <span>{{ aboutHeroPrefix }}</span>
-            <svg viewBox="0 0 106 41" role="img" aria-label="tact" style="height: 1.45em; width: auto; display: inline-block; vertical-align: middle;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg>
+            <svg viewBox="0 0 106 41" role="img" aria-label="tact" style="height: 1.05em; width: auto; display: inline-block; vertical-align: middle;"><sc-for list="{{ tactWordPaths }}" as="p" hint-placeholder-count="4"><path d="{{ p.d }}" fill="{{ p.f }}"></path></sc-for></svg>
           </p>
         </div>
         <h1 style="margin: 0; max-width: 14ch; font-size: clamp(40px, 6.4vw, 98px); line-height: 1.08; letter-spacing: -.045em; font-weight: 600; text-wrap: balance;">{{ tx.k31 }}</h1>
@@ -1435,29 +1424,31 @@
         </sc-for>
       </div>
     </section>
-    <section class="about-values" data-ab-vals="" aria-labelledby="about-values-heading">
+    <section class="about-founders" data-ab-founders="" aria-labelledby="about-founders-heading">
       <div class="about-values-inner">
-        <h2 class="about-values-heading" id="about-values-heading">{{ tx.k41 }}</h2>
-        <ul class="about-values-list" role="list">
-          <sc-for list="{{ abVals }}" as="v" hint-placeholder-count="5">
-            <li class="about-value">
-              <h3 class="about-value-title">
-                <span class="about-value-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ v.iconD }}"></path><sc-if value="{{ v.iconD2 }}"><path d="{{ v.iconD2 }}"></path></sc-if></svg>
-                </span>
-                <span>{{ v.title }}</span>
-              </h3>
-              <p class="about-value-body">{{ v.body }}</p>
-            </li>
+        <h2 class="about-values-heading" id="about-founders-heading" data-g="rise">{{ foundersHead }}</h2>
+        <div class="founders-grid">
+          <sc-for list="{{ founders }}" as="l" hint-placeholder-count="3">
+            <article class="ld-profile" data-g="ld">
+              <div class="ld-portrait" data-g-tilt=""><img src="{{ l.img }}" alt="" loading="lazy" decoding="async"></div>
+              <div class="ld-profile-info">
+                <p class="ld-profile-role">{{ l.role }}</p>
+                <h3 class="ld-profile-name">{{ l.name }}</h3>
+                <a class="ld-profile-link" href="{{ l.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="{{ l.name }} LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
+                  <span>LinkedIn</span>
+                </a>
+              </div>
+            </article>
           </sc-for>
-        </ul>
+        </div>
       </div>
     </section>
     <section id="about-history" class="tl-sec" data-hs="" data-screen-label="History timeline">
       <div class="tl-pin">
         <div class="tl-head">
-          <p class="tl-kicker">{{ tx.k53 }}</p>
-          <h2 class="tl-h">{{ tlHead }}</h2>
+          <p class="tl-kicker kick">{{ tx.k53 }}</p>
+          <h2 class="tl-h" aria-label="{{ tlHead }}"><span aria-hidden="true">{{ tlHeadA }}<span class="tl-sd" data-m="{{ tlHeadM }}">{{ tlHeadK }}</span>{{ tlHeadB }}</span></h2>
         </div>
         <div class="tl" role="list">
           <sc-for list="{{ tlItems }}" as="m" hint-placeholder-count="3">
@@ -1486,7 +1477,7 @@
       <div class="stories-index-intro">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 28px 72px; align-items: end;">
           <div>
-            <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0 0 24px;">{{ tx.k42 }}</p>
+            <p class="kick" style="color: #f15d2a; margin: 0 0 24px;">{{ tx.k42 }}</p>
             <h1 style="font-size: clamp(40px, 6.2vw, 96px); line-height: 1.06; letter-spacing: -.045em; font-weight: 600; margin: 0; max-width: 14ch; text-wrap: balance;">{{ tx.k43 }}</h1>
           </div>
           <p class="tx-even" style="margin: 0; font-size: 16.5px; line-height: 1.85; color: rgba(var(--ink-rgb,40,40,41),.78); max-width: 60ch;">
@@ -1553,7 +1544,7 @@
     <section id="stories-awards" data-screen-label="Stories Awards" style="background: var(--paper,#ffffff); color: var(--ink,#282829); padding: clamp(80px, 12vh, 130px) 28px;">
       <div style="max-width: 1320px; margin: 0 auto;">
         <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; margin-bottom: 52px;">
-          <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f15d2a; margin: 0;">{{ t.awardsKicker }}</p>
+          <p class="kick" style="color: #f15d2a; margin: 0;">{{ t.awardsKicker }}</p>
           <h2 style="margin: 0; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.1; letter-spacing: -.04em; font-weight: 600; max-width: 24ch;">{{ t.awardsHead }}</h2>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px;">
@@ -1620,8 +1611,7 @@
     <section class="ct3-in" aria-labelledby="ct-title">
       <div class="ct3-top">
         <div style="display: flex; flex-direction: column; gap: 20px;">
-          <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #2f7d72; margin: 0;">{{ tx.k62 }}</p>
-          <h1 id="ct-title" data-reveal="" style="font-size: clamp(40px, 5.8vw, 84px); line-height: 1.06; letter-spacing: -.045em; font-weight: 600; margin: 0; max-width: 12ch; color: var(--ink,#282829);">{{ tx.k63 }}</h1>
+          <h1 id="ct-title" class="kick" style="color: #f15d2a; margin: 0;">{{ tx.k62 }}</h1>
         </div>
       </div>
       <div class="ct3-cards" role="group" aria-label="{{ tx.k64 }}">
@@ -1671,7 +1661,7 @@
   <main>
     <section style="background: #282829; color: #ffffff; padding: 118px 28px 44px;">
       <div style="max-width: 1320px; margin: 0 auto;">
-        <p style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #4cc0af; margin: 0 0 20px;">{{ tx.k902 }}</p>
+        <p class="kick" style="color: #4cc0af; margin: 0 0 20px;">{{ tx.k902 }}</p>
         <h1 data-reveal="" style="font-size: clamp(32px, 5vw, 68px); line-height: 1.06; letter-spacing: -.045em; font-weight: 600; margin: 0 0 18px; max-width: 22ch;">{{ legalDoc.title }}</h1>
         <p style="margin: 0 0 10px; font-size: clamp(16px, 1.8vw, 20px); line-height: 1.6; color: rgba(255,255,255,.8); max-width: 58ch;">{{ legalDoc.intro }}</p>
         <p style="margin: 0; font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .1em; color: rgba(255,255,255,.55);">{{ legalDoc.updated }} &nbsp;·&nbsp; tact.sa{{ legalDoc.slug }}</p>
@@ -2112,7 +2102,7 @@ const SERVICES_EN = [
     body: "We build strong relationships with the media, the public, and partners, and manage your reputation through considered communication that joins strategy and execution, strengthening your standing and the trust placed in you.",
     items: [
       "Media Relations & Opinion Leaders",
-      "Conferences & Events",
+      "Press Conferences",
       "Spokesperson Training",
       "Crisis Management",
       "Corporate Communications & Partner Relations"
@@ -2123,7 +2113,7 @@ const SERVICES_EN = [
         desc: "We manage relationships with the media, influencers, and opinion leaders, compile press statements and releases, and coordinate interviews and meetings, so your messages reach the right platforms at the right time."
       },
       {
-        title: "Conferences & Events",
+        title: "Press Conferences",
         desc: "We organise press conferences, media briefings, events, and launches at every stage, from planning and invitations to guest management and coverage, for a strong presence and effective coverage."
       },
       {
@@ -2410,7 +2400,6 @@ const STORY_LOGOS = [
 ];
 
 const LEADERS_EN = [
-  { role: "Founder", name: "Rayan Altuaymi", img: "assets/leaders-web/rayan-al-tuaimi.webp", linkedin: "https://www.linkedin.com/in/altuaymir/", monogram: "RA" },
   { role: "Chief Executive Officer", name: "Mansour Alotaibi", img: "assets/leaders-web/mansour-al-otaibi.webp", linkedin: "https://www.linkedin.com/in/mansour-alotaibi-349b92128/", monogram: "MA" },
   { role: "Director of Project Management", name: "Awdhah Al Rabiah", img: "assets/leaders-web/awdah-al-rabiah.webp", linkedin: "https://www.linkedin.com/in/awdhah-alrabiah-99a799172/", monogram: "AA" },
   { role: "Director of Campaigns and Promotions", name: "Saleh Al Hanaki", img: "", linkedin: "https://www.linkedin.com/in/saleh-al-hanaki-525416123/", monogram: "SA" },
@@ -2419,7 +2408,6 @@ const LEADERS_EN = [
 ];
 
 const LEADERS_AR = [
-  { role: "المؤسس", name: "ريان الطعيمي", img: "assets/leaders-web/rayan-al-tuaimi.webp", linkedin: "https://www.linkedin.com/in/altuaymir/", monogram: "ر ط" },
   { role: "الرئيس التنفيذي", name: "منصور العتيبي", img: "assets/leaders-web/mansour-al-otaibi.webp", linkedin: "https://www.linkedin.com/in/mansour-alotaibi-349b92128/", monogram: "م ع" },
   { role: "مدير إدارة المشاريع", name: "أوضاح الربيعة", img: "assets/leaders-web/awdah-al-rabiah.webp", linkedin: "https://www.linkedin.com/in/awdhah-alrabiah-99a799172/", monogram: "أ ر" },
   { role: "مدير إدارة الترويج والحملات", name: "صالح الحناكي", img: "", linkedin: "https://www.linkedin.com/in/saleh-al-hanaki-525416123/", monogram: "ص ح" },
@@ -2508,7 +2496,7 @@ const SERVICES_AR = [
     body: "نبني علاقات مؤسسية متينة مع الإعلام والجمهور والشركاء، وندير سمعة الجهة عبر تواصل مدروس يجمع بين الإستراتيجية والتنفيذ، لتعزيز مكانتها وترسيخ الثقة بها.",
     items: [
       "العلاقات الإعلامية وصنّاع الرأي",
-      "المؤتمرات والفعاليات",
+      "المؤتمرات الصحفية",
       "تأهيل المتحدثين الرسميين",
       "إدارة الأزمات",
       "الاتصال المؤسسي وعلاقات الشركاء"
@@ -2519,7 +2507,7 @@ const SERVICES_AR = [
         desc: "ندير العلاقة مع وسائل الإعلام والمؤثرين وصنّاع الرأي، ونجمع البيانات والأخبار الصحفية وننسّق المقابلات واللقاءات، بما يضمن وصول الرسائل إلى المنابر المناسبة في التوقيت المناسب."
       },
       {
-        title: "المؤتمرات والفعاليات",
+        title: "المؤتمرات الصحفية",
         desc: "ننظم المؤتمرات الصحفية والإيجازات الإعلامية والفعاليات وحفلات الإطلاق بجميع مراحلها، من التخطيط والدعوات إلى إدارة الحضور والتغطية، بما يحقق حضورًا لافتًا وتغطية فاعلة."
       },
       {
@@ -2538,7 +2526,7 @@ const SERVICES_AR = [
   },
   {
     num: "04",
-    title: "صناعة المحتوى الإبداعية",
+    title: "صناعة المحتوى الإبداعي",
     scene: "content",
     img: "assets/web/calendar.webp",
     lead: "نبتكر محتوى يعكس الهوية والرسائل بشكل إبداعي يخدم أهداف التسويق والتواصل",
@@ -2837,7 +2825,7 @@ const T_EN = {
   riyadh: "Riyadh", ksa: "Kingdom of Saudi Arabia", viewMaps: "View on Google Maps", contactUs: "Contact us",
   copyright: "© 2026 tact Digital Communications. All rights reserved.", crvat: "CR 7001883904  ·  VAT 301177173500003", top: "Top",
   menu: "Menu", close: "Close", contact: "Contact", startProject: "Start a project",
-  heroKicker: "Riyadh, KSA, since 2014", h1a: "We create", h1b: "real value", h1c: "through digital", h1d: "communication",
+  heroKicker: "Riyadh, KSA, since 2014", h1a: "We create", h1b: "real value", h1c: "through", h1d: "communication",
   heroLead: "",
   footerDesc: "A Saudi leader in digital communication, strategy, content, campaigns and measurement under one roof, delivered by teams that stay with the account.",
   seeWork: "See our work", watchPromo: "Watch the promo", heroPhotoCap: "Ten years of tact, activation, Riyadh", annualReach: "Annual digital reach",
@@ -2871,7 +2859,7 @@ const T_AR = {
   riyadh: "الرياض", ksa: "المملكة العربية السعودية", viewMaps: "الموقع على خرائط جوجل", contactUs: "تواصل معنا",
   copyright: "© 2026 tact للتواصل الرقمي. جميع الحقوق محفوظة.", crvat: "س.ت 7001883904  ·  الرقم الضريبي 301177173500003", top: "أعلى",
   menu: "القائمة", close: "إغلاق", contact: "تواصل", startProject: "ابدأ مشروعاً",
-  heroKicker: "الرياض، المملكة العربية السعودية، منذ 2014", h1a: "نبني", h1b: "قيمة حقيقية", h1c: "من خلال التواصل", h1d: "الرقمي",
+  heroKicker: "الرياض، المملكة العربية السعودية، منذ 2014", h1a: "نبني", h1b: "قيمة حقيقية", h1c: "من خلال", h1d: "التواصل",
   heroLead: "",
   footerDesc: "شركة سعودية رائدة في الاتصال الرقمي، الاستراتيجية والمحتوى والحملات والقياس تحت سقف واحد، ينجزها فريق يبقى مع الحساب.",
   seeWork: "شاهد أعمالنا", watchPromo: "شاهد الفيلم التعريفي", heroPhotoCap: "عشر سنوات من tact، تفعيل، الرياض", annualReach: "الوصول الرقمي السنوي",
@@ -4681,11 +4669,16 @@ class Component extends DCLogic {
           return { tokens };
         };
         const abParagraphs = (ar ? arParas : enParas).map(buildPara);
-        const abVals = (ar ? VALUES_AR : AB_VALUES).map((value, i) => {
-          const icon = VALUE_ICONS[i % VALUE_ICONS.length];
-          return { ...value, iconD: icon.d, iconD2: icon.d2 };
-        });
-        return { abParagraphs, abVals };
+        const founders = ar ? [
+          { role: "المؤسس", name: "ريان الطعيمي", img: "assets/founders/rayan-al-tuaimi.webp", linkedin: "https://www.linkedin.com/in/altuaymir/" },
+          { role: "الشريك المؤسس", name: "رياض الزامل", img: "assets/founders/riyadh-al-zamil.webp", linkedin: "https://www.linkedin.com/in/riyadh-al-zamil-%D8%B1%D9%8A%D8%A7%D8%B6-%D8%A7%D9%84%D8%B2%D8%A7%D9%85%D9%84-b151592/" },
+          { role: "الشريك المؤسس", name: "محمد بن جامع", img: "assets/founders/mohammed-bin-jamea.webp", linkedin: "https://www.linkedin.com/in/binjamea/" }
+        ] : [
+          { role: "Founder", name: "Rayan Altuaymi", img: "assets/founders/rayan-al-tuaimi.webp", linkedin: "https://www.linkedin.com/in/altuaymir/" },
+          { role: "Co-founder", name: "Riyadh Al-Zamil", img: "assets/founders/riyadh-al-zamil.webp", linkedin: "https://www.linkedin.com/in/riyadh-al-zamil-%D8%B1%D9%8A%D8%A7%D8%B6-%D8%A7%D9%84%D8%B2%D8%A7%D9%85%D9%84-b151592/" },
+          { role: "Co-founder", name: "Mohammed Bin Jamea", img: "assets/founders/mohammed-bin-jamea.webp", linkedin: "https://www.linkedin.com/in/binjamea/" }
+        ];
+        return { abParagraphs, founders, foundersHead: ar ? "المؤسسون" : "Founders" };
       })(),
       whyItems: WHY,
       whyPanels: WHY.map((w, i) => { const dark = i % 2 === 1; return { ...w, bg: dark ? "#282829" : "var(--paper,#ffffff)", fg: dark ? "#ffffff" : "var(--ink,#282829)", sub: dark ? "rgba(255,255,255,.72)" : "rgba(var(--ink-rgb,40,40,41),.72)", stroke: dark ? "rgba(255,255,255,.35)" : "rgba(var(--ink-rgb,40,40,41),.25)", go: (e) => this.goWhy(i, e) }; }),
@@ -4707,6 +4700,8 @@ class Component extends DCLogic {
       flyVars: this.state.fly ? "--dx: " + this.state.fly.dx + "px; --dy: " + this.state.fly.dy + "px; --s: " + this.state.fly.s + ";" : "--dx: 0px; --dy: 0px; --s: .85;",
       backToTop: () => window.scrollTo({ top: 0, behavior: "smooth" }),
       tlHead: ar ? "محطات شكّلت مسيرتنا" : "Milestones that shaped our journey",
+      /* the shadda is drawn on its own above the kaf: Readex Pro sets it too low at this size */
+      tlHeadA: ar ? "محطات ش" : "Milestones that shaped our journey", tlHeadK: ar ? "ك" : "", tlHeadM: ar ? "\u0651" : "", tlHeadB: ar ? "لت مسيرتنا" : "",
       tlItems: (ar ? [
         { year: "2014", title: "البداية والطموح", body: "انطلقت tact كشركة ناشئة في التواصل الرقمي، بطموح يتجاوز حجم بداياتها." },
         { year: "2017", title: "ترسيخ الأسس", body: "الانتقال نحو الشراكات طويلة الأمد، وبناء القدرات التشغيلية، وتشكيل الركائز المؤسسية للنمو المستدام." },
@@ -4784,7 +4779,7 @@ class Component extends DCLogic {
       })(),
       leaderProfiles: LEADERS.map((leader, i) => ({
         ...leader,
-        layout: i < 2 ? "ld-profile--principal" : "",
+        layout: i < 1 ? "ld-profile--principal" : "",
         loading: i < 2 ? "eager" : "lazy"
       })),
       goHome: this.go("home"), goContact: this.go("contact"), goCalendar: this.go("calendar"), goServices: this.go("services"),
