@@ -92,7 +92,7 @@
 
   function handle(records) {
     records.forEach(function (r) {
-      if (r.type === "attributes") { walk(document.body); return; }
+      if (r.type === "attributes") { walk(r.attributeName === "dir" ? document.body : r.target); return; }
       if (r.type === "characterData") { clear(r.target); apply(r.target); return; }
       r.removedNodes.forEach(function (n) { if (n.nodeType === 3) clear(n); });
       r.addedNodes.forEach(function (n) { if (!(n.nodeType === 1 && n.hasAttribute("data-wordmark"))) walk(n); });
@@ -102,7 +102,8 @@
 
   function start() {
     obs = new MutationObserver(handle);
-    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    // data-wordmark-en can be set after the label text is already in place (template attributes land after insertion)
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["data-wordmark-en"] });
     obs.observe(document.documentElement, { attributes: true, attributeFilter: ["dir"] });
     walk(document.body);
     obs.takeRecords();
