@@ -801,7 +801,7 @@
             </a>
             <div class="nav-panel" style="display: {{ item.panelDisplay }}; position: absolute; top: calc(100% + 12px); left: 50%; flex-direction: column; min-width: 230px; background: #282829; border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 8px; box-shadow: 0 26px 60px rgba(0,0,0,.45); z-index: 70;">
               <sc-for list="{{ item.children }}" as="c" hint-placeholder-count="5">
-                <a href="{{ c.href }}" onClick="{{ c.go }}" style="display: block; border: 0; background: transparent; color: rgba(255,255,255,.82); font-family: inherit; font-size: 13.5px; font-weight: 500; text-align: start; padding: 11px 14px; border-radius: 9px; cursor: pointer; white-space: nowrap; transition: background .2s, color .2s, padding-inline-start .25s;" style-hover="background: rgba(255,255,255,.08); color: #f15d2a; padding-inline-start: 20px;">{{ c.label }}</a>
+                <a href="{{ c.href }}" onClick="{{ c.go }}" style="display: block; border: 0; background: transparent; color: rgba(255,255,255,.82); font-family: inherit; font-size: 13.5px; font-weight: 500; text-align: start; padding: 11px 14px; border-radius: 9px; cursor: pointer; white-space: nowrap; transition: background .2s, color .2s, padding-inline-start .25s;" data-wordmark-en="" style-hover="background: rgba(255,255,255,.08); color: #f15d2a; padding-inline-start: 20px;">{{ c.label }}</a>
               </sc-for>
             </div>
           </div>
@@ -845,7 +845,7 @@
           <sc-for list="{{ companyNav }}" as="c" hint-placeholder-count="5">
             <a href="{{ c.href }}" onClick="{{ c.go }}" style="border: 0; border-bottom: 1px solid rgba(255,255,255,.16); background: transparent; color: rgba(255,255,255,.82); font-family: inherit; text-align: start; cursor: pointer; padding: 12px 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: baseline; transition: padding-inline-start .3s, color .3s;" style-hover="padding-inline-start: 14px; color: #f15d2a;">
               <span style="font-family: 'Effra', 'Readex Pro', system-ui, sans-serif; font-size: 12px; letter-spacing: .18em; color: rgba(241,93,42,.8);">{{ c.num }}</span>
-              <span style="font-size: clamp(18px, 3.4vw, 24px); line-height: 1.15; letter-spacing: -.03em; font-weight: 600;">{{ c.label }}</span>
+              <span data-wordmark-en="" style="font-size: clamp(18px, 3.4vw, 24px); line-height: 1.15; letter-spacing: -.03em; font-weight: 600;">{{ c.label }}</span>
             </a>
           </sc-for>
         </div>
